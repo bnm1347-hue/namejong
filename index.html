@@ -189,10 +189,25 @@
 
   .grow{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;
     cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .grow-head{display:flex;align-items:center;gap:12px}
+  .grow-head{display:flex;align-items:center;gap:10px}
   .grow-head .gemo{flex:none;width:54px;height:54px;border-radius:50%;background:var(--green-soft);
     display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
   .grow-head .gbody{flex:1;min-width:0}
+  /* 수확 예정 배지 오른쪽의 내림 버튼 — 그 카드의 4단계 구간만 접고 편다.
+     손가락 터치 영역은 44×44, 보이는 원은 그 안에 꽉 차게. */
+  .grow-side{flex:none;display:flex;align-items:center;gap:6px}
+  .gfold{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #D8E3D3;
+    background:#fff;color:var(--green-dark);font-family:Jua,system-ui;font-size:22px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .gfold:active,.gfold.on{background:var(--green-soft);border-color:var(--green)}
+  .gfold .gf-ic{display:block;width:11px;height:11px;margin-top:-4px;
+    border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;
+    transform:rotate(45deg);transition:transform .16s ease,margin .16s ease}
+  .gfold.on .gf-ic{transform:rotate(225deg);margin-top:4px}
+  .gwrap[hidden]{display:none}
+  .gwrap{animation:gwrapIn .16s ease-out}
+  @keyframes gwrapIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .grow-head .gname{font-family:Jua,system-ui;font-size:25px;line-height:1.15;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis}
   .grow .gmeta{font-size:20px;color:var(--muted);margin-top:6px;line-height:1.35;
@@ -203,6 +218,16 @@
   .gdd small{display:block;font-size:20px;font-weight:700;margin-top:2px;white-space:nowrap;line-height:1.25}
   .gdd.ready{background:#D8EED3}
   .gdd.past{background:#F1EBDD;color:#8A7E63}
+  /* 내림 버튼이 들어간 만큼 좁은 화면에서는 배지를 조금 조여 작물명 자리를 남긴다 */
+  @media (max-width:400px){
+    .grow-head{gap:8px}
+    .grow-head .gemo{width:48px;height:48px;font-size:27px}
+    .grow-head .gname{font-size:23px}
+    .gdd{padding:6px 8px;min-width:0}
+    .gdd b{font-size:20px}
+    .gdd small{font-size:16px;margin-top:1px}
+    .grow-side{gap:4px}
+  }
 
   /* 성장 단계 구간 박스 (6안): 일정을 4단계로 묶어 2×2로 놓고, 박스를 누르면
      그 단계의 일정 행이 카드 폭 전체로 펼쳐진다(기본: 지금 단계만 펼침).
@@ -5754,6 +5779,22 @@ function growOpenOf(entry, cur){
   const v = growOpen[entry.id];
   return (v === undefined) ? cur : v;
 }
+/* 카드 전체(4단계 구간 박스 + 상세 일정)를 접었는지 — 처음에는 모두 접힌 채로 둔다.
+   단계 박스별 접기(growOpen)와는 따로 기억한다. */
+const growFold = {};
+function growFolded(id){ return growFold[id] !== false; }
+function growFoldLabel(name, folded){
+  return name + ' 4단계 일정 ' + (folded ? '펼치기' : '접기');
+}
+/* 수확 예정 배지 오른쪽의 내림 버튼 — 카드 본문을 누르면 상세 시트가 열리므로
+   이 버튼은 따로 받아(클릭 위임에서 먼저 잡아) 단계만 접고 편다. */
+function growFoldBtn(entry, folded){
+  return '<button type="button" class="gfold" data-gfold="' + esc(entry.id) + '"' +
+      ' aria-expanded="' + (folded ? 'false' : 'true') + '"' +
+      ' aria-controls="gbody-' + esc(entry.id) + '"' +
+      ' aria-label="' + esc(growFoldLabel(entry.crop, folded)) + '">' +
+      '<span class="gf-ic" aria-hidden="true"></span></button>';
+}
 
 /* 접힌 박스: 단계 이름 + 마지막/다음 일정 한두 줄 */
 function growBoxLines(s, isTree){
@@ -5849,6 +5890,7 @@ function growCard(e){
   const openN = growOpenOf(e, cur);
   const openSt = st.find(s => s.n === openN) || null;
   const h = harvestOf(sch);
+  const folded = growFolded(e.id);
   let body;
   if (!isTree && h && h.end < TODAY){
     const recs = harvestsOf(e.id);
@@ -5869,15 +5911,15 @@ function growCard(e){
         esc(nowItems.map(it => it.label + (it.span ? '(' + it.span + ')' : '')).join(' · ')) + ' 때예요</div>';
     }
   }
-  return '<div class="card grow" data-grow="' + esc(e.id) + '" role="button" tabindex="0" aria-label="' +
-      esc(e.crop) + ' 상세 일정 보기">' +
+  return '<div class="card grow' + (folded ? ' folded' : '') + '" data-grow="' + esc(e.id) +
+      '" role="button" tabindex="0" aria-label="' + esc(e.crop) + ' 상세 일정 보기">' +
     '<div class="grow-head">' +
       '<div class="gemo">' + info.emoji + '</div>' +
       '<div class="gbody"><div class="gname">' + esc(e.crop) + '</div></div>' +
-      growBadge(info, sch) +
+      '<div class="grow-side">' + growBadge(info, sch) + growFoldBtn(e, folded) + '</div>' +
     '</div>' +
     '<div class="gmeta">심은 날 ' + String(e.date).replace(/-/g, '.') + ' · ' + e.count + unitOf(e) + '</div>' +
-    body +
+    '<div class="gwrap" id="gbody-' + esc(e.id) + '"' + (folded ? ' hidden' : '') + '>' + body + '</div>' +
   '</div>';
 }
 
@@ -5894,6 +5936,23 @@ function toggleGrowStage(entryId, n){
   for (let i = 0; i < cards.length; i++){
     if (cards[i].dataset.grow === entryId){ cards[i].outerHTML = growCard(e); break; }
   }
+}
+
+/* 내림 버튼(∨/∧): 그 카드의 4단계 구간만 접고 편다 — 화면을 다시 그리지 않고
+   본문만 감춰 스크롤 위치와 포커스가 그대로 남는다. */
+function toggleGrowFold(btn){
+  const card = btn.closest('.grow');
+  const wrap = card ? card.querySelector('.gwrap') : null;
+  if (!card || !wrap) return;
+  const opening = btn.getAttribute('aria-expanded') !== 'true';   /* 지금 접혀 있으면 펼친다 */
+  const id = btn.dataset.gfold;
+  const nm = card.querySelector('.gname') ? card.querySelector('.gname').textContent : '작물';
+  growFold[id] = !opening;                                       /* true면 접힘 */
+  btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  btn.setAttribute('aria-label', growFoldLabel(nm, !opening));
+  btn.classList.toggle('on', opening);
+  wrap.hidden = !opening;
+  card.classList.toggle('folded', !opening);
 }
 
 /* ---- 심은 작물 검색·정렬 (성장 달력 · 내 텃밭 공용) ----------------------
@@ -6472,6 +6531,8 @@ document.addEventListener('click', ev => {
   if (harv){ openHarvest(harv.dataset.harv); return; }
   const cs = ev.target.closest('[data-calseg]');
   if (cs){ calSeg = cs.dataset.calseg; renderCalView(); window.scrollTo(0, 0); return; }
+  const gf = ev.target.closest('[data-gfold]');
+  if (gf){ ev.stopPropagation(); toggleGrowFold(gf); return; }
   const gst = ev.target.closest('[data-gstage]');
   if (gst){ toggleGrowStage(gst.dataset.gentry, Number(gst.dataset.gstage)); return; }
   const gw = ev.target.closest('[data-grow]');
