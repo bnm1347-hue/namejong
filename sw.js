@@ -3,7 +3,7 @@
    - 페이지·이미지 같은 우리 사이트 요청: 네트워크 먼저 → 실패하면 캐시
    - api/ 요청과 바깥 날씨(Open-Meteo 등): 손대지 않고 그대로 통과
    - 새 판을 올리면 CACHE 이름을 바꾸면 된다 */
-const CACHE = 'naemojong-v18';
+const CACHE = 'naemojong-v19';
 const CORE = ['./', './index.html', './privacy.html', './manifest.webmanifest', './icon.svg',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png', './assets/CREDITS.md'];
 const CROPS = ['baechu','sangchu','sigeumchi','kkaennip','buchu','daepa','yeolmu','ssukgat','gochu','tomato',

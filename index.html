@@ -914,7 +914,7 @@
           <span class="wx-cond" id="wxCond"></span>
         </div>
         <button class="wx-region-btn" id="regionBtn" type="button" aria-label="지역 고르기">
-          <span aria-hidden="true">📍</span><span class="rn" id="regionName">경남 산청군</span>
+          <span aria-hidden="true">📍</span><span class="rn" id="regionName">경남 창원시</span>
           <span class="rgo" aria-hidden="true">›</span>
         </button>
       </div>
@@ -7628,7 +7628,7 @@ const REGIONS = REGION_ROWS.map(r => ({
 }));
 const REGION_ALL = REGIONS.concat(REGION_WHOLE);
 const REGION_QUICK = ['경남 창원시', '경남 산청군', '부산 사하구', '서울 강남구', '경기 수원시', '대구 수성구'];
-const REGION_DEFAULT = '경남 산청군';
+const REGION_DEFAULT = '경남 창원시';
 const REGION_LEGACY = {'창원': '경남 창원시', '산청': '경남 산청군', '부산': '부산광역시'};
 
 /* 화면에 보이는 지역 이름: 큰 지역 + 괄호 속 작은 지역 → '경남 (산청)', '부산 (사하구)'
@@ -8621,7 +8621,7 @@ document.addEventListener('click', ev => {
 });
 
 /* ==== 현재 위치로 지역 찾기 ==============================================
-   기본값(경남 산청군)은 그대로 두고, 처음 연 사람이 자기 지역으로 쉽게 바꾸게
+   기본값(경남 창원시)은 그대로 두고, 처음 연 사람이 자기 지역으로 쉽게 바꾸게
    휴대폰 위치(위·경도)를 받아 가까운 시·군·구를 고른다. 거부·실패하면 직접
    고를 수 있게 안내한다. 위치는 저장하지 않고 한 번만 계산에 쓴다. */
 function regionLocNote(msg, kind){
