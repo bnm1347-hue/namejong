@@ -813,225 +813,653 @@
     border:2px dashed #CBE2CE;border-radius:16px;background:#fff;color:#2F5A3E;
     font-family:Pretendard,system-ui;font-size:18px;font-weight:800;word-break:keep-all}
   .onboard .ob-loc:active{background:var(--green-soft)}
+
+  /* ===== 2026-12-04 UI 개편 (디자인 시안) ===== */
+  :root{
+    --v8-bg:#F6F8F3; --v8-card:#FFFFFF; --v8-line:#E9EEE3; --v8-line2:#EFF3E9;
+    --v8-green:#3F7D4E; --v8-green-d:#2C5B39; --v8-mint:#EDF5E6; --v8-mint2:#F4F9EF;
+    --v8-lime:#CDE8A9; --v8-ink:#22301F; --v8-muted:#7E8C79; --v8-sub:#9AA793;
+    --v8-amber:#F6CB61; --v8-tip:#FBF3DA; --v8-blue:#5B8FC7;
+  }
+  html{background:var(--v8-bg)}
+  body{background:var(--v8-bg);font-size:16px;color:var(--v8-ink)}
+  .wrap{padding:0 0 calc(96px + env(safe-area-inset-bottom));background:var(--v8-bg)}
+  .pad{padding:0 16px}
+  .tabview{padding-bottom:6px}
+  .v8h{font-family:Jua,system-ui;font-weight:400;color:var(--v8-ink)}
+
+  /* 하단 탭 */
+  .tabs{background:rgba(255,255,255,.97);border-top:1px solid var(--v8-line2);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(35,50,30,.05)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;color:#96A292;
+    font-size:12px;font-weight:700;border-radius:14px;letter-spacing:-.2px}
+  .tab .ic{font-size:22px;line-height:1;filter:grayscale(1) opacity(.55)}
+  .tab.on{color:var(--v8-green-d);background:var(--v8-mint)}
+  .tab.on .ic{filter:none}
+
+  /* 홈 히어로 */
+  .hhero{position:relative;border-radius:0 0 26px 26px;overflow:hidden;background:#3B5B3A;margin-bottom:14px}
+  .hhero .bg{display:block;width:100%;height:232px;object-fit:cover}
+  .hhero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,22,.62) 0%,rgba(18,38,22,.18) 42%,rgba(18,38,22,.62) 100%)}
+  .hhero .hin{position:absolute;inset:0;display:flex;flex-direction:column;padding:10px 16px 14px;color:#fff}
+  .brand{display:flex;align-items:center;gap:6px;font-family:Jua,system-ui;font-size:19px;letter-spacing:-.2px;
+    text-shadow:0 1px 6px rgba(0,0,0,.35);padding-top:env(safe-area-inset-top)}
+  .brand .bi{font-size:21px;line-height:1}
+  .bell{margin-left:auto;position:relative;width:38px;height:38px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:18px;
+    box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .bell .bdot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#D9534F;border:1.5px solid #fff}
+  .hello{font-family:Jua,system-ui;font-size:24px;line-height:1.34;margin-top:6px;
+    text-shadow:0 1px 10px rgba(0,0,0,.45);letter-spacing:-.4px;word-break:keep-all}
+  .wxcard{margin-top:auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
+    align-items:center;gap:0 8px;width:100%;max-width:230px;border:0;border-radius:16px;
+    background:rgba(255,255,255,.93);padding:8px 12px 7px;text-align:left;
+    box-shadow:0 4px 14px rgba(15,30,18,.18);color:#2B4632;backdrop-filter:blur(4px)}
+  .wxcard .we{grid-row:1/3;font-size:26px;line-height:1}
+  .wxcard .wt{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .wxcard .wt b{font-family:Jua,system-ui;font-size:24px;line-height:1;color:#2B4632}
+  .wxcard .wt span{font-size:14px;font-weight:700;color:#55705A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wxcard .wch{grid-row:1/3;font-size:20px;color:#8AA18C;line-height:1}
+  .wxcard .wr{grid-column:2/3;display:flex;align-items:center;gap:3px;font-size:12px;color:#6E8571;margin-top:1px}
+  .wxnote{font-size:14px;font-weight:800;color:#3B6B49;line-height:1.45;margin:2px 2px 2px;word-break:keep-all}
+  .wxnote.rain{color:#3D6188}.wxnote.wind{color:#8A6A3A}
+  .wxsub{font-size:12.5px;color:#8A9A85;margin:0 2px;line-height:1.45}
+  .wxattr{font-size:10.5px;color:#AEBBB0;margin:2px 2px 0;min-height:1px}
+  .wxretry{margin:6px 2px 0;border:1px solid #CBD8C4;background:#fff;border-radius:10px;padding:6px 12px;font-size:13px;color:#3C7350}
+
+  /* 공통 카드 */
+  .card2{background:var(--v8-card);border:1px solid var(--v8-line);border-radius:18px;padding:14px;
+    box-shadow:0 1px 2px rgba(35,50,30,.04),0 6px 16px rgba(35,50,30,.045);margin-bottom:12px;position:relative}
+  .chead{display:flex;align-items:center;gap:6px;margin-bottom:8px;min-height:26px}
+  .chead .ci{font-size:16px;line-height:1}
+  .chead .ttl{font-family:Jua,system-ui;font-size:17px;color:#2C4632;letter-spacing:-.3px}
+  .chead .more{margin-left:auto;border:0;background:none;font-size:13px;color:#879481;padding:4px 0 4px 8px}
+  .sechead{display:flex;align-items:center;gap:6px;margin:16px 2px 9px}
+  .sechead .ci{font-size:16px}
+  .sechead .ttl{font-family:Jua,system-ui;font-size:18px;color:#2C4632;letter-spacing:-.3px}
+  .sechead .more{margin-left:auto;border:0;background:none;font-size:13px;color:#879481;padding:4px 0}
+
+  /* 오늘 할 일 */
+  .tcard{overflow:hidden;min-height:96px}
+  .tcard .tphoto{position:absolute;right:0;bottom:0;width:96px;height:84px;object-fit:cover;
+    border-radius:0 0 18px 0;opacity:.96;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);
+    mask-image:linear-gradient(90deg,transparent,#000 34%);pointer-events:none}
+  .trow{display:flex;align-items:center;gap:11px;padding:9px 0;position:relative;z-index:1}
+  .trow + .trow{border-top:1px dashed #EEF2E7}
+  .trow .tbody{flex:1;min-width:0}
+  .trow .tname{font-size:15px;font-weight:700;color:#2A3D29;line-height:1.35;word-break:keep-all;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;max-width:190px}
+  .trow .tsub{font-size:12px;color:#8C9A86;margin-top:1px}
+  .ck{flex:none;width:23px;height:23px;border-radius:50%;border:2px solid #CFDAC6;background:#fff;display:flex;
+    align-items:center;justify-content:center;color:transparent;font-size:13px;font-weight:900;line-height:1}
+  .ck.on{background:var(--v8-green);border-color:var(--v8-green);color:#fff}
+  .ck:active{transform:scale(.94)}
+  .tempty{font-size:13.5px;color:#8C9A86;padding:8px 0 6px;line-height:1.5}
+
+  /* 내 텃밭 2열 카드 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .pcard{background:#fff;border:1px solid var(--v8-line);border-radius:16px;overflow:hidden;
+    box-shadow:0 1px 2px rgba(35,50,30,.04);text-align:left;padding:0;display:flex;flex-direction:column}
+  .pcard:active{transform:scale(.99)}
+  .pcard img{display:block;width:100%;height:104px;object-fit:cover;background:#EDF2E7}
+  .pcard .pb{padding:9px 11px 11px}
+  .pcard .pn{font-size:15px;font-weight:800;color:#25361F;line-height:1.25;letter-spacing:-.2px}
+  .pcard .pbar{height:6px;border-radius:99px;background:#E9EFE1;margin:7px 0 4px;overflow:hidden}
+  .pcard .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB56A,#4F8F5C)}
+  .pcard .pmeta{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#8C9A86}
+  .pcard .pmeta b{font-size:12px;color:#3F7D4E;font-weight:800}
+  .pcard.done img{filter:grayscale(.35) opacity(.85)}
+  .pempty{grid-column:1/-1;background:#fff;border:1px dashed #DCE6D3;border-radius:16px;padding:18px 14px;
+    text-align:center;color:#7E8C79;font-size:14px;line-height:1.55}
+
+  /* 수확 기록 바로가기 */
+  .harvlink{display:flex;align-items:center;gap:9px;width:100%;border:1px solid var(--v8-line);
+    background:linear-gradient(120deg,#F3F9EC,#EAF4E2);border-radius:16px;padding:12px 14px;margin:12px 0 0;
+    font-family:Pretendard,system-ui;font-size:15px;font-weight:800;color:#2F5F3C;text-align:left}
+  .harvlink .hl-ic{font-size:19px}
+  .harvlink .hl-t{flex:1;min-width:0}
+  .harvlink .hl-s{font-size:12px;font-weight:600;color:#7B8E75;margin-top:1px}
+  .harvlink .hl-c{font-size:18px;color:#9DB396}
+
+  /* 내 텃밭 배너 */
+  .gbanner{position:relative;border-radius:0 0 24px 24px;overflow:hidden;background:#3B5B3A;margin-bottom:14px}
+  .gbanner .bg{display:block;width:100%;height:168px;object-fit:cover}
+  .gbanner .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,22,.55),rgba(18,38,22,.1) 45%,rgba(18,38,22,.62))}
+  .gbanner .gin{position:absolute;left:16px;bottom:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .gbanner .gin b{display:block;font-family:Jua,system-ui;font-size:23px;letter-spacing:-.3px}
+  .gbanner .gin span{font-size:13px;opacity:.95}
+  .gmanage{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));border:0;border-radius:999px;
+    background:rgba(255,255,255,.94);color:#2E5D3A;font-family:Pretendard,system-ui;font-size:13px;
+    font-weight:800;padding:9px 13px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+  .pgbtn{position:absolute;right:14px;bottom:14px;border:0;border-radius:12px;background:rgba(255,255,255,.9);
+    color:#2E5D3A;font-size:12px;font-weight:800;padding:7px 10px}
+
+  /* 작물 현황 행 */
+  .crow{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--v8-line);
+    border-radius:16px;padding:9px 10px;margin-bottom:9px;box-shadow:0 1px 2px rgba(35,50,30,.04)}
+  .crow .cimg{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover;background:#EDF2E7;border:0;padding:0}
+  .crow .cbody{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0}
+  .crow .cn{font-size:15.5px;font-weight:800;color:#25361F;letter-spacing:-.2px;line-height:1.25}
+  .crow .csub{font-size:12px;color:#8C9A86;margin:2px 0 5px;line-height:1.35;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+  .crow .cbar{height:6px;border-radius:99px;background:#E9EFE1;overflow:hidden}
+  .crow .cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB56A,#4F8F5C)}
+  .crow .cper{font-size:11px;color:#8C9A86;margin-top:3px}
+  .cbadge{flex:none;min-width:64px;text-align:center;background:var(--v8-mint);border-radius:12px;padding:8px 6px;
+    font-size:11px;color:#6E8569;line-height:1.25}
+  .cbadge b{display:block;font-family:Jua,system-ui;font-size:14px;color:#2F5F3C;letter-spacing:-.2px}
+  .cbadge.over{background:#FDEFE6}.cbadge.over b{color:#B4663A}
+  .cacts{display:flex;gap:6px;padding:2px 2px 0;margin:-4px 0 8px}
+  .cacts button{flex:1;border:1px solid #E4EBDD;background:#FBFCF8;border-radius:11px;padding:7px 4px;
+    font-size:12px;font-weight:700;color:#5E7458}
+  .cacts button.warn{color:#A6604F}
+
+  /* 버튼 */
+  .v8btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:0;border-radius:15px;
+    padding:14px;font-family:Pretendard,system-ui;font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+  .v8btn.lime{background:var(--v8-lime);color:#2E5D3A;box-shadow:0 3px 10px rgba(120,160,90,.22)}
+  .v8btn.green{background:var(--v8-green);color:#fff}
+  .v8btn.soft{background:#F2F7EC;color:#3F6B47;border:1px solid #DFE9D6}
+  .v8btn + .v8btn{margin-top:9px}
+  .linkrow{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--v8-line);background:#fff;
+    border-radius:14px;padding:12px 13px;margin-bottom:9px;text-align:left;font-family:Pretendard,system-ui}
+  .linkrow .lr-ic{font-size:17px;line-height:1}
+  .linkrow .lr-b{flex:1;min-width:0}
+  .linkrow .lr-t{display:block;font-size:14.5px;font-weight:800;color:#2A3D29;line-height:1.3}
+  .linkrow .lr-s{display:block;font-size:12px;color:#8C9A86;margin-top:2px;line-height:1.35;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .linkrow .lr-c{font-size:16px;color:#A9B6A3}
+
+  /* 달력 */
+  .pagetitle{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 4px 12px}
+  .pagetitle h1{font-family:Jua,system-ui;font-size:23px;letter-spacing:-.4px;color:#25361F;margin:0}
+  .pagetitle .ci{font-size:20px}
+  .pagetitle .sp{margin-left:auto;display:flex;gap:8px}
+  .tbtn{border:1px solid #DCE6D3;background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;
+    font-weight:800;color:#3F6B47}
+  .mhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .mhead .mnav{border:0;background:none;font-size:22px;color:#6E8569;width:32px;height:32px;line-height:1}
+  .mhead b{font-family:Jua,system-ui;font-size:19px;color:#25361F;letter-spacing:-.3px}
+  .mhead .todaybtn{margin-left:auto;border:1px solid #D3E4C8;background:var(--v8-mint);color:#2E5D3A;
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800}
+  .mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0}
+  .mcal .dow{text-align:center;font-size:11.5px;color:#96A292;font-weight:700;padding:4px 0}
+  .mcal .day{position:relative;height:44px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;font-size:14px;color:#3A4A36;border-radius:12px;gap:2px}
+  .mcal .day.blank{visibility:hidden}
+  .mcal .day i.dot{width:5px;height:5px;border-radius:50%;background:#7FB56A;display:inline-block;margin:0 1px}
+  .mcal .day i.dot.water{background:#6FA9D8}.mcal .day i.dot.fert{background:#C7A05A}
+  .mcal .day i.dot.med{background:#D08A7A}.mcal .day i.dot.work{background:#8CB87C}
+  .mcal .day i.dot.harv{background:#E0A83C}.mcal .day i.dot.jrn{background:#A79BC9}
+  .mcal .day.today{background:var(--v8-green);color:#fff;font-weight:800}
+  .mcal .day.sel{box-shadow:inset 0 0 0 2px var(--v8-green);font-weight:800}
+  .mcal .day.today.sel{box-shadow:none}
+  .calleg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:#8C9A86}
+  .calleg span{display:inline-flex;align-items:center;gap:4px}
+
+  /* 이번 주 일정 · TIP */
+  .wrow{display:flex;align-items:center;gap:10px;padding:9px 0}
+  .wrow + .wrow{border-top:1px dashed #EEF2E7}
+  .wrow .wi{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:15px;background:#EDF5E6}
+  .wrow .wt2{flex:1;min-width:0;font-size:14px;color:#2A3D29;line-height:1.35}
+  .wrow .wt2 b{font-weight:700}
+  .wrow .wt2 span{display:block;font-size:11.5px;color:#93A08E;margin-top:1px}
+  .wtag{flex:none;background:var(--v8-mint);color:#3F6B47;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800}
+  .wtag.soon{background:#EAF1F8;color:#4E7BA8}
+  .wtag.late{background:#FBEDE7;color:#B4663A}
+  .tipcard{display:flex;align-items:center;gap:10px;background:var(--v8-tip);border:1px solid #F2E4BE;
+    border-radius:16px;padding:12px 14px;margin-bottom:12px}
+  .tipcard .ti{font-size:20px;line-height:1}
+  .tipcard .tt{flex:1;min-width:0;font-size:13px;color:#6E5A2E;line-height:1.5}
+  .tipcard .tt b{display:block;font-size:12px;color:#A98A3C;margin-bottom:2px;letter-spacing:.2px}
+  .tipcard .timg{width:56px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+
+  /* 도감 */
+  .seg3{display:flex;gap:6px;background:#EEF2E8;border-radius:14px;padding:4px;margin:4px 0 12px}
+  .seg3 button{flex:1;border:0;background:none;border-radius:11px;padding:9px 4px;font-family:Pretendard,system-ui;
+    font-size:13px;font-weight:800;color:#7E8C79;line-height:1.2}
+  .seg3 button.on{background:#fff;color:#2E5D3A;box-shadow:0 1px 4px rgba(35,50,30,.08)}
+  .bookcols{display:grid;grid-template-columns:84px 1fr;gap:11px;align-items:start}
+  .catmenu{display:flex;flex-direction:column;gap:6px;position:sticky;top:8px}
+  .catbtn{border:1px solid transparent;background:none;border-radius:11px;padding:9px 6px;font-size:12.5px;
+    font-weight:800;color:#7E8C79;text-align:center;line-height:1.25;letter-spacing:-.2px}
+  .catbtn.on{background:var(--v8-green);color:#fff;box-shadow:0 2px 8px rgba(63,125,78,.25)}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+  .dcard2{background:#fff;border:1px solid var(--v8-line);border-radius:15px;overflow:hidden;padding:0;
+    text-align:left;box-shadow:0 1px 2px rgba(35,50,30,.04)}
+  .dcard2 img{display:block;width:100%;height:88px;object-fit:cover;background:#EDF2E7}
+  .dcard2 .db{padding:8px 9px 10px}
+  .dcard2 .dn{font-size:13.5px;font-weight:800;color:#25361F;line-height:1.2}
+  .dcard2 .dm{font-size:11px;color:#8C9A86;margin-top:3px;line-height:1.3;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+  .phhero{margin:0 0 12px;border-radius:16px;overflow:hidden;background:#E8EFE2}
+  .phhero img{display:block;width:100%;height:150px;object-fit:cover}
+  .phhero .cap{font-size:12.5px;color:#8C9A86;text-align:center;padding:8px 10px;background:#FBFCF8;line-height:1.45}
+  .phbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .phbtn{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:14px;padding:14px 8px;
+    font-family:Pretendard,system-ui;font-size:14px;font-weight:800}
+  .phbtn.cam{background:var(--v8-green);color:#fff}
+  .phbtn.gal{background:#FBF6E9;color:#7A6636;border:1px solid #EFE4C6}
+
+  /* 수확 기록 화면 */
+  .hltabs{display:flex;gap:6px;background:#EEF2E8;border-radius:13px;padding:4px;margin:0 0 14px}
+  .hltabs button{flex:1;border:0;background:none;border-radius:10px;padding:9px;font-size:13px;font-weight:800;color:#7E8C79}
+  .hltabs button.on{background:var(--v8-green);color:#fff}
+  .hltotal{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#F7FBF1,#EDF6E4);border-color:#E2EDD7}
+  .hltotal .hk{flex:1;min-width:0}
+  .hltotal .hk .kl{font-size:12px;color:#7E8C79;font-weight:700}
+  .hltotal .hk .kv{font-family:Jua,system-ui;font-size:27px;color:#2C5B39;letter-spacing:-.5px;line-height:1.15}
+  .hltotal .hk .kd{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#5E8C63;
+    background:#E4F1D8;border-radius:999px;padding:4px 8px;margin-top:4px}
+  .hltotal img{width:88px;height:72px;border-radius:12px;object-fit:cover;flex:none}
+  .hbar{margin:10px 0 2px}
+  .hbar .hb-top{display:flex;align-items:center;gap:8px;font-size:13px;color:#3A4A36}
+  .hbar .hb-top img{width:22px;height:22px;border-radius:6px;object-fit:cover}
+  .hbar .hb-top b{margin-left:auto;font-size:13.5px;color:#2C5B39}
+  .hbar .hb-line{height:7px;border-radius:99px;background:#E9EFE1;margin-top:5px;overflow:hidden}
+  .hbar .hb-line i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB56A,#4F8F5C)}
+  .hrow{display:flex;align-items:center;gap:9px;padding:10px 0;border-top:1px dashed #EEF2E7}
+  .hrow:first-child{border-top:0}
+  .hrow .hi{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;background:#EDF2E7}
+  .hrow .hn{flex:1;min-width:0;font-size:14px;font-weight:700;color:#2A3D29}
+  .hrow .hn span{display:block;font-size:11.5px;color:#93A08E;font-weight:600;margin-top:1px}
+  .hrow .hkg{font-family:Jua,system-ui;font-size:15px;color:#2C5B39}
+  .hrow .hact{display:flex;gap:4px}
+  .hrow .hact button{border:1px solid #E4EBDD;background:#FBFCF8;border-radius:9px;padding:5px 7px;font-size:11.5px;color:#5E7458}
+  .hrow .hact button.warn{color:#A6604F}
+  .hempty{font-size:13.5px;color:#8C9A86;line-height:1.55;padding:8px 0}
+  /* --- 시안 맞춤 보정 --- */
+  .wxcard .we{grid-area:1/1/3/2}
+  .wxcard .wt{grid-area:1/2/2/3;justify-content:flex-start}
+  .wxcard .wch{grid-area:1/3/3/4}
+  .wxcard .wr{grid-area:2/2/3/3}
+  .wxcard .wt b{font-size:22px}
+  .tcard{padding-bottom:12px}
+  .tcard .tbody2{display:flex;align-items:center;gap:10px}
+  .tcard .tbody2 #todayTasks{flex:1;min-width:0}
+  .tcard .tphoto{position:static;width:92px;height:96px;min-height:96px;border-radius:12px;object-fit:cover;
+    flex:none;-webkit-mask-image:none;mask-image:none;align-self:stretch}
+  .trow .tname{max-width:none;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+  .cacts[hidden]{display:none}
+  .crow .cbar{display:block}
+  .cbadge{border:0;font-family:Pretendard,system-ui}
+  .cbadge:active{transform:scale(.97)}
+  .dimg{display:block;position:relative;height:88px;background:#EDF2E7}
+  .dimg img{width:100%;height:100%;object-fit:cover}
+  .demb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:30px}
+  .dimg.noimg .demb{display:flex}
+  .mcal .day{border:0;background:transparent}
+  .mcal .day.blank{border:0}
+  .mcal .day.today{background:var(--v8-green)}
+  .hbar .hb-top span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hrow .hn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 탭 안의 검색·정렬·일정 카드는 시안에 맞춰 작게 */
+  .tabview .searchwrap{margin:0 0 8px}
+  .tabview .srch{border-radius:13px;padding:4px 6px 4px 12px;gap:8px;min-height:0;border-width:1px}
+  .tabview .srch input{font-size:14px;min-height:0;padding:9px 4px}
+  .tabview .srch-ic{font-size:15px}
+  .tabview .srch-x{width:34px;height:34px;min-height:0;font-size:15px}
+  .tabview .srch-count{font-size:12px}
+  .tabview .chips{gap:7px;margin-bottom:10px}
+  .tabview .chip{font-size:13px;padding:7px 12px;border-width:1px;border-radius:999px;min-height:0;line-height:1.2}
+  .tabview .gsort{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:2px;scrollbar-width:none}
+  .tabview .gsort::-webkit-scrollbar{display:none}
+  .tabview .gchip{flex:none;border:1px solid #E1E9D9;background:#fff;border-radius:999px;padding:7px 12px;
+    font-size:12.5px;font-weight:700;color:#6E7F6A;min-height:0;display:inline-flex;align-items:center;
+    justify-content:center;line-height:1.2}
+  .tabview .gchip.on{background:var(--v8-mint);border-color:#CBE0BE;color:#2F5F3C}
+  .tabview .footnote{font-size:11.5px;line-height:1.55;color:#9AA793;margin:10px 2px}
+  .tabview .empty{font-size:13px;color:#8C9A86;background:#fff;border:1px dashed #DCE6D3;border-radius:14px;
+    padding:16px;text-align:center;line-height:1.55}
+  .tabview .dcard{padding:10px 11px;border-radius:14px;margin-bottom:8px;background:#FBFCF8;border:1px solid #EDF1E6;box-shadow:none}
+  .tabview .dcard .task{gap:8px}
+  .tabview .dcard .emoji{font-size:24px;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;
+    justify-content:center;background:#EDF5E6}
+  .tabview .dcard .crop{font-size:11.5px;color:#93A08E}
+  .tabview .dcard .label{font-size:13.5px;font-weight:700;line-height:1.35}
+  .tabview .dcard .when{font-size:11.5px;color:#93A08E;margin-top:2px}
+  .tabview .dcard .pill{font-size:10.5px;padding:2px 6px;border-radius:6px;margin-right:5px}
+  .tabview .dcard .dact{margin-top:8px;gap:6px}
+  .tabview .dcard .dact button{font-size:11.5px;padding:6px 9px;border-radius:9px;border:1px solid #E4EBDD;background:#fff}
+  .tabview .dcard .check.sm{width:30px;height:30px;border-radius:50%;font-size:13px}
+  .tabview .addbtn{font-size:13px;padding:11px;border-radius:12px}
+  .tabview .gbar .searchwrap{margin-top:0}
+  .tabview .greset{font-size:12px}
+  .tabview .pestgroup,.tabview .pestcrop{font-size:14px}
+
+  /* --- 2차 보정 --- */
+  .wrow .wt2{border:0;background:none;padding:0;margin:0;text-align:left;font-family:Pretendard,system-ui;color:#2A3D29}
+  .wrow .wt2 b{font-size:14px;font-weight:700}
+  .wrow .wt2:active{opacity:.7}
+  #todayTasks .more{border:0;background:none;color:#5E8C63;font-size:12.5px;font-weight:800;padding:6px 0 0}
+  .tabview .pmode{grid-template-columns:1fr 1fr;gap:8px}
+  .tabview .pmode .chip{min-height:0;width:100%;font-size:13px;font-weight:700;padding:10px 12px;border-radius:12px;
+    border:1px solid #E1E9D9;background:#fff;color:#5E7458;justify-content:center}
+  .tabview .pmode .chip.on{background:var(--v8-mint);border-color:#CBE0BE;color:#2F5F3C}
+  .tabview .pgroup{border-width:1px;border-radius:14px;margin-bottom:9px;background:#fff;border-color:#E9EEE3}
+  .tabview .pgrouphead{min-height:56px;padding:9px 12px;gap:9px}
+  .tabview .pgrouphead .pge{font-size:22px}
+  .tabview .pgrouphead .pgt b{font-size:16px}
+  .tabview .pgrouphead .pgt small{font-size:11.5px;line-height:1.4}
+  .tabview .pitem{min-height:54px;padding:9px 12px;gap:9px}
+  .tabview .pitem .pie{font-size:20px}
+  .tabview .pitem .pin b{font-size:14.5px}
+  .tabview .pitem .pin small{font-size:11.5px}
+  .tabview .pitem .piar{font-size:18px}
+  .tabview .pnote,.tabview .warnbox{font-size:13px;padding:10px 12px;border-radius:12px}
+  /* 이번 주말 요약 */
+  .wk2{padding:12px 14px}
+  .wk2 .wk-wx{font-size:13px}
+  .wk2 .wk-note{font-size:13px;margin-top:4px}
+  .wk2 .wk-total{margin-top:8px;display:flex;align-items:center;gap:8px}
+  .wk2 .wk-num{font-family:Jua,system-ui;font-size:22px;color:#2F5F3C}
+  .wk2 .wk-total-txt{font-size:12.5px;color:#7E8C79;line-height:1.4}
+  /* 주말·다음 주 묶음 행 */
+  .tabview .bsec{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #E9EEE3;margin-bottom:9px}
+  .tabview .bsec .be{font-size:17px}
+  .tabview .bsec .bt b{font-size:14px}
+  .tabview .bsec-meta{font-size:11.5px;margin-top:2px}
+  .tabview .bsec-prev{margin-top:6px}
+  .tabview .pv-row{font-size:12px}
+  /* 성장 달력 카드 조금 작게 */
+  #growList > *{font-size:14px}
+  #growList .gname,#growList .gch{font-size:16px}
+  #growList .gcard{border-radius:14px;margin-bottom:9px}
+  #growSum{font-size:13px}
+  #growZone{font-size:12px}
+  /* 달력 날짜 칸 테두리 정리 */
+  .mcal .day{border:0;box-shadow:none;background:transparent}
+  .mcal .day.sel{background:#F0F7E9}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <h1>내모종</h1>
-    <div class="date" id="todayLabel"></div>
-  </div>
-
   <!-- 오늘 -->
-  <section id="view-today">
-    <div class="hero">
-      <div class="wx">
-        <div class="wx-now">
-          <span class="wx-emoji" id="wxEmoji">🌤️</span>
-          <span class="wx-temp" id="wxTemp"></span>
-          <span class="wx-cond" id="wxCond"></span>
+  <section id="view-today" class="tabview">
+    <div class="hhero">
+      <img class="bg" src="./assets/hero-garden.webp" alt="" decoding="async">
+      <div class="ov"></div>
+      <div class="hin">
+        <div class="brand"><span class="bi" aria-hidden="true">🌱</span>내모종
+          <button class="bell" id="openAlarm" type="button" aria-label="알림 설정 열기">
+            <span aria-hidden="true">🔔</span><i class="bdot" aria-hidden="true"></i>
+          </button>
         </div>
-        <button class="wx-region-btn" id="regionBtn" type="button" aria-label="지역 고르기">
-          <span aria-hidden="true">📍</span><span class="rn" id="regionName">경남 산청군</span>
-          <span class="rgo" aria-hidden="true">›</span>
+        <div class="hello">안녕하세요!<br>오늘도 즐거운<br>텃밭 생활 되세요 😊</div>
+        <button class="wxcard" id="regionBtn" type="button" aria-label="지역 고르기">
+          <span class="we" id="wxEmoji" aria-hidden="true">☀️</span>
+          <span class="wt"><b id="wxTemp">--°</b><span id="wxCond">맑음</span></span>
+          <span class="wch" aria-hidden="true">›</span>
+          <span class="wr"><span id="regionName">경남 산청군</span><span aria-hidden="true">⌄</span></span>
         </button>
       </div>
-      <div class="wx-note" id="wxNote">날씨를 불러오는 중이에요</div>
-      <div class="wx-sub" id="wxSub"></div>
-      <div class="wx-attr" id="wxAttr"></div>
-      <button class="wx-retry" id="wxRetry" type="button" hidden>다시 시도</button>
     </div>
 
-    <!-- 처음 온 사람·심은 작물이 없을 때 -->
-    <div class="onboard" id="onboard" hidden>
-      <div class="ob-emoji" aria-hidden="true">🌱</div>
-      <div class="ob-h">심은 작물이 아직 없어요</div>
-      <div class="ob-s">키우는 작물을 고르면 물·약·수확 일정을 챙겨드려요. 아래 버튼으로 첫 작물을 심어 보세요.</div>
-      <button class="bigbtn" id="onboardPlant" type="button">🌱 첫 작물 심기</button>
-      <button class="ob-loc" id="onboardLoc" type="button">📍 현재 위치로 지역 맞추기</button>
-    </div>
+    <div class="pad">
+      <div class="wxnote" id="wxNote">날씨를 불러오는 중이에요</div>
+      <div class="wxsub" id="wxSub"></div>
+      <div class="wxattr" id="wxAttr"></div>
+      <button class="wxretry" id="wxRetry" type="button" hidden>다시 시도</button>
 
-    <button class="alarm-entry" id="openAlarm" type="button" aria-label="알림 설정 열기">
-      <span class="ae">🔔</span>
-      <span class="ab"><span class="at">알림 설정</span><span class="as" id="alarmSummary">약·수확·웃거름·주말 · 하루 전 · 오전 7시</span></span>
-      <span class="ac">›</span>
-    </button>
-
-    <button class="alarm-entry" id="openSeason" type="button" aria-label="지역·날씨에 맞춰 조정 열기">
-      <span class="ae">🌡</span>
-      <span class="ab"><span class="at">지역·날씨에 맞춰 조정</span><span class="as" id="seasonSummary">남부내륙 기준 · 날씨 조정 켜짐</span></span>
-      <span class="ac">›</span>
-    </button>
-
-    <div class="wk">
-      <div class="wk-top">
-        <span class="wk-title">이번 주말</span>
-        <span class="wk-dates" id="wkDates"></span>
+      <!-- 처음 온 사람·심은 작물이 없을 때 -->
+      <div class="onboard" id="onboard" hidden>
+        <div class="ob-emoji" aria-hidden="true">🌱</div>
+        <div class="ob-h">심은 작물이 아직 없어요</div>
+        <div class="ob-s">키우는 작물을 고르면 물·약·수확 일정을 챙겨드려요. 아래 버튼으로 첫 작물을 심어 보세요.</div>
+        <button class="bigbtn" id="onboardPlant" type="button">🌱 첫 작물 심기</button>
+        <button class="ob-loc" id="onboardLoc" type="button">📍 현재 위치로 지역 맞추기</button>
       </div>
-      <div class="wk-wx" id="wkWx"></div>
-      <div class="wk-note" id="wkNote"></div>
-      <div class="wk-total">
-        <span class="wk-num" id="wkNum">0</span>
-        <span class="wk-total-txt" id="wkTotal">이번 주말에 할 일이 없어요</span>
+
+      <!-- 오늘 할 일 -->
+      <div class="card2 tcard">
+        <div class="chead"><span class="ci" aria-hidden="true">📋</span><span class="ttl">오늘 할 일</span>
+          <button class="more" type="button" data-gotab="cal">더보기 ›</button></div>
+        <div class="tbody2">
+          <div id="todayTasks"></div>
+          <img class="tphoto" id="todayPhoto" alt="" src="./assets/crops/sangchu.webp">
+        </div>
       </div>
+
+      <!-- 내 텃밭 미리보기 -->
+      <div class="sechead"><span class="ci" aria-hidden="true">🌿</span><span class="ttl">내 텃밭</span>
+        <button class="more" type="button" data-gotab="garden">더보기 ›</button></div>
+      <div class="grid2" id="gardenPreview"></div>
+
+      <button class="harvlink" id="harvLink" type="button">
+        <span class="hl-ic" aria-hidden="true">🧺</span>
+        <span class="hl-t">수확 기록<span class="hl-s" id="harvLinkSub">올해 수확량과 작물별 기록을 봐요</span></span>
+        <span class="hl-c" aria-hidden="true">›</span>
+      </button>
+
+      <!-- 이번 주말 요약 (기존 기능) -->
+      <div class="sechead"><span class="ci" aria-hidden="true">☀️</span><span class="ttl">이번 주말</span>
+        <span class="more" id="wkDates"></span></div>
+      <div class="card2 wk2">
+        <div class="wk-wx" id="wkWx"></div>
+        <div class="wk-note" id="wkNote"></div>
+        <div class="wk-total">
+          <span class="wk-num" id="wkNum">0</span>
+          <span class="wk-total-txt" id="wkTotal">이번 주말에 할 일이 없어요</span>
+        </div>
+      </div>
+      <div id="bundleWeekend"></div>
+      <div id="bundleWeek"></div>
+
+      <!-- 곧 수확 -->
+      <div class="sechead" id="titleHarvest"><span class="ci" aria-hidden="true">🌾</span><span class="ttl">곧 수확</span></div>
+      <div class="card2" id="listHarvest" style="padding:6px 14px"></div>
+
+      <!-- 알림 · 지역 설정 -->
+      <button class="linkrow" id="openSeason" type="button" aria-label="지역·날씨에 맞춰 조정 열기">
+        <span class="lr-ic" aria-hidden="true">🌡</span>
+        <span class="lr-b"><span class="lr-t">지역·날씨에 맞춰 조정</span><span class="lr-s" id="seasonSummary">남부내륙 기준 · 날씨 조정 켜짐</span></span>
+        <span class="lr-c" aria-hidden="true">›</span>
+      </button>
+      <button class="linkrow" id="alarmRow" type="button" aria-label="알림 설정 열기">
+        <span class="lr-ic" aria-hidden="true">🔔</span>
+        <span class="lr-b"><span class="lr-t">알림 설정</span><span class="lr-s" id="alarmSummary">약·수확·웃거름·주말 · 하루 전 · 오전 7시</span></span>
+        <span class="lr-c" aria-hidden="true">›</span>
+      </button>
+
+      <!-- 병해충 도움 -->
+      <button class="linkrow" id="goPest" type="button">
+        <span class="lr-ic" aria-hidden="true">🩺</span>
+        <span class="lr-b"><span class="lr-t">잎이 이상하거나 벌레가 보여요?</span><span class="lr-s">증상을 누르면 원인과 대처법을 바로 알려 드려요</span></span>
+        <span class="lr-c" aria-hidden="true">›</span>
+      </button>
+      <button class="linkrow" id="openPhoto" type="button">
+        <span class="lr-ic" aria-hidden="true">📷</span>
+        <span class="lr-b"><span class="lr-t">사진으로 병해충 진단</span><span class="lr-s">사진은 휴대폰 밖으로 올라가지 않아요</span></span>
+        <span class="lr-c" aria-hidden="true">›</span>
+      </button>
+
+      <!-- 텃밭 일지 -->
+      <div class="sechead"><span class="ci" aria-hidden="true">📔</span><span class="ttl">텃밭 일지</span></div>
+      <button class="v8btn soft" id="openJournal">오늘 일지 남기기</button>
+      <div id="listJournal" style="margin-top:12px"></div>
+
+      <p class="footnote" style="margin-top:14px">일정 근거 농촌진흥청 농사로 · 날씨 Open-Meteo · <a href="./privacy.html">개인정보처리방침</a></p>
     </div>
-
-    <!-- 할 일이 많아도 오늘 탭이 길어지지 않게, 묶음은 요약만 두고 누르면 별도 페이지로 넘어간다 -->
-    <div id="bundleWeekend"></div>
-    <div id="bundleWeek"></div>
-
-    <h2 class="sec-title" id="titleHarvest">🌾 곧 수확</h2>
-    <div id="listHarvest"></div>
-
-    <div class="card pest-cta">
-      <div style="font-family:Jua,system-ui;font-size:22px;color:var(--green-dark)">🩺 잎이 이상하거나 벌레가 보여요?</div>
-      <div style="font-size:18px;color:#5C6B57;line-height:1.45;margin-top:4px;word-break:keep-all">증상을 누르면 원인과 대처법을 바로 알려 드려요.</div>
-      <button class="bigbtn ghost" id="goPest" style="margin-top:12px">병해충 도움 받기</button>
-      <button class="bigbtn ghost" id="openPhoto" type="button" style="margin-top:10px">📷 사진으로 병해충 진단</button>
-    </div>
-
-    <h2 class="sec-title">📔 텃밭 일지</h2>
-    <button class="bigbtn" id="openJournal">오늘 일지 남기기</button>
-    <div id="listJournal" style="margin-top:14px"></div>
   </section>
 
   <!-- 내 텃밭 -->
-  <section id="view-garden" hidden>
-    <h2 class="sec-title" style="margin-top:4px">🌱 내 텃밭</h2>
-    <button class="bigbtn" id="openAdd2" style="margin:0 0 16px">+ 작물 심기</button>
-    <div id="recTop"></div>
-    <div id="myBar" class="gbar" hidden></div>
-    <div id="listGarden"></div>
-    <div id="gardenDone"></div>
-    <div id="hiddenBox"></div>
-    <button class="bigbtn ghost" id="openBackup" type="button" style="margin:18px 0 4px">💾 내 기록 백업·복구</button>
-    <p class="footnote">일정은 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
-  </section>
-
-  <!-- 도감 · 병해충 -->
-  <section id="view-book" hidden>
-    <div class="seg three" id="bookSeg">
-      <button class="segbtn on" data-seg="guide">📖<br>작물 도감</button>
-      <button class="segbtn" data-seg="pest">🩺<br>병해충</button>
-      <button class="segbtn" data-seg="health">💚<br>건강 도감</button>
+  <section id="view-garden" class="tabview" hidden>
+    <div class="gbanner">
+      <img class="bg" id="gardenBannerImg" src="./assets/my-garden-banner.webp" alt="" decoding="async">
+      <div class="ov"></div>
+      <button class="gmanage" id="openAdd2" type="button">텃밭 관리 +</button>
+      <div class="gin"><b>우리 텃밭</b><span id="gardenCount">작물 0종 재배 중</span></div>
     </div>
+    <div class="pad">
+      <div id="recTop"></div>
+      <div class="sechead"><span class="ci" aria-hidden="true">🌿</span><span class="ttl">작물 현황</span>
+        <span class="more" id="gardenSortNote"></span></div>
+      <div id="myBar" class="gbar" hidden></div>
+      <div id="listGarden"></div>
+      <div id="gardenDone"></div>
+      <div id="hiddenBox"></div>
 
-    <!-- 작물 도감 -->
-    <div id="segGuide">
-      <div class="searchwrap">
-        <div class="srch">
-          <span class="srch-ic" aria-hidden="true">🔍</span>
-          <input type="text" id="guideSearch" inputmode="text" autocomplete="off" autocorrect="off"
-            spellcheck="false" placeholder="작물 이름으로 찾기" aria-label="도감에서 작물 이름으로 찾기">
-          <button type="button" class="srch-x" id="guideSearchX" aria-label="검색어 지우기" hidden>✕</button>
-        </div>
-      </div>
-      <p class="srch-count" id="guideCount" hidden></p>
-      <div class="chips" id="guideChips"></div>
-      <p class="footnote" style="margin:0 0 10px">작물을 누르면 난이도·심는 시기·물 주기·주의점이 자세히 나와요.</p>
-      <div id="guideList"></div>
-      <p class="footnote">난이도와 재배 기간은 주말농장 초보 기준이에요. 심는 시기는 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이고, 그해 날씨에 따라 달라질 수 있어요.</p>
-    </div>
-
-    <!-- 병해충 -->
-    <div id="segPest" hidden>
-      <h2 class="sec-title" style="margin-top:4px">🩺 병해충 도움</h2>
-      <div class="searchwrap">
-        <div class="srch">
-          <span class="srch-ic" aria-hidden="true">🔍</span>
-          <input type="text" id="pestSearch" inputmode="text" autocomplete="off" autocorrect="off"
-            spellcheck="false" placeholder="병 이름·작물 이름으로 찾기" aria-label="병해충 이름이나 작물 이름으로 찾기">
-          <button type="button" class="srch-x" id="pestSearchX" aria-label="검색어 지우기" hidden>✕</button>
-        </div>
-      </div>
-      <p class="srch-count" id="pestCount" hidden></p>
-      <div class="chips pmode" id="pestModes">
-        <button type="button" class="chip on" data-pmode="crop">🌱 작물별로 보기</button>
-        <button type="button" class="chip" data-pmode="symptom">🩺 증상으로 찾기</button>
-      </div>
-
-      <div id="pestCropWrap">
-        <p class="footnote" style="margin:0 0 12px">작물을 누르면 병해충 목록이 열려요. 병 이름을 누르면 증상과 지금 할 일이 크게 나와요.</p>
-        <div id="pestGroups"></div>
-        <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>
-      </div>
-
-      <div id="pestSymWrap" hidden>
-        <p class="footnote" style="margin:0 0 12px">요즘 자주 생기는 증상이에요. 누르면 원인과 대처법이 크게 나와요.</p>
-        <div id="pestBtns"></div>
-        <div id="pestAnswer"></div>
-      </div>
-
-      <div id="pestResultWrap" hidden>
-        <div id="pestResults"></div>
-      </div>
-
-      <button class="bigbtn" id="openPhoto2" type="button">📷 사진 올려서 바로 진단하기</button>
-      <p class="footnote">사진은 휴대폰 밖으로 올라가지 않아요. 사진에서 보이는 증상을 함께 눌러 주세요.<br>약을 칠 때는 그 작물에 등록된 약만, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요.</p>
-    </div>
-
-    <!-- 건강 도감 (작물 기준 · 표로 보는 효능/주의/궁합) -->
-    <div id="segHealth" hidden>
-      <div class="hh">
-        <div class="hh-k">작물 43가지</div>
-        <h2>건강 도감</h2>
-        <p>작물 이름이나 효능(변비·혈압·눈 건강…)으로 찾아 <b>효능 · 주의할 점 · 나쁜 궁합</b>을 표로 봐요.</p>
-      </div>
-      <div class="searchwrap">
-        <div class="srch">
-          <span class="srch-ic" aria-hidden="true">🔍</span>
-          <input type="text" id="healthSearch" inputmode="text" autocomplete="off" autocorrect="off"
-            spellcheck="false" placeholder="작물·효능으로 찾기 (변비, 혈압)" aria-label="건강 도감에서 작물 이름이나 효능으로 찾기">
-          <button type="button" class="srch-x" id="healthSearchX" aria-label="검색어 지우기" hidden>✕</button>
-        </div>
-      </div>
-      <p class="srch-count" id="healthCount" hidden></p>
-      <div id="healthGroups"></div>
-      <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr)·국가표준식품성분표·식품의약품안전처 자료를 초보 텃밭 기준으로 줄여 썼어요. 참고용 정보이며, 질환이 있거나 약을 복용 중이면 전문가와 상담하세요.</p>
+      <button class="v8btn lime" id="gardenPhotoBtn2" type="button" style="margin-top:6px">📷 텃밭 사진 등록하기</button>
+      <button class="v8btn soft" id="openHarvestLog2" type="button">🧺 수확 기록 보기</button>
+      <button class="v8btn soft" id="openBackup" type="button">💾 내 기록 백업·복구</button>
+      <p class="footnote">일정은 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
     </div>
   </section>
 
   <!-- 달력 -->
-  <section id="view-cal" hidden>
-    <div class="seg two" id="calSeg">
-      <button class="segbtn on" data-calseg="timeline">📊<br>성장 달력</button>
-      <button class="segbtn" data-calseg="month">🗓<br>월간 달력</button>
-    </div>
+  <section id="view-cal" class="tabview" hidden>
+    <div class="pad">
+      <div class="pagetitle"><span class="ci" aria-hidden="true">📅</span><h1>달력</h1>
+        <span class="sp"><button class="tbtn" id="calTodayBtn" type="button">오늘</button></span></div>
 
-    <!-- 성장 단계 달력 (6안 · 4단계 구간 박스) -->
-    <div id="segGrow">
-      <div class="gsum" id="growSum"></div>
-      <div class="zbase" id="growZone"></div>
-      <div id="growList"></div>
-    </div>
-
-    <!-- 월간 달력 -->
-    <div id="segMonth" hidden>
-      <div class="cal-head">
-        <button class="navbtn" id="prevMonth">‹</button>
-        <div class="month" id="monthLabel"></div>
-        <button class="navbtn" id="nextMonth">›</button>
+      <div class="card2">
+        <div class="mhead">
+          <button class="mnav" id="prevMonth" type="button" aria-label="지난달">‹</button>
+          <b id="monthLabel"></b>
+          <button class="mnav" id="nextMonth" type="button" aria-label="다음달">›</button>
+        </div>
+        <div class="mcal" id="dowRow"></div>
+        <div class="mcal" id="calGrid" style="margin-top:2px"></div>
+        <div class="calleg"><span><i class="dot water"></i>물</span><span><i class="dot fert"></i>거름</span>
+          <span><i class="dot med"></i>약</span><span><i class="dot work"></i>손질</span><span><i class="dot harv"></i>수확</span>
+          <span><i class="dot jrn"></i>한 일</span></div>
       </div>
-      <div class="grid" id="dowRow"></div>
-      <div class="grid" id="calGrid" style="margin-top:6px"></div>
-      <div class="calleg"><span><i class="dot"></i>할 일</span><span><i class="dot jrn"></i>한 일(일지)</span></div>
-      <h2 class="sec-title" id="dayTitle">이 날 할 일</h2>
-      <div id="listDay"></div>
-      <h2 class="sec-title" id="doneTitle">이 날 한 일</h2>
-      <div id="listDone"></div>
+
+      <div class="card2">
+        <div class="chead"><span class="ci" aria-hidden="true">✅</span><span class="ttl" id="dayTitle">이 날 할 일</span></div>
+        <div id="listDay"></div>
+        <div class="chead" style="margin-top:12px"><span class="ci" aria-hidden="true">📔</span><span class="ttl" id="doneTitle">이 날 한 일</span></div>
+        <div id="listDone"></div>
+      </div>
+
+      <div class="card2">
+        <div class="chead"><span class="ci" aria-hidden="true">🗓</span><span class="ttl">이번 주 일정</span>
+          <button class="more" type="button" data-bundle="weekend">더보기 ›</button></div>
+        <div id="weekList"></div>
+      </div>
+
+      <div class="tipcard">
+        <span class="ti" aria-hidden="true">💡</span>
+        <span class="tt"><b>농사 TIP</b><span id="tipText">토마토는 햇빛을 충분히 받아야 열매가 잘 맺혀요!</span></span>
+        <img class="timg" id="tipImg" src="./assets/crops/tomato.webp" alt="">
+      </div>
+
+      <div class="sechead"><span class="ci" aria-hidden="true">📊</span><span class="ttl">성장 달력</span></div>
+      <div id="segGrow">
+        <div class="gsum" id="growSum"></div>
+        <div class="zbase" id="growZone"></div>
+        <div id="growList"></div>
+      </div>
     </div>
   </section>
 
-  <footer class="sitefoot">
-    <div>일정 근거 농촌진흥청 농사로 · 날씨 Open-Meteo</div>
-    <div><a href="./privacy.html">개인정보처리방침</a></div>
-  </footer>
+  <!-- 도감 · 병해충 -->
+  <section id="view-book" class="tabview" hidden>
+    <div class="pad">
+      <div class="pagetitle"><span class="ci" aria-hidden="true">📖</span><h1 id="bookTitle">작물 도감</h1>
+        <span class="sp"><button class="tbtn" id="bookSearchBtn" type="button" aria-label="검색">🔍 검색</button></span></div>
+
+      <div class="seg3" id="bookSeg">
+        <button class="on" data-seg="guide" type="button">작물 도감</button>
+        <button data-seg="pest" type="button">병해충 진단</button>
+        <button data-seg="health" type="button">건강 도감</button>
+      </div>
+
+      <!-- 작물 도감 -->
+      <div id="segGuide">
+        <div class="searchwrap">
+          <div class="srch">
+            <span class="srch-ic" aria-hidden="true">🔍</span>
+            <input type="text" id="guideSearch" inputmode="text" autocomplete="off" autocorrect="off"
+              spellcheck="false" placeholder="작물 이름으로 찾기" aria-label="도감에서 작물 이름으로 찾기">
+            <button type="button" class="srch-x" id="guideSearchX" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+        </div>
+        <p class="srch-count" id="guideCount" hidden></p>
+        <div class="bookcols">
+          <div class="catmenu" id="guideCats"></div>
+          <div>
+            <div class="cgrid" id="guideList"></div>
+          </div>
+        </div>
+        <p class="footnote">작물을 누르면 난이도·심는 시기·물 주기·주의점이 자세히 나와요.<br>난이도와 재배 기간은 주말농장 초보 기준이고, 심는 시기는 농촌진흥청 농사로 자료의 평균값이에요.</p>
+      </div>
+
+      <!-- 병해충 -->
+      <div id="segPest" hidden>
+        <div class="phhero">
+          <img src="./assets/pest-leaf.webp" alt="벌레가 먹은 잎 예시 사진">
+          <div class="cap">사진을 찍거나 갤러리에서 선택해 주세요</div>
+        </div>
+        <div class="phbtns">
+          <button class="phbtn cam" id="openPhoto3" type="button">📷 사진 촬영</button>
+          <button class="phbtn gal" id="openPhoto4" type="button">🖼️ 사진 선택</button>
+        </div>
+
+        <div class="searchwrap">
+          <div class="srch">
+            <span class="srch-ic" aria-hidden="true">🔍</span>
+            <input type="text" id="pestSearch" inputmode="text" autocomplete="off" autocorrect="off"
+              spellcheck="false" placeholder="병 이름·작물 이름으로 찾기" aria-label="병해충 이름이나 작물 이름으로 찾기">
+            <button type="button" class="srch-x" id="pestSearchX" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+        </div>
+        <p class="srch-count" id="pestCount" hidden></p>
+        <div class="chips pmode" id="pestModes">
+          <button type="button" class="chip on" data-pmode="crop">🌱 작물별로 보기</button>
+          <button type="button" class="chip" data-pmode="symptom">🩺 증상으로 찾기</button>
+        </div>
+
+        <div id="pestCropWrap">
+          <p class="footnote" style="margin:0 0 12px">작물을 누르면 병해충 목록이 열려요. 병 이름을 누르면 증상과 지금 할 일이 크게 나와요.</p>
+          <div id="pestGroups"></div>
+          <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>
+        </div>
+
+        <div id="pestSymWrap" hidden>
+          <p class="footnote" style="margin:0 0 12px">요즘 자주 생기는 증상이에요. 누르면 원인과 대처법이 크게 나와요.</p>
+          <div id="pestBtns"></div>
+          <div id="pestAnswer"></div>
+        </div>
+
+        <div id="pestResultWrap" hidden>
+          <div id="pestResults"></div>
+        </div>
+
+        <button class="v8btn soft" id="openPhoto2" type="button">📷 사진으로 바로 진단하기</button>
+        <p class="footnote">사진은 휴대폰 밖으로 올라가지 않아요. 사진에서 보이는 증상을 함께 눌러 주세요.<br>약을 칠 때는 그 작물에 등록된 약만, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요.</p>
+      </div>
+
+      <!-- 건강 도감 (작물 기준 · 표로 보는 효능/주의/궁합) -->
+      <div id="segHealth" hidden>
+        <div class="hh">
+          <div class="hh-k">작물 43가지</div>
+          <h2>건강 도감</h2>
+          <p>작물 이름이나 효능(변비·혈압·눈 건강…)으로 찾아 <b>효능 · 주의할 점 · 나쁜 궁합</b>을 표로 봐요.</p>
+        </div>
+        <div class="searchwrap">
+          <div class="srch">
+            <span class="srch-ic" aria-hidden="true">🔍</span>
+            <input type="text" id="healthSearch" inputmode="text" autocomplete="off" autocorrect="off"
+              spellcheck="false" placeholder="작물·효능으로 찾기 (변비, 혈압)" aria-label="건강 도감에서 작물 이름이나 효능으로 찾기">
+            <button type="button" class="srch-x" id="healthSearchX" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+        </div>
+        <p class="srch-count" id="healthCount" hidden></p>
+        <div id="healthGroups"></div>
+        <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr)·국가표준식품성분표·식품의약품안전처 자료를 초보 텃밭 기준으로 줄여 썼어요. 참고용 정보이며, 질환이 있거나 약을 복용 중이면 전문가와 상담하세요.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <div class="tabs">
-  <button class="tab on" data-tab="today"><span class="ic">🏡</span>오늘</button>
+  <button class="tab on" data-tab="today"><span class="ic">🏠</span>오늘</button>
   <button class="tab" data-tab="garden"><span class="ic">🌱</span>내 텃밭</button>
-  <button class="tab" data-tab="cal"><span class="ic">🗓</span>달력</button>
+  <button class="tab" data-tab="cal"><span class="ic">📅</span>달력</button>
   <button class="tab" data-tab="book"><span class="ic">📖</span>도감</button>
 </div>
 
@@ -1205,6 +1633,10 @@
     </div>
   </div>
   <div class="field">
+    <label>무게 (kg · 몰라도 돼요)</label>
+    <input type="number" id="finKg" inputmode="decimal" step="0.1" min="0" placeholder="예: 2.5">
+  </div>
+  <div class="field">
     <label>한 줄 메모 (안 써도 돼요)</label>
     <input type="text" id="finMemo" maxlength="120" placeholder="예: 벌레 없이 잘 컸음">
   </div>
@@ -1212,6 +1644,67 @@
   <button class="bigbtn ghost" id="closeFinishBottom" style="margin-top:10px">닫기</button>
  </div>
 </div>
+
+<!-- 수확 기록 (올해·작년·전체 · 작물별 kg) -->
+<div class="page" id="harvestLogPage" role="dialog" aria-modal="true" aria-label="수확 기록">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="closeHarvestLog">← 뒤로</button>
+    <h2>수확 기록</h2>
+  </div>
+  <div class="hltabs" id="hlTabs">
+    <button class="on" type="button" data-hl="year">올해</button>
+    <button type="button" data-hl="last">작년</button>
+    <button type="button" data-hl="all">전체</button>
+  </div>
+  <div class="card2 hltotal">
+    <div class="hk">
+      <div class="kl">총 수확량</div>
+      <div class="kv" id="hlTotal">0 kg</div>
+      <div class="kd" id="hlDelta">아직 기록이 없어요</div>
+    </div>
+    <img src="./assets/harvest-basket.webp" alt="채소 바구니">
+  </div>
+  <div class="card2">
+    <div class="chead"><span class="ci" aria-hidden="true">📊</span><span class="ttl">작물별 수확량</span>
+      <span class="more" id="hlBarNote"></span></div>
+    <div id="hlBars"></div>
+  </div>
+  <div class="card2">
+    <div class="chead"><span class="ci" aria-hidden="true">📝</span><span class="ttl">기록</span></div>
+    <div id="hlList"></div>
+    <button class="v8btn soft" id="hlAdd" type="button" style="margin-top:10px">＋ 수확량 직접 적기</button>
+  </div>
+  <p class="footnote">수확 기록 시트에서 적은 것과 여기서 직접 적은 것이 함께 쌓여요. kg을 비워 두면 개수만 기록돼요.</p>
+ </div>
+</div>
+
+<!-- 수확량 적기/고치기 -->
+<div class="page" id="hlSheet" role="dialog" aria-modal="true" aria-label="수확량 기록">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="closeHlSheet">← 뒤로</button>
+    <h2 id="hlSheetTitle">수확량 적기</h2>
+  </div>
+  <p class="hint" id="hlSheetHint">작물과 무게를 적어 두면 작물별 수확량이 쌓여요.</p>
+  <div class="field">
+    <label>작물</label>
+    <select id="hlCrop"></select>
+  </div>
+  <div class="field">
+    <label>언제 땄어요?</label>
+    <input type="date" id="hlDate">
+  </div>
+  <div class="field">
+    <label>무게 (kg)</label>
+    <input type="number" id="hlKg" inputmode="decimal" step="0.1" min="0" placeholder="예: 2.5">
+  </div>
+  <button class="bigbtn" id="hlSave">저장</button>
+  <button class="bigbtn ghost danger" id="hlDelete" style="margin-top:10px" hidden>이 기록 지우기</button>
+ </div>
+</div>
+
+<input type="file" id="gardenPhotoInput" accept="image/*" hidden>
 
 <!-- 일지 (전체 화면 페이지) -->
 <div class="page" id="journalSheet" role="dialog" aria-modal="true" aria-label="오늘 일지">
@@ -2320,8 +2813,7 @@ window.addEventListener('popstate', () => {
 function renderToday(){
   const {entries, weekend, week, harvest, overdue} = computeBuckets();
 
-  /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다
-     (수확을 끝낸 기록이 있으면 처음 온 사람이 아니므로 숨긴다) */
+  /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다 */
   const ob = $('#onboard');
   if (ob) ob.hidden = loadEntries().length > 0;
   $('#wkNum').textContent = weekend.length;
@@ -2331,13 +2823,115 @@ function renderToday(){
       ? '가지 · ' + (ktxt ? ktxt : '이번 주말까지') + (overdue ? ' · 밀린 일 ' + overdue + '개' : '')
       : '이번 주말에 할 일이 없어요' + (entries.length ? ' · 심은 작물 ' + entries.length + '가지' : '');
 
-  /* 주말·다음 주는 요약 행만 — 전체 목록은 누르면 별도 페이지에서 */
   $('#bundleWeekend').innerHTML = bundleSummaryHtml('weekend', weekend);
   $('#bundleWeek').innerHTML = bundleSummaryHtml('week', week);
 
-  ['#titleHarvest','#listHarvest'].forEach(s => { $(s).style.display = entries.length ? '' : 'none'; });
-  $('#listHarvest').innerHTML = harvest.length ? harvest.map(x => taskCard(x.e, x.it)).join('')
-                                               : '<div class="empty">아직 수확할 때가 안 됐어요</div>';
+  ['#titleHarvest','#listHarvest'].forEach(sel => { const el = $(sel); if (el) el.style.display = entries.length ? '' : 'none'; });
+  $('#listHarvest').innerHTML = harvest.length
+      ? harvest.slice(0, 6).map(x => wrowHtml(x.e, x.it)).join('')
+      : '<div class="tempty">아직 수확할 때가 안 됐어요</div>';
+
+  renderTodayTasks();
+  renderGardenPreview();
+  renderHarvLink();
+}
+
+/* 한 줄 일정 행 (오늘·곧 수확·이번 주에서 같이 쓴다) */
+const KIND_EMOJI = {water:'💧', fert:'🌱', med:'🛡️', work:'✂️', harv:'🌾'};
+function wrowHtml(e, it, tag){
+  const d = dayDiff(TODAY, it.date);
+  const label = it.kind === 'harv' ? e.crop + ' 수확' : it.label;
+  const when = it.month ? (it.span || '') : (it.date.slice(5).replace('-','/'));
+  const sub = esc(e.crop) + ' · ' + esc(when) + (d < 0 ? ' · ' + Math.abs(d) + '일 지남' : '');
+  return '<div class="wrow">' +
+    '<span class="wi" aria-hidden="true">' + (KIND_EMOJI[it.kind] || '🌿') + '</span>' +
+    '<button class="wt2" type="button" data-open="' + e.id + '"><b>' + esc(label) + '</b><span>' + sub + '</span></button>' +
+    (tag || '') +
+    '<button class="ck" type="button" data-chk="' + e.id + '|' + esc(it.key) + '" aria-label="완료">✓</button></div>';
+}
+
+/* 오늘 할 일 — 오늘 날짜 일정 + 내가 적은 할 일, 없으면 다가오는 일 한 줄 */
+function todayRows(){
+  const rows = [];
+  activeEntries().forEach(e => scheduleOf(e).forEach(it => {
+    if (isDone(e.id, it.key) || it.treePast) return;
+    const d = dayDiff(TODAY, it.date);
+    if (d === 0) rows.push({kind:'auto', e, it, d});
+    else if (d < 0 && d >= -3 && it.kind !== 'harv') rows.push({kind:'auto', e, it, d});
+  }));
+  todosOf(TODAY).filter(t => !isTodoDone(TODAY, t.id)).forEach(t => rows.push({kind:'own', own:t, d:0}));
+  rows.sort((a, b) => (a.d || 0) - (b.d || 0));
+  return rows;
+}
+function renderTodayTasks(){
+  const box = $('#todayTasks');
+  if (!box) return;
+  const rows = todayRows();
+  let html = '';
+  if (!rows.length){
+    const nx = [];
+    activeEntries().forEach(e => scheduleOf(e).forEach(it => {
+      if (isDone(e.id, it.key) || it.treePast) return;
+      const d = dayDiff(TODAY, it.date);
+      if (d > 0 && d <= 7) nx.push({e, it, d});
+    }));
+    nx.sort((a, b) => a.d - b.d);
+    html = '<div class="tempty">오늘 할 일이 없어요 🌿' +
+      (nx[0] ? '<br>다음 일은 ' + nx[0].d + '일 뒤 · ' + esc(nx[0].it.kind === 'harv' ? nx[0].e.crop + ' 수확' : nx[0].it.label) : '') +
+      '</div>';
+  } else {
+    html = rows.slice(0, 3).map(x => {
+      if (x.kind === 'own'){
+        return '<div class="trow"><button class="ck" type="button" data-chk="todo:' + TODAY + '|' + esc(x.own.id) + '" aria-label="완료">✓</button>' +
+          '<span class="tbody"><span class="tname">' + esc(x.own.title) + '</span>' +
+          '<span class="tsub">내가 적은 할 일</span></span></div>';
+      }
+      const label = x.it.kind === 'harv' ? x.e.crop + ' 수확' : x.it.label;
+      return '<div class="trow"><button class="ck" type="button" data-chk="' + x.e.id + '|' + esc(x.it.key) + '" aria-label="완료">✓</button>' +
+        '<span class="tbody"><span class="tname">' + esc(label) + '</span>' +
+        '<span class="tsub">' + esc(x.e.crop) + ' · ' + (x.d < 0 ? Math.abs(x.d) + '일 지남' : '오늘') + '</span></span></div>';
+    }).join('');
+    if (rows.length > 3){
+      html += '<button class="more" type="button" data-gotab="cal" style="margin-left:2px">' +
+        (rows.length - 3) + '개 더 있어요 ›</button>';
+    }
+  }
+  box.innerHTML = html;
+  const img = $('#todayPhoto');
+  const first = rows.find(x => x.e);
+  if (img){
+    if (first){ img.src = cropPhoto(first.e.crop); img.hidden = false; }
+    else img.hidden = true;
+  }
+}
+
+/* 내 텃밭 2열 미리보기 */
+function renderGardenPreview(){
+  const box = $('#gardenPreview');
+  if (!box) return;
+  const list = gardenList(activeEntries()).slice(0, 4);
+  if (!list.length){
+    box.innerHTML = '<div class="pempty">아직 심은 작물이 없어요.<br>‘내 텃밭’에서 첫 작물을 심어 보세요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(e => {
+    const pr = cropProgress(e);
+    const bd = harvestBadge(pr.left, pr.tree);
+    return '<button class="pcard" type="button" data-open="' + e.id + '" aria-label="' + esc(e.crop) + ' 자세히">' +
+      '<img src="' + cropPhoto(e.crop) + '" alt="" loading="lazy">' +
+      '<span class="pb"><span class="pn">' + esc(e.crop) + '</span>' +
+      '<span class="pbar"><i style="width:' + pr.pct + '%"></i></span>' +
+      '<span class="pmeta"><span>' + pr.pct + '%</span><b>' + esc(bd.short) + '</b></span></span></button>';
+  }).join('');
+}
+
+/* 수확 기록 바로가기 줄 */
+function renderHarvLink(){
+  const sub = $('#harvLinkSub');
+  if (!sub) return;
+  const recs = hlAll().filter(r => String(r.date).slice(0, 4) === TODAY.slice(0, 4));
+  const kg = Math.round(recs.reduce((s, r) => s + r.kg, 0) * 10) / 10;
+  sub.textContent = recs.length ? '올해 ' + kg + ' kg · 기록 ' + recs.length + '건' : '올해 수확량과 작물별 기록을 봐요';
 }
 
 function renderGarden(){
@@ -2349,10 +2943,12 @@ function renderGarden(){
   renderGardenDone(done);
   renderHiddenBox();
   renderRecTop();
+  const gc = $('#gardenCount');
+  if (gc) gc.textContent = '작물 ' + entries.length + '종 재배 중';
   if (!entries.length){
     $('#listGarden').innerHTML = all.length
-        ? '<div class="empty">지금 키우는 작물이 없어요.<br>아래 ‘수확 끝난 작물’에서 다시 키우거나, 위의 ‘+ 작물 심기’로 새로 심어 보세요.</div>'
-        : '<div class="empty">아직 심은 작물이 없어요.<br>위의 ‘+ 작물 심기’ 버튼을 눌러 첫 작물을 넣어 보세요.</div>';
+        ? '<div class="empty">지금 키우는 작물이 없어요.<br>아래 ‘수확 끝난 작물’에서 다시 키우거나, 위의 ‘텃밭 관리 +’로 새로 심어 보세요.</div>'
+        : '<div class="empty">아직 심은 작물이 없어요.<br>위의 ‘텃밭 관리 +’ 버튼을 눌러 첫 작물을 넣어 보세요.</div>';
     return;
   }
   if (!list.length){
@@ -2362,45 +2958,31 @@ function renderGarden(){
   $('#listGarden').innerHTML = list.map(e => {
     const info = cropInfo(e.crop);
     const sch = scheduleOf(e);
-    const upcoming = sch.find(it => !isDone(e.id, it.key) && !it.treePast);
-    const next = upcoming || (info.months ? null : sch.find(it => !isDone(e.id, it.key)));
+    const pr = cropProgress(e);
+    const bd = harvestBadge(pr.left, pr.tree);
     const grown = dayDiff(e.date, TODAY);
     const dday = info.months && grown >= 365
-        ? Math.floor(grown/365) + '년차'
+        ? Math.floor(grown / 365) + '년차'
         : 'D+' + Math.max(0, grown);
-    const nextHtml = next ? (()=>{
-      const diff = dayDiff(TODAY, next.date);
-      const rel = diff === 0 ? '오늘 할 일이에요'
-          : (next.treeNow ? '지금 하는 일이에요'
-          : (diff > 0 ? diff+'일 뒤 · '+next.date.slice(5).replace('-','/')
-          : (next.treePast ? '올해는 지났어요' : Math.abs(diff)+'일 지났어요 · '+next.date.slice(5).replace('-','/'))));
-      const when = next.month ? next.span + ' · ' + rel : rel;
-      const label = next.kind==='harv' ? '수확할 때가 다가와요' : next.label;
-      return '<div class="next"><div class="body"><div class="label">'+pill(next.kind)+label+'</div>'+
-        '<div class="when">'+when+'</div></div>'+
-        '<button class="check sm '+(isDone(e.id,next.key)?'on':'')+'" data-chk="'+e.id+'|'+next.key+'" aria-label="완료">✓</button></div>';
-    })() : (info.months
-        ? '<div class="next"><div class="body"><div class="label">올해 일정은 다 지났어요</div>'+
-          '<div class="when">내년 '+sch[0].span+' '+sch[0].label+'부터 다시 알려드릴게요</div></div></div>'
-        : '<div class="next"><div class="body"><div class="label">할 일을 다 했어요 🌿</div></div></div>');
-
-    const sum = harvestSummary(e.id, unitOf(e));
-    /* 「수확 가까운 순」으로 보고 있을 때는 왜 이 순서인지 보이게 수확 때를 한 줄 더 적는다 */
-    const harvLine = gardenSort === 'harv' ? '<div class="hsum">' + esc(harvOrderLine(e)) + '</div>' : '';
-    return '<div class="card">'+
-      '<div class="entry-head" data-open="'+e.id+'" role="button" aria-label="전체 일정 보기">'+
-        '<div class="emoji">'+info.emoji+'</div>'+
-        '<div class="body" style="flex:1;min-width:0"><div class="name">'+e.crop+'</div>'+
-        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw">'+e.count+unitOf(e)+'</span></div>'+
-        '<div class="chev">전체 일정 보기 ›</div></div>'+
-        '<div class="dday">'+dday+'</div>'+
-      '</div>'+
-      nextHtml +
-      harvLine +
-      (sum ? '<div class="hsum">🧺 '+sum+'</div>' : '') +
-      '<button class="harvbtn" data-harv="'+e.id+'">+ 수확 기록</button>'+
-      '<button class="finbtn" data-fin="'+e.id+'">🧺 수확 끝냄 (정리하기)</button>'+
-      '<div class="delrow"><button class="del" data-del="'+e.id+'">지우기</button></div>'+
+    const next = sch.find(it => !isDone(e.id, it.key) && !it.treePast);
+    const nextTxt = next
+        ? (next.kind === 'harv' ? '수확할 때가 다가와요' : next.label)
+        : '할 일을 다 했어요 🌿';
+    return '<div class="crow">' +
+      '<img class="cimg" src="' + cropPhoto(e.crop) + '" alt="" loading="lazy" data-open="' + e.id + '" role="button" tabindex="0">' +
+      '<button class="cbody" type="button" data-open="' + e.id + '">' +
+        '<span class="cn">' + esc(e.crop) + '</span>' +
+        '<span class="csub">' + esc(nextTxt) + ' · ' + dday + '</span>' +
+        '<span class="cbar"><i style="width:' + pr.pct + '%"></i></span>' +
+        '<span class="cper">' + pr.pct + '% 성장 중 · ' + e.count + unitOf(e) + '</span>' +
+      '</button>' +
+      '<button class="cbadge ' + bd.cls + '" type="button" data-acts="' + e.id + '" aria-expanded="false" aria-controls="cacts-' + e.id + '">' +
+        '<b>' + esc(bd.top) + '</b>' + esc(bd.bot) + '</button>' +
+    '</div>' +
+    '<div class="cacts" id="cacts-' + e.id + '" hidden>' +
+      '<button type="button" data-harv="' + e.id + '">🧺 수확 기록</button>' +
+      '<button type="button" data-fin="' + e.id + '">수확 끝냄</button>' +
+      '<button type="button" class="warn" data-del="' + e.id + '">지우기</button>' +
     '</div>';
   }).join('');
 }
@@ -2997,23 +3579,38 @@ function emptyHTML(attr){
 function countText(n, q){ return '‘' + q + '’ ' + n + '개 찾았어요'; }
 
 let guideGroup = '전체';
+const GUIDE_CATS = ['전체', '잎채소', '열매채소', '뿌리채소', '콩과작물', '과수·기타'];
+function guideCatOf(name){
+  const c = CROPS.find(x => x.name === name);
+  if (!c) return '과수·기타';
+  if (c.group === '잎채소') return '잎채소';
+  if (c.group === '열매채소') return '열매채소';
+  if (c.group === '과수·나무') return '과수·기타';
+  return (name === '콩' || name === '옥수수') ? '콩과작물' : '뿌리채소';
+}
 function renderGuide(){
-  $('#guideChips').innerHTML = ['전체'].concat(GROUPS).map(g =>
-    '<button class="chip ' + (g===guideGroup?'on':'') + '" data-gg="' + g + '">' + g + '</button>').join('');
+  const cats = $('#guideCats');
+  if (cats){
+    cats.innerHTML = GUIDE_CATS.map(g =>
+      '<button class="catbtn ' + (g === guideGroup ? 'on' : '') + '" type="button" data-gg="' + g + '">' + g + '</button>').join('');
+  }
   const q = ($('#guideSearch').value || '').trim();
   $('#guideSearchX').hidden = !q;
-  const list = filterCrops(q, guideGroup);
+  const base = CROPS.filter(c => guideGroup === '전체' || guideCatOf(c.name) === guideGroup);
+  const list = !normQ(q) ? base
+    : base.map((c, i) => ({c, i, s: scoreOf(c, q)})).sort((a, b) => a.s - b.s || a.i - b.i).map(o => o.c);
   $('#guideCount').hidden = !q || !list.length;
   $('#guideCount').textContent = ($('#guideCount').hidden ? '' : countText(list.length, q));
   if (!list.length){ $('#guideList').innerHTML = emptyHTML('data-quick'); return; }
   $('#guideList').innerHTML = list.map(c => {
     const g = GUIDE[c.name] || {};
-    return '<div class="gcard" data-guide="' + c.name + '" role="button" aria-label="' + c.name + ' 도감 보기">' +
-      '<div class="ge">' + c.emoji + '</div>' +
-      '<div class="gn">' + c.name + '</div>' +
-      '<span class="lvl ' + levelCls(g.level) + '">' + (g.level || '보통') + '</span>' +
-      '<div class="gm">재배 ' + (g.days || '-') + '</div>' +
-      '</div>';
+    const desc = (g.level ? g.level : '보통') + (g.days ? ' · ' + g.days : '');
+    return '<button class="dcard2" type="button" data-guide="' + c.name + '" aria-label="' + c.name + ' 도감 보기">' +
+      '<span class="dimg"><img src="' + cropPhoto(c.name) + '" alt="" loading="lazy"' +
+        ' onerror="this.closest(\'.dimg\').classList.add(\'noimg\')">' +
+        '<span class="demb" aria-hidden="true">' + c.emoji + '</span></span>' +
+      '<span class="db"><span class="dn">' + c.name + '</span><span class="dm">' + esc(desc) + '</span></span>' +
+    '</button>';
   }).join('');
 }
 
@@ -5462,7 +6059,9 @@ function openHealth(name){
 
 /* ---- 도감 탭 ---- */
 let bookSeg = 'guide';
+const BOOK_TITLES = {guide:'작물 도감', pest:'병해충 진단', health:'건강 도감'};
 function renderBook(){
+  const bt = $('#bookTitle'); if (bt) bt.textContent = BOOK_TITLES[bookSeg] || '도감';
   document.querySelectorAll('[data-seg]').forEach(b => b.classList.toggle('on', b.dataset.seg === bookSeg));
   $('#segGuide').hidden = bookSeg !== 'guide';
   $('#segPest').hidden = bookSeg !== 'pest';
@@ -6106,10 +6705,40 @@ function renderGrow(){
 }
 
 function renderCalView(){
-  document.querySelectorAll('[data-calseg]').forEach(b => b.classList.toggle('on', b.dataset.calseg === calSeg));
-  $('#segGrow').hidden = calSeg !== 'timeline';
-  $('#segMonth').hidden = calSeg !== 'month';
-  if (calSeg === 'timeline') renderGrow(); else renderCal();
+  renderGrow();
+  renderCal();
+  renderWeekList();
+}
+
+/* 이번 주 일정 (오늘부터 7일) — 달력 탭 가운데 카드 */
+function renderWeekList(){
+  const box = $('#weekList');
+  if (!box) return;
+  const rows = [];
+  activeEntries().forEach(e => scheduleOf(e).forEach(it => {
+    if (isDone(e.id, it.key) || it.treePast) return;
+    const d = dayDiff(TODAY, it.date);
+    if (d >= 0 && d <= 6) rows.push({e, it, d});
+  }));
+  todosOf(TODAY).filter(t => !isTodoDone(TODAY, t.id)).forEach(t => rows.push({own:t, d:0}));
+  rows.sort((a, b) => a.d - b.d || String(a.it ? a.it.date : '').localeCompare(String(b.it ? b.it.date : '')));
+  if (!rows.length){
+    box.innerHTML = '<div class="tempty">이번 주는 할 일이 없어요 🌿</div>';
+    return;
+  }
+  box.innerHTML = rows.slice(0, 6).map(x => {
+    if (x.own){
+      return '<div class="wrow"><span class="wi" aria-hidden="true">📝</span>' +
+        '<span class="wt2"><b>' + esc(x.own.title) + '</b><span>내가 적은 할 일</span></span>' +
+        '<span class="wtag">오늘</span></div>';
+    }
+    const tag = x.d === 0 ? '<span class="wtag">오늘</span>'
+      : '<span class="wtag soon">' + DOW[parse(x.it.date).getDay()] + '요일</span>';
+    const label = x.it.kind === 'harv' ? x.e.crop + ' 수확' : x.it.label;
+    return '<div class="wrow"><span class="wi" aria-hidden="true">' + (KIND_EMOJI[x.it.kind] || '🌿') + '</span>' +
+      '<button class="wt2" type="button" data-open="' + x.e.id + '"><b>' + esc(label) + '</b><span>' + esc(x.e.crop) +
+      ' · ' + x.it.date.slice(5).replace('-', '/') + '</span></button>' + tag + '</div>';
+  }).join('');
 }
 
 /* ---- 지역·날씨 조정 (권역 고르기 · 날씨에 맞춰 조정) ------------------
@@ -6345,6 +6974,7 @@ function openFinish(id){
   $('#finUnit').textContent = u;
   $('#finVal').textContent = '0';
   $('#finMemo').value = '';
+  if ($('#finKg')) $('#finKg').value = '';
   $('#finHint').textContent = withJosa(e.crop, '을', '를') + ' 수확 끝냄으로 정리하면 내 텃밭·성장 달력에서 접어 둘게요. 지우지는 않고, 내 텃밭 아래 ‘수확 끝난 작물’에서 다시 키울 수 있어요.';
   showSheet('#finishSheet');
 }
@@ -6353,9 +6983,11 @@ function saveFinishNow(){
   const e = loadEntries().find(x=>x.id===finTarget);
   if (!e){ closeSheet(); return; }
   const memo = ($('#finMemo').value || '').trim();
-  if (finCount > 0 || memo){
+  const kgEl = $('#finKg');
+  const kg = kgEl ? Math.round((Number(kgEl.value) || 0) * 10) / 10 : 0;
+  if (finCount > 0 || memo || kg > 0){
     localStorage.setItem('harvest:' + finTarget + ':' + Date.now(),
-      JSON.stringify({date: TODAY, count: finCount, kg: 0, memo}));
+      JSON.stringify({date: TODAY, count: finCount, kg, memo}));
   }
   setEntryDone(finTarget, true);
   lastDoneCrop = finTarget;
@@ -6369,7 +7001,7 @@ function saveFinishNow(){
 function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJournal(); renderBundleList(); }
 
 /* ---- 시트 열고 닫기 ---- */
-const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#backupSheet','#photoSheet'];
+const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#backupSheet','#photoSheet','#harvestLogPage','#hlSheet'];
 function closeSheet(){
   SHEETS.forEach(s => { const el = $(s); if (el) el.classList.remove('show'); });
   document.body.classList.remove('locked');
@@ -6389,11 +7021,34 @@ document.querySelectorAll('.tab').forEach(btn => {
     const t = btn.dataset.tab;
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b === btn));
     Object.entries(TABS).forEach(([k, sel]) => { $(sel).hidden = (k !== t); });
-    if (t === 'cal'){ calSeg = 'timeline'; renderCalView(); }
+    if (t === 'cal'){ renderCalView(); }
     if (t === 'garden') renderGarden();
     if (t === 'book') renderBook();
+    if (t === 'today') renderToday();
     window.scrollTo(0, 0);
   });
+});
+
+/* ---- 개편 화면 클릭 (탭 넘기기 · 작물 동작 펼치기 · 수확 기록) ---- */
+document.addEventListener('click', ev => {
+  const gt = ev.target.closest('[data-gotab]');
+  if (gt){ const tb = document.querySelector('.tab[data-tab="' + gt.dataset.gotab + '"]'); if (tb) tb.click(); return; }
+  const ac = ev.target.closest('[data-acts]');
+  if (ac){
+    const box = document.getElementById('cacts-' + ac.dataset.acts);
+    if (box){ const open = box.hidden; box.hidden = !open; ac.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    return;
+  }
+  const hl = ev.target.closest('[data-hl]');
+  if (hl){ hlTab = hl.dataset.hl; renderHarvestLog(); return; }
+  const he = ev.target.closest('[data-hledit]');
+  if (he){ openHlEditor(he.dataset.hledit); return; }
+  const hd = ev.target.closest('[data-hldel]');
+  if (hd){
+    const k = hd.dataset.hldel;
+    if (!hd.classList.contains('confirm')){ hd.classList.add('confirm'); hd.textContent = '정말?'; setTimeout(() => { if (hd.isConnected){ hd.classList.remove('confirm'); hd.textContent = '지우기'; } }, 4000); return; }
+    localStorage.removeItem(k); renderHarvestLog(); renderAll(); toast('수확 기록을 지웠어요'); return;
+  }
 });
 
 /* ---- 도감·병해충 클릭 ---- */
@@ -6805,6 +7460,17 @@ document.addEventListener('click', ev => {
 $('#closeSheet').addEventListener('click', closeSheet);
 $('#closeSheetBottom').addEventListener('click', closeSheet);
 $('#closeHarvest').addEventListener('click', closeSheet);
+$('#closeHarvestLog').addEventListener('click', closeHarvestLog);
+$('#closeHlSheet').addEventListener('click', () => { closeSheet(); renderHarvestLog(); showSheet('#harvestLogPage'); });
+$('#hlAdd').addEventListener('click', () => openHlEditor(null));
+$('#hlSave').addEventListener('click', saveHl);
+$('#hlDelete').addEventListener('click', () => { if (hlEditKey){ const k = hlEditKey; const b = $('#hlDelete'); if (!b.classList.contains('confirm')){ b.classList.add('confirm'); b.textContent = '정말 지울까요? (한 번 더)'; setTimeout(() => { b.classList.remove('confirm'); b.textContent = '이 기록 지우기'; }, 4000); return; } deleteHl(k); } });
+['#harvLink','#openHarvestLog2'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', openHarvestLog); });
+['#gardenPhotoBtn','#gardenPhotoBtn2'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', pickGardenPhoto); });
+$('#gardenPhotoInput').addEventListener('change', ev => { const f = ev.target.files && ev.target.files[0]; saveGardenPhoto(f); ev.target.value = ''; });
+['#openPhoto3','#openPhoto4'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', openPhotoSheet); });
+$('#bookSearchBtn').addEventListener('click', () => { if (bookSeg !== 'guide'){ bookSeg = 'guide'; renderBook(); } const inp = $('#guideSearch'); if (inp){ inp.scrollIntoView({block:'center'}); inp.focus(); } });
+$('#calTodayBtn').addEventListener('click', () => { calCursor = parse(TODAY); selectedDay = TODAY; renderCalView(); });
 $('#closeHarvestBottom').addEventListener('click', closeSheet);
 $('#closeJournal').addEventListener('click', closeSheet);
 $('#closeJournalBottom').addEventListener('click', closeSheet);
@@ -8158,16 +8824,238 @@ $('#locateBtn').addEventListener('click', locateRegion);
 $('#onboardLoc').addEventListener('click', () => { openRegionSheet(); locateRegion(); });
 $('#onboardPlant').addEventListener('click', () => { openSheet(); });
 
+/* ================= 2026-12-04 개편: 사진 · 진행률 · 수확 기록 ================= */
+const CROP_PHOTO = {
+  '배추':'baechu','상추':'sangchu','시금치':'sigeumchi','깻잎':'kkaennip','부추':'buchu','대파':'daepa',
+  '열무':'yeolmu','쑥갓':'ssukgat','고추':'gochu','토마토':'tomato','오이':'oi','호박':'hobak','가지':'gaji',
+  '콩':'kong','옥수수':'oksusu','감자':'gamja','고구마':'goguma','무':'mu','당근':'danggeun','양파':'yangpa',
+  '마늘':'maneul','참깨':'chamkkae','들깨':'deulkkae','감':'gam','대추':'daechu','사과':'sagwa','배':'bae',
+  '포도':'podo','매실':'maesil','블루베리':'blueberry','복숭아':'boksunga','자두':'jadu','무화과':'muhwagwa',
+  '밤':'bam','딸기':'ttalgi','수박':'subak','참외':'chamoe','피망·파프리카':'pimang','쪽파':'jjokpa',
+  '청경채':'cheonggyeongchae','케일':'keil','근대':'geundae','아욱':'auk'
+};
+function cropPhoto(name){ return './assets/crops/' + (CROP_PHOTO[name] || 'baechu') + '.webp'; }
+
+/* 심은 날 → 수확 때까지 얼마나 왔는지(%) · 수확까지 남은 날 */
+function cropProgress(e){
+  const info = cropInfo(e.crop);
+  const grown = Math.max(0, dayDiff(e.date, TODAY));
+  if (info && info.months){
+    const m = new Date().getMonth() + 1;
+    return {pct: Math.round((m - 1) / 12 * 100), left: null, tree: true};
+  }
+  const sch = scheduleOf(e);
+  const h = sch.find(it => it.kind === 'harv');
+  const total = h ? Math.max(1, dayDiff(e.date, h.date)) : 60;
+  const pct = Math.max(4, Math.min(100, Math.round(grown / total * 100)));
+  return {pct, left: h ? dayDiff(TODAY, h.date) : null, tree: false};
+}
+function harvestBadge(left, tree){
+  if (tree) return {cls:'', top:'올해', bot:'일정', short:'올해 일정'};
+  if (left == null) return {cls:'', top:'수확', bot:'-', short:'수확 -'};
+  if (left > 0) return {cls:'', top:'수확', bot:left + '일 전', short:'수확 ' + left + '일 전'};
+  if (left === 0) return {cls:'', top:'수확', bot:'오늘', short:'수확 오늘'};
+  return {cls:'over', top:'수확', bot:Math.abs(left) + '일 지남', short:'수확 ' + Math.abs(left) + '일 지남'};
+}
+
+/* ---- 수확 기록 (harvest: 기존 기록 + harvest_log: 직접 적은 기록) ---- */
+function hlAll(){
+  const entries = loadEntries();
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if (!k) continue;
+    let v = {};
+    try { v = JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { v = {}; }
+    if (k.indexOf('harvest_log:') === 0){
+      out.push({key:k, src:'log', entryId:'', crop:v.crop || '기타', unit:'kg',
+                date:v.date || TODAY, kg:Number(v.kg) || 0, count:Number(v.count) || 0, memo:v.memo || ''});
+    } else if (k.indexOf('harvest:') === 0){
+      const m = k.match(/^harvest:(.+):(\d+)$/);
+      if (!m) continue;
+      const e = entries.find(x => x.id === m[1]);
+      out.push({key:k, src:'harvest', entryId:m[1], crop:(e && e.crop) || '기타', unit:(e ? unitOf(e) : '개'),
+                date:v.date || TODAY, kg:Number(v.kg) || 0, count:Number(v.count) || 0, memo:v.memo || ''});
+    }
+  }
+  return out.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+let hlTab = 'year';
+function hlFilter(recs){
+  const y = Number(TODAY.slice(0, 4));
+  if (hlTab === 'all') return recs;
+  const want = hlTab === 'last' ? y - 1 : y;
+  return recs.filter(r => Number(String(r.date).slice(0, 4)) === want);
+}
+function hlKg(recs){ return Math.round(recs.reduce((s, r) => s + (Number(r.kg) || 0), 0) * 10) / 10; }
+function renderHarvestLog(){
+  const all = hlAll();
+  const recs = hlFilter(all);
+  document.querySelectorAll('[data-hl]').forEach(b => b.classList.toggle('on', b.dataset.hl === hlTab));
+  const t = $('#hlTotal'); if (t) t.textContent = hlKg(recs).toFixed(1).replace(/\.0$/, '') + ' kg';
+  const d = $('#hlDelta');
+  if (d){
+    const y = Number(TODAY.slice(0, 4));
+    const cur = hlKg(all.filter(r => Number(String(r.date).slice(0, 4)) === y));
+    const last = hlKg(all.filter(r => Number(String(r.date).slice(0, 4)) === y - 1));
+    if (!recs.length) d.textContent = hlTab === 'last' ? '작년 기록이 아직 없어요' : '아직 기록이 없어요';
+    else if (hlTab === 'year' && last > 0){
+      const diff = Math.round((cur - last) * 10) / 10;
+      d.textContent = '작년 대비 ' + (diff >= 0 ? '+' : '') + diff + ' kg';
+    } else d.textContent = '기록 ' + recs.length + '건 · kg을 비우면 개수만 남아요';
+  }
+  const bars = $('#hlBars');
+  if (bars){
+    const by = {};
+    recs.forEach(r => {
+      by[r.crop] = by[r.crop] || {kg:0, n:0};
+      by[r.crop].kg += Number(r.kg) || 0;
+      by[r.crop].n += 1;
+    });
+    const rows = Object.keys(by).map(n => ({name:n, kg:by[n].kg, n:by[n].n})).sort((a, b) => b.kg - a.kg);
+    $('#hlBarNote').textContent = rows.length ? rows.length + '종' : '';
+    if (!rows.length){
+      bars.innerHTML = '<div class="hempty">이 기간에 적은 수확량이 없어요.<br>아래 ‘수확량 직접 적기’로 더해 보세요.</div>';
+    } else {
+      const max = Math.max.apply(null, rows.map(r => r.kg)) || 1;
+      bars.innerHTML = rows.slice(0, 6).map(r =>
+        '<div class="hbar"><div class="hb-top"><img src="' + cropPhoto(r.name) + '" alt=""><span>' + esc(r.name) +
+        '</span><b>' + (r.kg ? r.kg + ' kg' : r.n + '건') + '</b></div>' +
+        '<div class="hb-line"><i style="width:' + Math.round(Math.max(6, r.kg / max * 100)) + '%"></i></div></div>').join('');
+    }
+  }
+  const list = $('#hlList');
+  if (list){
+    if (!recs.length){
+      list.innerHTML = '<div class="hempty">아직 기록이 없어요.</div>';
+    } else {
+      list.innerHTML = recs.slice(0, 20).map(r =>
+        '<div class="hrow"><img class="hi" src="' + cropPhoto(r.crop) + '" alt="">' +
+        '<span class="hn">' + esc(r.crop) + ' <span>' + String(r.date).replace(/-/g, '.') +
+          (r.count ? ' · ' + r.count + (r.unit === 'kg' ? '개' : r.unit) : '') + (r.src === 'log' ? ' · 직접 적음' : '') + '</span></span>' +
+        '<span class="hkg">' + (r.kg ? r.kg + ' kg' : '-') + '</span>' +
+        '<span class="hact"><button type="button" data-hledit="' + esc(r.key) + '">고치기</button>' +
+        '<button type="button" class="warn" data-hldel="' + esc(r.key) + '">지우기</button></span></div>').join('');
+    }
+  }
+}
+function openHarvestLog(){
+  hlTab = 'year';
+  renderHarvestLog();
+  showSheet('#harvestLogPage');
+  try { history.pushState({hl:1}, ''); } catch (e) {}
+}
+function closeHarvestLog(){
+  closeSheet();
+  renderAll();
+}
+let hlEditKey = null;
+function openHlEditor(key){
+  const sel = $('#hlCrop');
+  const rec = key ? hlAll().find(r => r.key === key) : null;
+  sel.innerHTML = CROPS.map(c => '<option value="' + c.name + '">' + c.name + '</option>').join('') +
+    '<option value="기타">기타</option>';
+  sel.value = rec ? rec.crop : (CROPS.filter(c => c.name === '상추').length ? '상추' : CROPS[0].name);
+  if (rec && !CROPS.some(c => c.name === rec.crop)) sel.value = '기타';
+  $('#hlDate').value = rec ? rec.date : TODAY;
+  $('#hlKg').value = rec && rec.kg ? rec.kg : '';
+  $('#hlSheetTitle').textContent = rec ? '수확량 고치기' : '수확량 적기';
+  $('#hlDelete').hidden = !rec;
+  hlEditKey = key || null;
+  showSheet('#hlSheet');
+}
+function saveHl(){
+  const crop = $('#hlCrop').value || '기타';
+  const date = $('#hlDate').value || TODAY;
+  const kg = Math.round((Number($('#hlKg').value) || 0) * 10) / 10;
+  if (hlEditKey){
+    let v = {};
+    try { v = JSON.parse(localStorage.getItem(hlEditKey)) || {}; } catch (e) { v = {}; }
+    v.crop = crop; v.date = date; v.kg = kg;
+    localStorage.setItem(hlEditKey, JSON.stringify(v));
+    toast('수확 기록을 고쳤어요');
+  } else {
+    localStorage.setItem('harvest_log:' + Date.now(), JSON.stringify({crop, date, kg, count:0}));
+    toast('수확량을 적었어요');
+  }
+  hlEditKey = null;
+  closeSheet();
+  renderHarvestLog();
+  showSheet('#harvestLogPage');
+  renderAll();
+}
+function deleteHl(key){
+  localStorage.removeItem(key);
+  hlEditKey = null;
+  closeSheet();
+  renderHarvestLog();
+  showSheet('#harvestLogPage');
+  renderAll();
+  toast('수확 기록을 지웠어요');
+}
+
+/* ---- 텃밭 사진 (한 장만 저장, 배너 배경으로) ---- */
+function applyGardenPhoto(){
+  const img = $('#gardenBannerImg');
+  if (!img) return;
+  const v = localStorage.getItem('gardenphoto:1');
+  img.src = v || './assets/my-garden-banner.webp';
+}
+function pickGardenPhoto(){ const inp = $('#gardenPhotoInput'); if (inp) inp.click(); }
+function saveGardenPhoto(file){
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const max = 900;
+      const sc = Math.min(1, max / Math.max(im.width, im.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      let data = '';
+      try { data = cv.toDataURL('image/jpeg', 0.72); } catch (e) { data = ''; }
+      if (data.length > 1400000){ toast('사진이 너무 커요. 조금 작은 사진으로 해 주세요'); return; }
+      try { localStorage.setItem('gardenphoto:1', data); } catch (e) { toast('사진을 저장하지 못했어요(저장 공간 부족)'); return; }
+      applyGardenPhoto();
+      toast('텃밭 사진을 등록했어요');
+    };
+    im.src = String(fr.result);
+  };
+  fr.readAsDataURL(file);
+}
+
+/* ---- 농사 TIP (날짜로 한 개 고르기) ---- */
+const FARM_TIPS = [
+  {t:'토마토는 햇빛을 충분히 받아야 열매가 잘 맺혀요!', c:'토마토'},
+  {t:'상추는 겉흙이 마르면 아침에 흠뻑 주세요. 잎에 물이 닿으면 무르기 쉬워요.', c:'상추'},
+  {t:'고추는 열매를 따고 나서 웃거름을 주면 새 열매가 더 달려요.', c:'고추'},
+  {t:'오이는 아침에 물을 주면 낮에 시들지 않아요.', c:'오이'},
+  {t:'배추는 결구할 때 물이 모자라면 잎이 벌어져요. 마르지 않게 챙겨 주세요.', c:'배추'},
+  {t:'무는 솎아내기 간격이 넓을수록 굵게 자라요(10~15cm).', c:'무'},
+  {t:'딸기는 짚을 깔아 주면 열매가 흙에 닿지 않아 덜 썩어요.', c:'딸기'},
+  {t:'호박은 암꽃·수꽃을 구분해 인공수정하면 열매가 잘 맺혀요.', c:'호박'}
+];
+function renderTip(){
+  const el = $('#tipText'), img = $('#tipImg');
+  if (!el) return;
+  const i = Math.floor(parse(TODAY).getTime() / 86400000) % FARM_TIPS.length;
+  const tip = FARM_TIPS[i];
+  el.textContent = tip.t;
+  if (img) img.src = cropPhoto(tip.c);
+}
+
 /* ---- 시작 ---- */
 (function init(){
   const now = new Date();
-  $('#todayLabel').textContent = (now.getMonth()+1)+'월 '+now.getDate()+'일 '+DOW[now.getDay()]+'요일';
   $('#wkDates').textContent = WEEKEND.sat.slice(5).replace('-','/') + ' 토 · ' + WEEKEND.sun.slice(5).replace('-','/') + ' 일';
   buildGardenBars();
   renderAll();
   renderAlarmEntry();
   renderRegionName();
   renderSeasonEntry();
+  renderTip();
+  applyGardenPhoto();
   loadWeather(true);
 })();
 </script>
