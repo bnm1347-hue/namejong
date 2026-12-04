@@ -1194,14 +1194,25 @@
   el.addEventListener('click', hide, true);
   el.addEventListener('touchstart', hide, { capture: true, passive: true });
 
+  /* 이 탭이 이미 스플래시를 띄웠는지 — 탭마다 다른 표를 sessionStorage에 두고 localStorage와 맞춰 본다.
+     (탭 이동·뒤로가기·시트 열기에는 다시 뜨지 않고, 새 탭·새로고침에는 새로 뜬다) */
+  var TKEY = 'splashTab', tok = null;
+  try { tok = sessionStorage.getItem(TKEY); } catch (e) {}
   var already = false;
-  try { already = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (already) { remove(); return; }           /* 이미 이번에 띄운 탭 — 탭 이동·뒤로가기에는 안 뜬다 */
+  try { already = !!tok && localStorage.getItem(KEY) === tok; } catch (e) {}
+  if (already) { remove(); return; }
 
-  try { localStorage.setItem(KEY, '1'); } catch (e) {}
-  /* 이 탭/앱을 떠나면 표시를 지워, 다음에 새로 열 때(새로고침 포함)는 다시 뜨게 한다 */
+  if (!tok) {
+    tok = String(Date.now()) + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem(TKEY, tok); } catch (e) {}
+  }
+  try { localStorage.setItem(KEY, tok); } catch (e) {}
+  /* 이 탭을 떠나면 내 표시를 지워, 다음에 새로 열 때·새로고침할 때는 다시 뜨게 한다 */
   window.addEventListener('pagehide', function () {
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try {
+      if (localStorage.getItem(KEY) === tok) localStorage.removeItem(KEY);
+      sessionStorage.removeItem(TKEY);
+    } catch (e) {}
   });
 
   holdTimer = window.setTimeout(hide, HOLD);
