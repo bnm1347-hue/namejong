@@ -854,7 +854,7 @@
     background:rgba(34,48,31,.94);color:#fff;font-size:18px;line-height:1.4;text-align:center;
     word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  /* AI 말풍선(.ai-pop)이 열려 있으면 토스트는 화면 위쪽으로 — 발치의 사진·닫기 버튼을 덮지 않게 */
+  /* AI 말풍선(.ai-pop)이 열려 있으면 토스트는 발치 버튼을 덮지 않게 비켜 뜬다 */
   .toast.over{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
   .toast.over:not(.show){transform:translate(-50%,-8px)}
   /* 되돌리기 버튼이 붙은 토스트 — 버튼만 누를 수 있게 그 부분의 포인터를 살린다 */
@@ -9955,6 +9955,19 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 
 /* ---- 화면 아래 짧은 알림 -------------------------------------------------
    날씨를 새로 불러올 때·알림 설정을 저장했을 때처럼, 잠깐 알려 주고 사라지는 문구. */
+/* 토스트 자리 — 보통은 화면 아래. AI 말풍선이 열려 있으면 말풍선 바로 위로 올리고,
+   말풍선이 너무 커서 위가 모자라면 화면 위쪽에 띄운다(발치의 사진·닫기 버튼을 안 덮게). */
+function placeToast(el){
+  el.classList.remove('over');
+  el.style.top = ''; el.style.bottom = '';
+  const pop = document.getElementById('aiPop');
+  if (!pop || pop.hidden) return;
+  const pr = pop.getBoundingClientRect();
+  const above = window.innerHeight - pr.top + 8;      /* 말풍선 바로 위에 올릴 때의 bottom */
+  const h = el.getBoundingClientRect().height || 56;
+  if (above + h + 12 <= window.innerHeight) el.style.bottom = Math.round(above) + 'px';
+  else el.classList.add('over');                     /* 말풍선이 너무 커서 위가 모자라면 화면 위쪽 */
+}
 function toast(msg){
   let el = document.getElementById('appToast');
   if (!el){
@@ -9967,8 +9980,7 @@ function toast(msg){
   el.classList.remove('act');
   el.innerHTML = '';
   el.textContent = msg;
-  const pop = document.getElementById('aiPop');
-  el.classList.toggle('over', !!(pop && !pop.hidden));
+  placeToast(el);
   el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('show'), 2600);
@@ -9985,8 +9997,7 @@ function toastAction(msg, label, fn, ms){
   }
   el.innerHTML = '<span class="tt">' + esc(msg) + '</span>' +
                  '<button type="button" class="ta">' + esc(label) + '</button>';
-  const pop = document.getElementById('aiPop');
-  el.classList.toggle('over', !!(pop && !pop.hidden));
+  placeToast(el);
   el.classList.add('show', 'act');
   const btn = el.querySelector('.ta');
   if (btn) btn.addEventListener('click', () => {
