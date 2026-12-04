@@ -2078,9 +2078,10 @@ window.addEventListener('popstate', () => {
 function renderToday(){
   const {entries, weekend, week, harvest, overdue} = computeBuckets();
 
-  /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다 */
+  /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다
+     (수확을 끝낸 기록이 있으면 처음 온 사람이 아니므로 숨긴다) */
   const ob = $('#onboard');
-  if (ob) ob.hidden = entries.length > 0;
+  if (ob) ob.hidden = loadEntries().length > 0;
   $('#wkNum').textContent = weekend.length;
   const kinds = weekend.reduce((acc,x)=>{ acc[x.it.kind] = (acc[x.it.kind]||0)+1; return acc; }, {});
   const ktxt = ['water','med','work','fert','harv'].filter(k=>kinds[k]).map(k=>KIND_LABEL[k]+' '+kinds[k]).join(' · ');
