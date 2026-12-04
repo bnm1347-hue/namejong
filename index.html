@@ -239,6 +239,11 @@
   .tndot .ok::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:9px;
     border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
   .tlab{margin-top:4px;text-align:center;line-height:1.2;font-size:20px;color:#6C7A67}
+  /* 일정이 많을 때: 둘째·셋째 줄로 내려 글자가 겹치지 않게 한다 */
+  .tlnode.lane2 .tlab{margin-top:56px}
+  .tlnode.lane3 .tlab{margin-top:108px}
+  .tlwrap.tworow{height:180px}
+  .tlwrap.threerow{height:232px}
   .tlab span{display:block;white-space:nowrap}
   .tlab b{display:block;font-size:20px;color:var(--ink);white-space:nowrap;margin-top:1px}
   .tlnode.last .tlab{text-align:right;transform:translateX(calc(-50% + 10px))}
@@ -5678,30 +5683,58 @@ let calSeg = 'timeline';
 const KIND_ICON = {med:'💊', fert:'🌾', work:'✂️', water:'💧', harv:'🧺'};
 function mdShort(d){ const p = String(d).split('-'); return Number(p[1]) + '.' + Number(p[2]); }
 
-/* 중간 이정표: 약·비료·손질 순으로 고르고, 축 위에서 넉넉히 떨어지게 최대 3개.
-   이미 지나온 일정(오늘보다 왼쪽)도 '지나간 일'로 보여 주려고 함께 고른다. */
+/* 중간 이정표: 약·비료·손질·물 종류마다 오늘과 가까운 날 하나를 고른다.
+   짧은 재배 기간에 일정이 몰리면(상주 12/4 심고 12.6~10에 물·손질·비료·약) 글자가
+   겹치므로, 축 위에서 48px보다 가까운 것은 **한 점에 묶어** 이름에 종류를 모두 적는다.
+   이미 지나온 일정(오늘보다 왼쪽)도 '지나간 일'로 함께 보여 준다. */
 function pickMids(cands, pctOf, entryId, nowPct, hPct){
   const pri = {med:0, fert:1, work:2, water:3};
-  const ordered = cands.slice().sort((a,b) =>
-    ((pri[a.kind] == null ? 9 : pri[a.kind]) - (pri[b.kind] == null ? 9 : pri[b.kind])) ||
-    String(a.date).localeCompare(String(b.date)));
-  const out = [];
-  const usedKind = {};
   const hAt = (hPct == null ? 100 : hPct);
-  ordered.forEach(it => {
-    if (out.length >= 3) return;
-    if (usedKind[it.kind]) return;                 // 같은 종류(약·비료·물)는 한 번만
+  const nowAt = (nowPct == null ? 0 : nowPct);
+  const best = {};
+  cands.forEach(it => {
     const p = pctOf(it.date);
-    if (p < 17 || p > 84) return;                  // 심은 날·수확 이름표 자리는 비워 둔다
-    if (nowPct != null && Math.abs(p - nowPct) < 19) return;   // 지금 마커와 겹치지 않게
-    if (Math.abs(p - hAt) < 15) return;                        // 수확 이름표와도 떨어지게
-    if (out.some(x => Math.abs(x.pct - p) < 23)) return;
-    usedKind[it.kind] = true;
-    out.push({pct:p, label:KIND_LABEL[it.kind] || '일', date:it.date,
-              emoji:KIND_ICON[it.kind] || '•', done:isDone(entryId, it.key),
-              past: it.date < TODAY});
+    if (p < 5 || p > 95) return;                          /* 심은 날·수확 점 자리 */
+    if (hAt - p < 5) return;                              /* 수확 점과 겹치지 않게 */
+    if (Math.abs(p - nowAt) < 3) return;                  /* 지금 점과 겹치지 않게 */
+    const k = (it.kind in pri) ? it.kind : 'etc';
+    const near = Math.abs(dayDiff(TODAY, it.date));
+    if (!best[k] || near < best[k].near) best[k] = {it:it, p:p, near:near};
   });
-  return out.sort((a,b) => a.pct - b.pct);
+  let list = Object.keys(best).map(k => ({k:k, o:best[k]}))
+    .sort((a, b) => a.o.p - b.o.p)
+    .map(x => ({pct:x.o.p, kind:x.o.it.kind, date:x.o.it.date, key:x.o.it.key}));
+
+  /* 축의 실제 폭(px)을 어림해, 이름표가 겹칠 거리면 하나로 묶는다 */
+  const usable = Math.max(150, (window.innerWidth || 375) - 150);
+  const gap = 26 / usable * 100;
+  const out = [];
+  list.forEach(n => {
+    const prev = out[out.length - 1];
+    if (prev && n.pct - prev.pEnd < gap){
+      prev.items.push(n);
+      prev.pEnd = n.pct;
+      prev.pct = (prev.pct * (prev.items.length - 1) + n.pct) / prev.items.length;
+    } else {
+      out.push({pct:n.pct, pEnd:n.pct, items:[n]});
+    }
+  });
+  return out.map(g => {
+    /* 종류가 4가지면 물은 이름에서 뺀다(물주기는 자주 있어 맨 뒤) */
+    let items = g.items.slice();
+    if (items.length > 3) items = items.filter(x => x.kind !== 'water');
+    if (!items.length) items = g.items.slice();
+    const labels = items.map(x => KIND_LABEL[x.kind] || '일');
+    const uniq = labels.filter((v, i) => labels.indexOf(v) === i);
+    const dates = items.map(x => x.date).sort();
+    const sub = dates.length === 1 ? mdShort(dates[0])
+      : mdShort(dates[0]) + '~' + (dates[0].slice(0, 7) === dates[dates.length - 1].slice(0, 7)
+          ? Number(dates[dates.length - 1].slice(8)) : mdShort(dates[dates.length - 1]));
+    return {pct:g.pct, label:uniq.join('·'), date:dates[0], sub:sub,
+            emoji:KIND_ICON[items[0].kind] || '•',
+            done:items.every(x => isDone(entryId, x.key)),
+            past: dates[dates.length - 1] < TODAY};
+  });
 }
 
 /* ---- 시간축: 맨 왼쪽 `심은 날` / 12.3 → 가운데 일정 → 오른쪽 수확 ----
@@ -5768,7 +5801,7 @@ function vegAxis(entry, sch){
   const pctOf = axisPctOf(start, end);
   const nowPct = Math.max(pctOf(TODAY), TL_NOW_MIN);
   const cands = sch.filter(it => it.kind !== 'harv' && it.date > start && it.date <= end);
-  const mids = pickMids(cands, pctOf, entry.id, nowPct, 100).map(n => ({...n, sub: optionSub(n.date)}));
+  const mids = pickMids(cands, pctOf, entry.id, nowPct, 100).map(n => ({...n, sub: n.sub || optionSub(n.date)}));
   return {mode:'bar', start:start, end:end, pctOf:pctOf, nowPct:nowPct,
           plantedSub: mdShort(start), nowSub: mdShort(TODAY), mids:mids,
           hNode:{pct:100, label:(inWin ? '수확 끝' : '수확'), sub:mdShort(end), emoji:'🧺'},
@@ -5879,7 +5912,8 @@ function growCard(e){
   '</div>';
 }
 
-/* 375px에서도 글자가 겹치지 않게: 겹치는 달 눈금·이정표 글자는 덜어 낸다 */
+/* 375px에서도 글자가 겹치지 않게: 겹치는 달 눈금 글자는 덜고,
+   일정 글자는 첫째 줄이 꽉 차면 둘째 줄로 내린다(점은 모두 남긴다). */
 function fitGrow(){
   document.querySelectorAll('#growList .tlwrap').forEach(w => {
     const labs = Array.from(w.querySelectorAll('.tlmlab')).filter(x => !x.classList.contains('tlhide'));
@@ -5890,30 +5924,43 @@ function fitGrow(){
         else if (!labs[i - 1].classList.contains('tlyear')) labs[i - 1].classList.add('tlhide');
       }
     }
-    for (let pass = 0; pass < 4; pass++){
-      const all = Array.from(w.querySelectorAll('.tlnode')).filter(n => !n.classList.contains('tlhide'))
-        .sort((p, q) => p.getBoundingClientRect().left - q.getBoundingClientRect().left);
-      let target = null;
-      for (let i = 1; i < all.length; i++){
-        const L = all[i - 1], R = all[i];
-        const a = L.querySelector('.tlab').getBoundingClientRect();
-        const b = R.querySelector('.tlab').getBoundingClientRect();
-        if (b.left < a.right){
-          if (R.classList.contains('last') || R.classList.contains('now')) target = L;
-          else target = R;                                        // 지금·수확 글자는 지킨다
-          if (target && (target.classList.contains('now') || target.classList.contains('last'))) target = null;
-          break;
-        }
-      }
-      if (!target) break;
-      if (target.classList.contains('last')) break;
-      if (target.classList.contains('keep')){          // 수확 점은 남기고 글자만 접는다
-        const lab = target.querySelector('.tlab');
-        if (lab) lab.classList.add('tlhide');
-        break;
-      }
-      target.classList.add('tlhide');
-    }
+    /* 같은 날 겹친 점은 조금 밀어 놓는다 */
+    let lastC = -1e9;
+    const nodes = Array.from(w.querySelectorAll('.tlnode')).filter(n => !n.classList.contains('tlhide'));
+    nodes.forEach(n => {
+      n.classList.remove('lane2');
+      n.classList.remove('lane3');
+      n.style.marginLeft = '';
+      const r = n.querySelector('.tndot').getBoundingClientRect();
+      const c = r.left + r.width / 2;
+      if (c - lastC < 20) n.style.marginLeft = '16px';
+      lastC = c + (n.style.marginLeft ? 16 : 0);
+    });
+    const box = n => n.querySelector('.tlab').getBoundingClientRect();
+    const laneEnd = [-1e9, -1e9, -1e9];
+    const put = (n, lane) => {
+      if (lane === 1) n.classList.add('lane2');
+      if (lane === 2) n.classList.add('lane3');
+      laneEnd[lane] = Math.max(laneEnd[lane], box(n).right);
+    };
+    /* ‘지금’ 이름표는 첫째 줄에 고정한다 */
+    const nowN = nodes.find(n => n.classList.contains('now'));
+    if (nowN) put(nowN, 0);
+    nodes.filter(n => n !== nowN)
+      .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+      .forEach(n => {
+        const b = box(n);
+        const fits = [];
+        for (let l = 0; l < 3; l++) if (b.left >= laneEnd[l] + 6) fits.push(l);
+        if (fits.length) { put(n, fits[0]); return; }
+        const empty = laneEnd.indexOf(-1e9);            /* 빈 줄이 있으면 거기로 */
+        if (empty !== -1) { put(n, empty); return; }
+        let minL = 0;
+        for (let l = 1; l < 3; l++) if (laneEnd[l] < laneEnd[minL]) minL = l;
+        put(n, minL);
+      });
+    if (w.querySelector('.tlnode.lane3')) w.classList.add('threerow');
+    else if (w.querySelector('.tlnode.lane2')) w.classList.add('tworow');
   });
 }
 
