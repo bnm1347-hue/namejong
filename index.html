@@ -229,6 +229,9 @@
   .tndot{position:relative;width:32px;height:32px;border-radius:50%;background:#fff;
     border:2px solid #D9E6D6;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
   .tlnode.now .tndot{background:var(--green);border-color:#fff;box-shadow:0 0 0 3px var(--green-soft);width:34px;height:34px}
+  /* 중간 일정 점은 조금 작게 — 날짜가 가까울 때 점끼리 덜 겹친다 */
+  .tlnode:not(.now):not(.last){top:30px}
+  .tlnode:not(.now):not(.last) .tndot{width:26px;height:26px;font-size:16px}
   .tlnode.now .tndot::after{content:'';width:10px;height:10px;border-radius:50%;background:#fff}
   .tlnode.done .tndot{border-color:var(--green);background:#F2FAF1}
   .tlnode.past .tndot{border-color:#D5E0D1;background:#F6F8F4;opacity:.9}
@@ -5937,27 +5940,26 @@ function fitGrow(){
       lastC = c + (n.style.marginLeft ? 14 : 0);
     });
     const box = n => n.querySelector('.tlab').getBoundingClientRect();
-    const laneEnd = [-1e9, -1e9, -1e9];
-    const put = (n, lane) => {
-      if (lane === 1) n.classList.add('lane2');
-      if (lane === 2) n.classList.add('lane3');
-      laneEnd[lane] = Math.max(laneEnd[lane], box(n).right);
-    };
-    /* ‘지금’ 이름표는 첫째 줄에 고정한다 */
-    const nowN = nodes.find(n => n.classList.contains('now'));
-    if (nowN) put(nowN, 0);
-    nodes.filter(n => n !== nowN)
-      .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+    const placed = [[], [], []];
+    const free = (l, b) => placed[l].every(x => b.left >= x.right + 6 || b.right <= x.left - 6);
+    /* ‘지금’에서 가까운 이름표부터 첫째 줄에 놓는다(지금·수확 글자를 우선) */
+    const nowN2 = nodes.find(n => n.classList.contains('now'));
+    const cx = n => { const r = n.getBoundingClientRect(); return r.left + r.width / 2; };
+    const mid = nowN2 ? cx(nowN2.querySelector('.tndot')) : 0;
+    nodes.slice().sort((a, b) => nowN2
+        ? Math.abs(cx(a.querySelector('.tndot')) - mid) - Math.abs(cx(b.querySelector('.tndot')) - mid)
+        : a.getBoundingClientRect().left - b.getBoundingClientRect().left)
       .forEach(n => {
         const b = box(n);
-        const fits = [];
-        for (let l = 0; l < 3; l++) if (b.left >= laneEnd[l] + 6) fits.push(l);
-        if (fits.length) { put(n, fits[0]); return; }
-        const empty = laneEnd.indexOf(-1e9);            /* 빈 줄이 있으면 거기로 */
-        if (empty !== -1) { put(n, empty); return; }
-        let minL = 0;
-        for (let l = 1; l < 3; l++) if (laneEnd[l] < laneEnd[minL]) minL = l;
-        put(n, minL);
+        let lane = -1;
+        for (let l = 0; l < 3; l++) if (free(l, b)) { lane = l; break; }
+        if (lane === -1){                                /* 세 줄이 다 차면 가장 빈 줄로 */
+          lane = 0;
+          for (let l = 1; l < 3; l++) if (placed[l].length < placed[lane].length) lane = l;
+        }
+        if (lane === 1) n.classList.add('lane2');
+        if (lane === 2) n.classList.add('lane3');
+        placed[lane].push(b);
       });
     if (w.querySelector('.tlnode.lane3')) w.classList.add('threerow');
     else if (w.querySelector('.tlnode.lane2')) w.classList.add('tworow');
