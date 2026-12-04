@@ -2,7 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!-- 확대 방지: 손가락 두 개로 벌리거나 두 번 탭해 화면이 커지지 않게 한다 -->
+<script>
+(function () {
+  var stop = function (e) { if (e.cancelable) e.preventDefault(); };
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (name) {
+    document.addEventListener(name, stop, { passive: false });
+  });
+  document.addEventListener('dblclick', stop, { passive: false });
+})();
+</script>
 <meta name="theme-color" content="#2F7A46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -17,7 +27,13 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
     font-family:Pretendard,system-ui,-apple-system,sans-serif;font-size:19px;-webkit-text-size-adjust:100%;
-    width:100%;max-width:100%;overflow-x:hidden}
+    width:100%;max-width:100%;overflow-x:hidden;
+    touch-action:pan-x pan-y;overscroll-behavior-x:none}
+  /* 확대 방지: 모든 요소에서 두 번 탭 확대를 끄고 한 손가락 스크롤은 그대로 둔다.
+     (버튼·입력칸은 touch-action:manipulation 이라도 탭이 그대로 먹는다) */
+  *,*::before,*::after{touch-action:manipulation}
+  /* iOS 사파리는 입력칸 글자가 16px 보다 작으면 포커스할 때 화면을 확대한다 — 최소 16px 보장 */
+  input,select,textarea{font-size:max(16px,1em)}
   body.locked{overflow:hidden}
   h1,h2,h3,.jua{font-family:Jua,system-ui,sans-serif;font-weight:400;margin:0}
   .wrap{width:100%;max-width:560px;min-width:0;margin:0 auto;padding:20px 16px calc(112px + env(safe-area-inset-bottom))}
