@@ -383,6 +383,53 @@
     .ai-fab.listening::before,.ai-fab.listening::after{display:none}
   }
 
+  /* 제자리 AI 말풍선 — 말하기 버튼 바로 위에 뜬다. 화면을 넘기지 않는다. */
+  .ai-pop{position:fixed;right:12px;left:12px;max-width:400px;margin-left:auto;
+    bottom:calc(78px + 12px + 58px + 12px + env(safe-area-inset-bottom));z-index:19;
+    background:#FFFDF8;border:2px solid #D7E7D2;border-radius:22px;
+    box-shadow:0 14px 34px rgba(50,70,50,.24);padding:12px 14px 10px;
+    display:flex;flex-direction:column;gap:8px;max-height:min(52vh,420px)}
+  .ai-pop[hidden]{display:none !important}
+  .locked .ai-pop{display:none}
+  .ai-pop-top{display:flex;align-items:center;gap:8px;font-family:Jua,system-ui,sans-serif;
+    font-size:18px;color:var(--green-dark);line-height:1.2}
+  .ai-pop-top .ap-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ai-pop-body{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:17px;
+    line-height:1.45;color:var(--ink)}
+  .ap-q{margin:0 0 6px;color:#6B7F6E;font-size:15px;line-height:1.4;word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ap-state{display:flex;align-items:flex-start;gap:10px;font-size:17px;line-height:1.45;
+    color:#2F5A3E;word-break:keep-all}
+  .ap-state .ap-sub{color:var(--muted);font-size:15px}
+  .ap-dot{flex:none;width:11px;height:11px;margin-top:6px;border-radius:50%;background:#C8584A;
+    animation:aiDot 1s ease-in-out infinite}
+  .ap-sp{flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;border:3px solid #BFDCC3;
+    border-top-color:#2F7A46;animation:aispin .9s linear infinite}
+  .ap-sum{margin:2px 0 8px;font-size:18px;font-weight:700;line-height:1.45;word-break:keep-all}
+  .ap-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+  .ap-todo{margin:0;padding-left:20px;font-size:17px;line-height:1.5}
+  .ap-todo li{margin:4px 0;word-break:keep-all}
+  .ap-foot{margin:8px 0 0;font-size:13px;line-height:1.5;color:#A29B8C;word-break:keep-all}
+  .ap-note{margin:0 0 8px;font-size:16px;color:#8A4A42;line-height:1.45;word-break:keep-all}
+  .ap-type{display:flex;gap:8px;align-items:stretch}
+  .ap-type input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;background:#fff;
+    padding:10px 12px;font-family:Pretendard,system-ui;font-size:17px;color:var(--ink)}
+  .ap-send{flex:none;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:800;
+    font-family:Pretendard,system-ui;font-size:17px;padding:0 16px;min-height:48px}
+  .ai-pop-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+    border-top:1px solid var(--line);padding-top:8px}
+  .ap-link{border:0;background:none;padding:6px 2px;color:var(--green-dark);
+    font-family:Pretendard,system-ui;font-size:15px;font-weight:700;text-decoration:underline;
+    text-underline-offset:2px}
+  .ap-link[hidden]{display:none !important}
+  .ap-say{background:var(--green-soft);color:#1F6B3C;border-radius:999px;padding:8px 14px;text-decoration:none;
+    font-size:16px;min-height:40px}
+  .ap-say:active{background:#D7E9D8}
+  @media (max-width:340px){
+    .ai-pop{left:8px;right:8px;padding:10px 12px 8px;
+      bottom:calc(78px + 12px + 54px + 12px + env(safe-area-inset-bottom))}
+  }
+
   /* 전체 화면 페이지 (작물 심기·상세·도감·일지·수확·알림·지역) — 반쪽 시트 대신 화면을 꽉 채운다 */
   .page{position:fixed;inset:0;z-index:40;display:none;background:#FFFDF8;
     width:100%;max-width:100vw;overflow-y:auto;overflow-x:hidden;
@@ -1528,6 +1575,16 @@
     <div>일정 근거 농촌진흥청 농사로 · 날씨 Open-Meteo</div>
     <div><a href="./privacy.html">개인정보처리방침</a></div>
   </footer>
+</div>
+
+<div class="ai-pop" id="aiPop" role="dialog" aria-label="AI 텃밭 상담" hidden>
+  <div class="ai-pop-top"><span class="ap-t">🌱 AI 텃밭 상담</span></div>
+  <div class="ai-pop-body" id="aiPopBody" aria-live="polite"></div>
+  <div class="ai-pop-foot">
+    <button type="button" class="ap-link" data-ap="photo">📷 사진 붙여 물어보기</button>
+    <button type="button" class="ap-link ap-say" id="aiPopSpeak" data-ap="speak" hidden>🔊 읽어주기</button>
+    <button type="button" class="ap-link" data-ap="close">✕ 닫기</button>
+  </div>
 </div>
 
 <button class="ai-fab" id="aiFab" type="button" aria-label="AI 텃밭 상담 — 사진으로 묻고 말로 물어보기">
@@ -10658,7 +10715,7 @@ async function askAiAdvisor(){
    왜 안 되는지 알려 준 뒤 글칸으로 보낸다. 인식 결과는 글칸에 채우기만 하고
    자동으로 보내지 않는다(사용자가 확인·수정한 뒤 직접 누른다). */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-let recog = null, listening = false, phBackStop = null, stoppedByUser = false;
+let recog = null, listening = false, phBackStop = null, stoppedByUser = false, recogCtx = null;
 
 function buzz(pattern){
   /* 진동은 안드로이드 크롬에서만 된다(아이폰 사파리에는 navigator.vibrate가 없다).
@@ -10693,26 +10750,40 @@ function stopListenNow(){
   setVoiceUI(false);
 }
 
-function startListen(){
+/* opts: {target, final, onFinal, onNoResult, onError, onUnsupported}
+   - target: 인식한 글자를 채울 칸(없으면 화면에 쓰지 않고 onFinal로만 넘긴다)
+   - final: 중간 결과 없이 마지막 한 번만 받는다(제자리 말풍선은 바로 보내야 해서) */
+function startListen(opts){
+  const o = opts || null;
+  const target = (o && o.target) || $('#phAsk');
   if (!SR){
     toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요');
-    if ($('#phAsk')) $('#phAsk').focus();
+    if (target && target.focus) target.focus();
+    if (o && o.onUnsupported) { o.onUnsupported(); return; }
     return;
   }
   if (listening){ stopListen(); return; }   /* 한 번 더 누르면 멈춤 */
   try { recog = new SR(); }
-  catch (e){ toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요'); return; }
+  catch (e){
+    toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요');
+    if (o && o.onUnsupported) o.onUnsupported();
+    return;
+  }
+  recogCtx = o;
+  let got = false;
   recog.lang = 'ko-KR';
-  recog.interimResults = true;
+  recog.interimResults = !(o && o.final);
   recog.continuous = false;
   recog.maxAlternatives = 1;
-  const base = (($('#phAsk') && $('#phAsk').value) || '').trim();
+  const base = ((target && target.value) || '').trim();
   recog.onstart = () => setVoiceUI(true);
   recog.onresult = ev => {
     let text = '';
     for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
-    const ask = $('#phAsk');
-    if (ask) ask.value = (base ? base + ' ' : '') + text.trim();
+    const t = text.trim();
+    if (target) target.value = (base ? base + ' ' : '') + t;
+    if (t) got = true;
+    if (o && o.onFinal && t) o.onFinal(t);
   };
   recog.onerror = ev => {
     const code = (ev && ev.error) || '';
@@ -10725,6 +10796,7 @@ function startListen(){
       toast('인터넷이 약해 말을 못 알아들었어요 · 글로 물어봐 주세요');
     else if (code !== 'aborted')
       toast('말하기가 안 됐어요 · 글로 물어봐 주세요');
+    if (o && o.onError) o.onError(code);
   };
   recog.onend = () => {
     setVoiceUI(false);
@@ -10733,6 +10805,8 @@ function startListen(){
       stoppedByUser = false;
       /* 멈춰도 지금까지 알아들은 글자는 칸에 그대로 남긴다 */
       toast('듣기를 멈췄어요 · 적힌 글을 확인하고 「AI에게 물어보기」를 눌러 주세요');
+    } else if (!got && o && o.onNoResult){
+      o.onNoResult();
     }
   };
   try { recog.start(); }
@@ -10741,6 +10815,176 @@ function startListen(){
   if (phBackStop) window.removeEventListener('popstate', phBackStop);
   phBackStop = () => stopListenNow();
   window.addEventListener('popstate', phBackStop);
+}
+
+/* ==== 제자리 AI 말풍선 ====================================================
+   말하기 버튼을 누르면 화면을 넘기지 않고, 지금 보던 탭(오늘·내 텃밭·달력·도감)
+   위에 작은 말풍선이 열린다. 듣기 → 말이 끝나면 바로 물어보고 → 요약과 할 일
+   2~3개를 그 자리에서 보여 주고 읽어 준다. 사진까지 붙여 정밀하게 볼 때만
+   아래 「📷 사진 붙여 물어보기」로 전체 화면(#photoSheet)을 연다. */
+const aiPopEl = $('#aiPop'), aiPopBodyEl = $('#aiPopBody');
+let popMode = 'idle';          /* idle | listen | thinking | answer | fail | text */
+let popAnswer = null;
+let speakOn = false, spokeOnce = false;
+
+function aiPopShow(html, mode){
+  if (mode) popMode = mode;
+  if (aiPopBodyEl) aiPopBodyEl.innerHTML = html;
+  if (aiPopEl) aiPopEl.hidden = false;
+  if (aiPopBodyEl) aiPopBodyEl.scrollTop = 0;
+  const sp = $('#aiPopSpeak');
+  if (sp){ sp.hidden = popMode !== 'answer';      /* 읽어주기는 답이 있을 때만 */
+    if (popMode === 'answer') sp.textContent = '🔊 읽어주기'; }
+}
+
+function aiPopHide(){
+  stopSpeak();
+  stopListenNow();
+  if (aiPopEl) aiPopEl.hidden = true;
+  popMode = 'idle';
+  popAnswer = null;
+}
+
+function aiPopListenHTML(){
+  return '<div class="ap-state"><span class="ap-dot" aria-hidden="true"></span>' +
+    '<span><b>듣고 있어요…</b> 다시 누르면 멈춰요.<br>' +
+    '<span class="ap-sub">말이 끝나면 바로 답해 드려요.</span></span></div>';
+}
+
+function aiPopThinkingHTML(q){
+  return (q ? '<div class="ap-q">\u201c' + esc(q) + '\u201d</div>' : '') +
+    '<div class="ap-state"><span class="ap-sp" aria-hidden="true"></span>' +
+    '<span>답을 생각하고 있어요… 10초쯤 걸려요</span></div>';
+}
+
+function aiPopAnswerHTML(a, q){
+  const sus = (a.suspects || []).filter(s => s && s.name).slice(0, 2);
+  const todo = (a.todo || []).filter(Boolean).slice(0, 3);
+  return (q ? '<div class="ap-q">\u201c' + esc(q) + '\u201d</div>' : '') +
+    (a.summary ? '<p class="ap-sum">' + esc(a.summary) + '</p>' : '') +
+    (sus.length ? '<div class="ap-tags">' + sus.map(s =>
+        '<span class="aitag">' + esc(s.name) + (s.confidence ? ' · ' + esc(s.confidence) : '') + '</span>').join('') + '</div>' : '') +
+    (todo.length ? '<ol class="ap-todo">' + todo.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>' : '') +
+    (a.ask_more ? '<p class="ap-foot">' + esc(a.ask_more) + '</p>' : '');
+}
+
+function aiPopFailHTML(out){
+  let msg = '지금은 AI가 답을 못 했어요. 잠시 뒤에 다시 눌러 보세요.';
+  if (out && out.status === 429) msg = '오늘 AI 상담이 많아 잠깐 쉬고 있어요. 이따 다시 해 보세요.';
+  else if (out && out.error === 'timeout') msg = '답이 늦어지고 있어요. 한 번 더 눌러 보세요.';
+  else if (out && out.status === 403) msg = '지금은 AI에게 연결이 안 돼요.';
+  return '<div class="ap-note"><b>' + esc(msg) + '</b></div>' +
+    '<div class="ap-type"><button type="button" class="ap-send" data-ap="again">🎤 다시 말하기</button></div>';
+}
+
+function aiPopTextHTML(note){
+  return (note ? '<div class="ap-note">' + esc(note) + '</div>' : '') +
+    '<div class="ap-type"><input id="aiPopText" type="text" autocomplete="off" ' +
+    'placeholder="궁금한 것을 글로 써 주세요" aria-label="AI에게 물어볼 내용">' +
+    '<button type="button" class="ap-send" data-ap="send">보내기</button></div>';
+}
+
+/* ---- 읽어주기 (speechSynthesis) ----------------------------------------- */
+function stopSpeak(){
+  speakOn = false;
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  const b = $('#aiPopSpeak');
+  if (b) b.textContent = spokeOnce ? '🔊 다시 듣기' : '🔊 읽어주기';
+}
+
+function speakText(text){
+  text = String(text || '').trim();
+  if (!text || !('speechSynthesis' in window)) return false;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    u.rate = 0.95;
+    u.pitch = 1;
+    const vs = window.speechSynthesis.getVoices() || [];
+    const ko = vs.find(v => /^ko/i.test(v.lang || ''));
+    if (ko) u.voice = ko;
+    u.onend = u.onerror = () => {
+      speakOn = false;
+      const b = $('#aiPopSpeak');
+      if (b) b.textContent = '🔊 다시 듣기';
+    };
+    window.speechSynthesis.speak(u);
+    speakOn = true; spokeOnce = true;
+    const b = $('#aiPopSpeak');
+    if (b) b.textContent = '⏹ 멈춤';
+    return true;
+  } catch (e) { return false; }
+}
+
+function answerSpeakText(a){
+  if (!a) return '';
+  const todo = (a.todo || []).filter(Boolean).slice(0, 3);
+  return [a.summary || '', todo.length ? '지금 할 일은 ' + todo.join(', ') : ''].filter(Boolean).join(' ');
+}
+
+/* ---- 동작 ---------------------------------------------------------------- */
+async function aiPopAsk(q){
+  q = String(q || '').trim();
+  if (!q){ aiPopShow(aiPopTextHTML(), 'text'); return; }
+  stopSpeak();
+  aiPopShow(aiPopThinkingHTML(q), 'thinking');
+  const payload = {
+    question: q,
+    crops: activeEntries().map(e => String(e.crop)).filter(Boolean).slice(0, 6),
+    region: hasRegion() ? regionDisplay(region) : '',
+    date: TODAY
+  };
+  const out = await aiPost(payload);
+  if (popMode !== 'thinking') return;          /* 그새 닫았거나 다시 물었으면 버린다 */
+  if (!out.ok){ aiPopShow(aiPopFailHTML(out), 'fail'); return; }
+  popAnswer = out.answer;
+  aiPopShow(aiPopAnswerHTML(out.answer, q), 'answer');
+  const said = speakText(answerSpeakText(out.answer));   /* 되면 바로 읽어 준다 */
+  const b = $('#aiPopSpeak');
+  if (b && !said) b.textContent = '🔊 들어보기';          /* 막히면 버튼으로 */
+}
+
+function aiPopStart(){
+  if (listening){ stopListen(); return; }     /* 듣는 중에 다시 누르면 멈춤 */
+  stopSpeak();
+  if (!SR){
+    aiPopShow(aiPopTextHTML('이 기기에서는 말하기가 안 돼요. 글로 물어봐 주세요.'), 'text');
+    const i = $('#aiPopText');
+    if (i) setTimeout(() => { try { i.focus(); } catch (e) {} }, 80);
+    return;
+  }
+  aiPopShow(aiPopListenHTML(), 'listen');
+  startListen({
+    target: null,
+    final: true,
+    onFinal: t => { aiPopAsk(t); },
+    onNoResult: () => { if (popMode === 'listen') aiPopShow(aiPopTextHTML('말이 들리지 않았어요. 다시 눌러 말하거나 글로 써 주세요.'), 'text'); },
+    onError: () => { if (popMode === 'listen') aiPopShow(aiPopTextHTML('말하기를 쓰려면 마이크를 허락해 주세요.'), 'text'); },
+    onUnsupported: () => aiPopShow(aiPopTextHTML('이 기기에서는 말하기가 안 돼요. 글로 물어봐 주세요.'), 'text')
+  });
+}
+
+if (aiPopEl){
+  aiPopEl.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ap]');
+    if (!b) return;
+    const act = b.dataset.ap;
+    if (act === 'close') aiPopHide();
+    else if (act === 'photo'){ aiPopHide(); openPhotoSheet(); }
+    else if (act === 'again') aiPopStart();
+    else if (act === 'send'){ const i = $('#aiPopText'); aiPopAsk(i ? i.value : ''); }
+    else if (act === 'speak'){
+      if (speakOn) stopSpeak();
+      else if (!speakText(answerSpeakText(popAnswer))) toast('아직 읽어 줄 답이 없어요');
+    }
+  });
+  aiPopEl.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' && ev.target && ev.target.id === 'aiPopText'){
+      ev.preventDefault();
+      aiPopAsk(ev.target.value);
+    }
+  });
 }
 
 function openPhotoSheet(opts){
@@ -10779,8 +11023,8 @@ $('#notifTest').addEventListener('click', showTodayNotif);
 $('#phClose').addEventListener('click', () => { stopListenNow(); closeSheet(); });
 $('#phPick').addEventListener('click', () => $('#phFile').click());
 $('#phAskGo').addEventListener('click', askAiAdvisor);
-$('#phMic').addEventListener('click', startListen);
-$('#aiFab').addEventListener('click', () => openPhotoSheet({ voice: true }));
+$('#phMic').addEventListener('click', () => startListen());   /* 클릭 이벤트를 옵션으로 넘기지 않게 감싼다 */
+$('#aiFab').addEventListener('click', () => aiPopStart());   /* 화면 넘김 없이 그 자리에서 */
 /* 말로 묻기: 누르면 말하기 버튼이 아니라 이 화면을 열고 바로 듣는다 */
 $('#phFile').addEventListener('change', ev => {
   const f = ev.target.files && ev.target.files[0];
