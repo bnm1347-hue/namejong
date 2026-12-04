@@ -10885,6 +10885,9 @@ function aiPopShow(html, mode){
   if (aiPopBodyEl) aiPopBodyEl.innerHTML = html;
   if (aiPopEl) aiPopEl.hidden = false;
   if (aiPopBodyEl) aiPopBodyEl.scrollTop = 0;
+  /* 말풍선이 열리거나 커지면, 떠 있던 토스트가 발치 버튼을 덮지 않게 자리를 다시 잡는다 */
+  const tst = document.getElementById('appToast');
+  if (tst && tst.classList.contains('show')) placeToast(tst);
   const sp = $('#aiPopSpeak');
   if (sp){ sp.hidden = popMode !== 'answer';      /* 읽어주기는 답이 있을 때만 */
     if (popMode === 'answer') sp.textContent = '🔊 읽어주기'; }
