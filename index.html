@@ -243,7 +243,13 @@
   .grow-head .gname{font-family:Jua,system-ui;font-size:25px;line-height:1.15;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis}
   .grow .gmeta{font-size:20px;color:var(--muted);margin-top:6px;line-height:1.35;
-    word-break:keep-all;overflow-wrap:anywhere}
+    word-break:keep-all;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  /* 성장 달력 카드에서 바로 심은 날짜·수량 고치기 */
+  .gedit{flex:none;margin-left:auto;min-height:40px;padding:0 12px;border:1.5px solid #BFDCC5;
+    background:#fff;color:var(--green-dark);border-radius:999px;font-family:Pretendard,system-ui;
+    font-size:15px;font-weight:800;white-space:nowrap}
+  .gedit:active{background:var(--green-soft)}
+  .gdet-r .gedit{min-height:32px;padding:0 10px;font-size:14px;align-self:center}
   .gdd{flex:none;text-align:center;background:var(--green-soft);color:var(--green-dark);
     border-radius:16px;padding:7px 11px;min-width:72px}
   .gdd b{display:block;font-family:Jua,system-ui;font-size:21px;line-height:1.15;white-space:nowrap}
@@ -383,13 +389,47 @@
   .stepper button{flex:none;width:60px;height:60px;border-radius:14px;border:0;background:var(--green-soft);color:var(--green-dark);font-size:30px}
   .stepper .val{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:2px;
     text-align:center;font-family:Jua,system-ui;font-size:34px}
-  .stepper input.countnum{width:78px;min-width:0;border:0;background:transparent;outline:none;
+  .stepper input.countnum{width:96px;min-width:0;border:0;background:transparent;outline:none;
     font-family:Jua,system-ui;font-size:34px;color:var(--ink);text-align:center;padding:6px 0;
     line-height:1.1;min-height:0;border-radius:10px}
   .stepper input.countnum:focus{background:var(--green-soft);border-radius:10px}
   .stepper .unit{flex:none;white-space:nowrap;font-family:Pretendard,system-ui;font-size:17px;
     color:var(--muted);margin-left:4px}
+  /* 수량 입력: 개수 ↔ 평수 전환 탭, 평수 환산 결과 */
+  .qmode{display:flex;gap:8px;margin:0 0 10px}
+  .qmode button{flex:1 1 0;min-width:0;min-height:52px;border:2px solid var(--line);background:#fff;
+    border-radius:14px;padding:6px 4px;font-family:Pretendard,system-ui;font-size:17px;font-weight:700;
+    color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qmode button.on{border-color:var(--green);background:var(--green-soft);color:var(--green-dark);font-weight:800}
+  .qmode button:active{background:var(--green-soft)}
+  .pybox[hidden],.countbox[hidden]{display:none !important}
+  .pybox{margin-top:2px}
+  .pstep button{font-size:26px}
+  .pchips{margin:10px 0 0}
+  .pchips .chip{padding:8px 14px;font-size:17px;min-height:44px}
+  .conv{background:#fff;border:1px solid #EDE6D5;border-radius:16px;padding:12px 14px;margin:12px 0 4px;max-width:100%}
+  .conv .big{font-family:Jua,system-ui;font-size:22px;line-height:1.35;color:var(--green-dark);word-break:keep-all}
+  .conv .per{font-size:16px;color:var(--muted);margin-top:3px;line-height:1.4;word-break:keep-all}
+  .conv .note{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.45;word-break:keep-all}
+  .adjlabel{display:block;font-size:17px;font-weight:700;margin:14px 0 8px}
+  .stepper.sm{padding:6px;gap:10px}
+  .stepper.sm button{width:56px;height:52px;font-size:26px;border-radius:12px}
+  .stepper.sm .val{font-size:26px}
+  .stepper.sm input.countnum{width:100px;font-size:26px}
+  .adjtag{display:inline-block;margin-left:6px;font-size:14px;font-weight:800;color:var(--green-dark);
+    background:var(--green-soft);border-radius:999px;padding:2px 9px;font-family:Pretendard,system-ui;vertical-align:middle}
 
+  /* 작물 심기 2단계 — 고른 작물 + 밭 평수 */
+  .ps2head{display:flex;align-items:center;gap:14px;margin:2px 0 12px;min-width:0}
+  .ps2img{flex:none;width:84px;height:84px;border-radius:22px;background:var(--green-soft);
+    display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+  .ps2img img.cimg{width:100%;height:100%;object-fit:cover}
+  .ps2name{font-family:Jua,system-ui;font-size:27px;line-height:1.15;word-break:keep-all}
+  .ps2sub{font-size:16px;color:var(--muted);margin-top:3px;line-height:1.35;word-break:keep-all}
+  .xbtn{flex:none;display:inline-flex;align-items:center;min-height:56px;padding:0 16px;
+    border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--green-dark);
+    font-family:Jua,system-ui,sans-serif;font-size:19px;line-height:1}
+  .xbtn:active{background:var(--green-soft)}
   /* 작물 검색 (도감·심기 공용) */
   .searchwrap{width:100%;max-width:100%;min-width:0;margin:0 0 12px}
   .srch{display:flex;align-items:center;gap:6px;width:100%;max-width:100%;min-width:0;
@@ -1155,7 +1195,7 @@
     <button class="backbtn" id="closeSheet">← 뒤로</button>
     <h2 id="sheetTitle">어떤 작물을 심으셨어요?</h2>
   </div>
-  <p class="hint" id="pickHint">분류를 고르고, 큰 그림을 누르면 골라져요.</p>
+  <p class="hint" id="pickHint">분류를 고르고, 큰 그림을 누르면 다음 화면에서 심은 날·수량을 정해요.</p>
   <div id="pickStd">
   <div class="chips" id="groupChips"></div>
   <div class="searchwrap">
@@ -1169,21 +1209,6 @@
   <p class="srch-count" id="pickCount" hidden></p>
   <div class="cropgrid" id="cropGrid"></div>
   <div id="pickEmpty" hidden></div>
-  <div class="pickcomp" id="pickCompat" hidden></div>
-  <div class="field">
-    <label>언제 심으셨어요?</label>
-    <input type="date" id="plantDate">
-  </div>
-  <div class="field">
-    <label id="countLabel">몇 포기 심으셨어요?</label>
-    <div class="stepper">
-      <button id="minusCount" aria-label="하나 줄이기">−</button>
-      <div class="val"><input id="countVal" class="countnum" type="text" inputmode="numeric"
-        pattern="[0-9]*" maxlength="3" autocomplete="off" value="10" aria-label="몇 개인지 직접 입력"><span class="unit" id="countUnit">포기</span></div>
-      <button id="plusCount" aria-label="하나 늘리기">+</button>
-    </div>
-  </div>
-  <button class="bigbtn" id="saveEntry">이대로 저장</button>
   </div><!-- /pickStd -->
 
   <button type="button" class="addbtn custom-open" id="customOpen">✏️ 도감에 없는 작물 직접 적기</button>
@@ -1231,6 +1256,63 @@
   </div>
 
   <button class="bigbtn ghost" id="closeSheetBottom" style="margin-top:10px">닫기</button>
+ </div>
+</div>
+
+<!-- 작물 심기 2단계 (전체 화면 페이지) — 고른 작물의 심은 날·수량 정하기 -->
+<div class="page" id="plantStep2" role="dialog" aria-modal="true" aria-label="심은 날·수량 정하기">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="ps2Back" type="button">← 뒤로</button>
+    <h2 id="ps2Title">심은 날·수량</h2>
+    <button class="xbtn" id="ps2Close" type="button" aria-label="작물 심기 그만두기">닫기</button>
+  </div>
+  <div class="ps2head" id="ps2Head"></div>
+  <div class="pickcomp" id="pickCompat" hidden></div>
+  <div class="field">
+    <label for="plantDate">언제 심으셨어요?</label>
+    <input type="date" id="plantDate">
+  </div>
+  <div class="field">
+    <label id="countLabel">몇 포기 심으셨어요?</label>
+    <!-- 개수로 넣을지, 밭 평수로 넣을지 — 평수를 넣으면 그 작물 표준대로 수량을 환산해 준다 -->
+    <div class="qmode" role="tablist" aria-label="수량 입력 방식">
+      <button type="button" id="qmodeCount" role="tab" aria-selected="true" class="on">포기로 입력</button>
+      <button type="button" id="qmodePyeong" role="tab" aria-selected="false">평수로 입력</button>
+    </div>
+    <div id="countBox" class="countbox">
+      <div class="stepper">
+        <button id="minusCount" aria-label="하나 줄이기">−</button>
+        <div class="val"><input id="countVal" class="countnum" type="text" inputmode="numeric"
+          pattern="[0-9]*" maxlength="4" autocomplete="off" value="10" aria-label="몇 개인지 직접 입력"><span class="unit" id="countUnit">포기</span></div>
+        <button id="plusCount" aria-label="하나 늘리기">+</button>
+      </div>
+    </div>
+    <div id="pyBox" class="pybox" hidden>
+      <div class="stepper pstep">
+        <button type="button" id="pyMinus" aria-label="0.5평 줄이기">−</button>
+        <div class="val"><input id="pyVal" class="countnum" type="text" inputmode="decimal"
+          autocomplete="off" value="1" aria-label="몇 평인지 직접 입력"><span class="unit">평</span></div>
+        <button type="button" id="pyPlus" aria-label="0.5평 늘리기">+</button>
+      </div>
+      <div class="chips pchips" id="pyChips">
+        <button type="button" class="chip" data-py="1">1평</button>
+        <button type="button" class="chip" data-py="3">3평</button>
+        <button type="button" class="chip" data-py="5">5평</button>
+        <button type="button" class="chip" data-py="10">10평</button>
+      </div>
+      <div class="conv" id="pyConv" aria-live="polite"></div>
+      <label class="adjlabel" for="adjVal">환산 수량 직접 조정</label>
+      <div class="stepper sm">
+        <button type="button" id="adjMinus" aria-label="하나 줄이기">−</button>
+        <div class="val"><input id="adjVal" class="countnum" type="text" inputmode="numeric"
+          pattern="[0-9]*" maxlength="4" autocomplete="off" value="10" aria-label="환산 수량 직접 입력"><span class="unit" id="adjUnit">포기</span></div>
+        <button type="button" id="adjPlus" aria-label="하나 늘리기">+</button>
+      </div>
+    </div>
+  </div>
+  <button class="bigbtn" id="saveEntry">이대로 저장</button>
+  <button class="bigbtn ghost" id="ps2CloseBottom" type="button" style="margin-top:10px">닫기</button>
  </div>
 </div>
 
@@ -1302,12 +1384,12 @@
  </div>
 </div>
 
-<!-- 심은 날짜·개수 고치기 (전체 화면 페이지) — 내 텃밭 카드의 「날짜 수정」을 누르면 열린다 -->
-<div class="page" id="entryEditSheet" role="dialog" aria-modal="true" aria-label="심은 날짜 고치기">
+<!-- 심은 날짜·수량 고치기 (전체 화면 페이지) — 내 텃밭 카드·성장 달력·달력의 「수정」을 누르면 열린다 -->
+<div class="page" id="entryEditSheet" role="dialog" aria-modal="true" aria-label="심은 날짜·수량 고치기">
  <div class="page-in">
   <div class="pbar">
     <button class="backbtn" id="eeClose" type="button">← 뒤로</button>
-    <h2 id="eeTitle">심은 날짜 고치기</h2>
+    <h2 id="eeTitle">심은 날짜·수량 고치기</h2>
   </div>
   <p class="hint" id="eeHint">심은 날을 바꾸면 물 주기·거름 주기·수확 일정이 새 날짜로 다시 맞춰지고, 성장 달력·달력·오늘 할 일에도 바로 반영돼요.</p>
   <div class="field">
@@ -1316,11 +1398,39 @@
   </div>
   <div class="field">
     <label id="eeCountLabel" for="eeCount">몇 포기 심으셨어요?</label>
-    <div class="stepper">
-      <button type="button" id="eeMinus" aria-label="하나 줄이기">−</button>
-      <div class="val"><input id="eeCount" class="countnum" type="text" inputmode="numeric"
-        pattern="[0-9]*" maxlength="3" autocomplete="off" value="1" aria-label="몇 개인지 직접 입력"><span class="unit" id="eeUnit">포기</span></div>
-      <button type="button" id="eePlus" aria-label="하나 늘리기">+</button>
+    <div class="qmode" role="tablist" aria-label="수량 입력 방식">
+      <button type="button" id="eeModeCount" role="tab" aria-selected="true" class="on">포기로 입력</button>
+      <button type="button" id="eeModePyeong" role="tab" aria-selected="false">평수로 입력</button>
+    </div>
+    <div id="eeCountBox" class="countbox">
+      <div class="stepper">
+        <button type="button" id="eeMinus" aria-label="하나 줄이기">−</button>
+        <div class="val"><input id="eeCount" class="countnum" type="text" inputmode="numeric"
+          pattern="[0-9]*" maxlength="4" autocomplete="off" value="1" aria-label="몇 개인지 직접 입력"><span class="unit" id="eeUnit">포기</span></div>
+        <button type="button" id="eePlus" aria-label="하나 늘리기">+</button>
+      </div>
+    </div>
+    <div id="eePyBox" class="pybox" hidden>
+      <div class="stepper pstep">
+        <button type="button" id="eePyMinus" aria-label="0.5평 줄이기">−</button>
+        <div class="val"><input id="eePyVal" class="countnum" type="text" inputmode="decimal"
+          autocomplete="off" value="1" aria-label="몇 평인지 직접 입력"><span class="unit">평</span></div>
+        <button type="button" id="eePyPlus" aria-label="0.5평 늘리기">+</button>
+      </div>
+      <div class="chips pchips" id="eePyChips">
+        <button type="button" class="chip" data-eepy="1">1평</button>
+        <button type="button" class="chip" data-eepy="3">3평</button>
+        <button type="button" class="chip" data-eepy="5">5평</button>
+        <button type="button" class="chip" data-eepy="10">10평</button>
+      </div>
+      <div class="conv" id="eePyConv" aria-live="polite"></div>
+      <label class="adjlabel" for="eeAdjVal">환산 수량 직접 조정</label>
+      <div class="stepper sm">
+        <button type="button" id="eeAdjMinus" aria-label="하나 줄이기">−</button>
+        <div class="val"><input id="eeAdjVal" class="countnum" type="text" inputmode="numeric"
+          pattern="[0-9]*" maxlength="4" autocomplete="off" value="1" aria-label="환산 수량 직접 입력"><span class="unit" id="eeAdjUnit">포기</span></div>
+        <button type="button" id="eeAdjPlus" aria-label="하나 늘리기">+</button>
+      </div>
     </div>
   </div>
   <div class="eeprev" id="eePreview" aria-live="polite"></div>
@@ -1751,6 +1861,60 @@ const CROPS = [
    tasks:[{d:10,label:'진딧물·흰가루병 방제',kind:'med'},{d:18,label:'웃거름 주기',kind:'fert'}]}
 ];
 const GROUPS = ['잎채소','열매채소','뿌리·기타','과수·나무'];
+
+/* ---- 1평(3.3㎡)당 표준 수량 ---------------------------------------------
+   밭 넓이(평수)만 알면 심을 수량을 바로 환산해 주기 위한 값이다.
+   농촌진흥청 농사로가 안내하는 작물별 재식거리(이랑 사이·포기 사이)를
+   1평에 채웠을 때의 수에, 밭길과 모종 여유를 조금 두어 실제로 심는 수로 맞췄다.
+   과수는 한 그루가 3~4평을 차지해 1평당 1그루가 되지 않는다 — 3평을 넣으면
+   1그루로 올려 계산하고, 화면에 그 사실을 함께 적어 오해가 없게 한다.
+   도감에 없는 직접 적은 작물은 1평당 10개로 본다. */
+const PER_PYEONG = {
+  /* 잎채소 */
+  '배추':9, '상추':35, '시금치':55, '깻잎':16, '부추':45, '대파':50, '열무':60, '쑥갓':50,
+  '쪽파':80, '청경채':30, '케일':14, '근대':25, '아욱':30,
+  /* 열매채소 */
+  '고추':7, '토마토':6, '오이':6, '호박':2.5, '가지':6, '콩':40, '옥수수':14,
+  '딸기':20, '수박':1.5, '참외':2, '피망·파프리카':5,
+  /* 뿌리·기타 */
+  '감자':13, '고구마':14, '무':9, '당근':60, '양파':70, '마늘':80, '참깨':30, '들깨':20,
+  /* 과수·나무 — 1평당 1그루 미만(1그루에 3~4평) */
+  '감':0.3, '대추':0.25, '사과':0.25, '배':0.25, '포도':0.3, '매실':0.25,
+  '블루베리':1.2, '복숭아':0.25, '자두':0.25, '무화과':0.4, '밤':0.25
+};
+const PER_PYEONG_DEFAULT = 10;      /* 도감에 없는, 직접 적은 작물 */
+function perPyeongOf(name){
+  const v = Number(PER_PYEONG[name]);
+  return (isFinite(v) && v > 0) ? v : PER_PYEONG_DEFAULT;
+}
+/* 평수 → 수량. 1평당 1그루가 안 되는 과수도 0이 되지 않게 최소 1로 올린다. */
+function pyeongToCount(p, per){
+  const n = Number(p) * Number(per || PER_PYEONG_DEFAULT);
+  return Math.max(1, Math.min(9999, Math.round(n || 0)));
+}
+/* 저장된 평수 — 0.5평 같은 소수도 그대로 살린다(1자리까지) */
+function pyeongNum(v){
+  const n = Number(v);
+  return (isFinite(n) && n > 0) ? Math.round(n * 10) / 10 : null;
+}
+function pyeongLabel(v){
+  const n = pyeongNum(v);
+  if (n == null) return '';
+  return (n % 1 === 0 ? String(n) : n.toFixed(1)) + '평';
+}
+function entryPyeong(e){ return pyeongNum(e && e.pyeong); }
+/* 한 그루가 차지하는 평 — 0.3 → “3~4평” */
+function perPyeongSpan(per){
+  const p = 1 / Number(per || 1);
+  const a = Math.round(Math.floor(p * 10) / 10), b = Math.round(Math.ceil(p * 10) / 10);
+  return (a === b) ? a + '평' : a + '~' + b + '평';
+}
+/* 내 텃밭·상세·달력에 쓰는 수량 글 — 평수로 넣었으면 「90포기 (10평)」 */
+function qtyText(e){
+  const p = entryPyeong(e);
+  return (e && e.count != null ? e.count : '') + unitOf(e) + (p ? ' (' + pyeongLabel(p) + ')' : '');
+}
+
 
 /* 작물 사진 — 보내 주신 43종 낱개 사진(assets/crops). 사진이 없는 작물은 이모지 그대로 쓴다. */
 const CROP_PHOTO = {
@@ -2459,24 +2623,37 @@ function openBundle(kind){
   if (!rows.length){ toast(BUNDLES[kind].empty); return; }   // 빈 페이지 대신 부드러운 안내
   bundleKind = kind;
   const page = $('#bundlePage');
+  overlayStack.push({sel:'#bundlePage', el:page});
   page.classList.add('show');
   renderBundleList();
   page.scrollTop = 0;
-  try { history.pushState({bundle:kind}, ''); } catch (e) {}
+  paintOverlayStack();
+  document.body.classList.add('locked');
+  backArm();
 }
 function closeBundle(){
   bundleKind = null;
   const page = $('#bundlePage');
-  if (page) page.classList.remove('show');
+  const i = overlayStack.findIndex(it => it.sel === '#bundlePage');
+  if (i >= 0){
+    overlayStack.splice(i).forEach(it => {
+      if (!it.el) return;
+      it.el.classList.remove('show');
+      if (it.sel === '#bundlePage') it.el.style.zIndex = '';
+    });
+  } else if (page){
+    page.classList.remove('show');
+    page.style.zIndex = '';
+  }
+  if (!overlayStack.length){
+    document.body.classList.remove('locked');
+    backSettle();
+  } else {
+    backArm();
+  }
+  paintOverlayStack();
 }
-function bundleBack(){
-  if (history.state && history.state.bundle){ try { history.back(); return; } catch (e) {} }
-  closeBundle();
-}
-window.addEventListener('popstate', () => {
-  const page = $('#bundlePage');
-  if (page && page.classList.contains('show')) closeBundle();
-});
+function bundleBack(){ closeBundle(); }
 
 function renderToday(){
   const {entries, today, overdue, weekend, week, harvest} = computeBuckets();
@@ -2565,12 +2742,12 @@ function renderGarden(){
       '<div class="entry-head" data-open="'+e.id+'" role="button" aria-label="'+esc(e.crop)+' 일정 '+sch.length+'가지 보기">'+
         '<div class="emoji">'+cropThumb(e.crop)+'</div>'+
         '<div class="body" style="flex:1;min-width:0"><div class="name">'+e.crop+'</div>'+
-        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw dayn">'+dday+'</span> · <span class="nw">'+e.count+unitOf(e)+'</span></div></div>'+
+        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw dayn">'+dday+'</span> · <span class="nw">'+qtyText(e)+'</span></div></div>'+
       '</div>'+
-      /* 심은 날짜·개수는 이 카드에서 바로 고친다 — 고치면 내 텃밭·성장 달력·월간 달력·오늘
+      /* 심은 날짜·수량은 이 카드에서 바로 고친다 — 고치면 내 텃밭·성장 달력·월간 달력·오늘
          일정이 모두 새 날짜로 다시 계산된다(일정 날짜는 언제나 entry.date에서 나온다). */
       '<div class="linkrow"><button type="button" class="chevbtn" data-open="'+e.id+'" aria-label="'+esc(e.crop)+' 일정 '+sch.length+'가지 보기">전체 일정('+sch.length+'가지) ›</button>'+
-        '<button type="button" class="dateedit" data-editdate="'+e.id+'" aria-label="'+esc(e.crop)+' 심은 날짜와 개수 수정">날짜 수정</button></div>'+
+        '<button type="button" class="dateedit" data-editdate="'+e.id+'" aria-label="'+esc(e.crop)+' 심은 날짜·수량 수정">날짜·수량 수정</button></div>'+
       nextHtml +
       harvLine +
       (sum ? '<div class="hsum">🧺 '+sum+'</div>' : '') +
@@ -2658,7 +2835,7 @@ function doneCard(e){
       '<div class="emoji">' + cropThumb(e.crop) + '</div>' +
       '<div class="body" style="flex:1;min-width:0"><div class="name">' + esc(e.crop) + '</div>' +
       '<div class="meta"><span class="nw">' + e.date.replace(/-/g,'.') + ' 심음</span> · <span class="nw">' +
-        String(e.doneAt || TODAY).replace(/-/g,'.') + ' 수확 끝</span> · <span class="nw">' + e.count + unitOf(e) + '</span></div>' +
+        String(e.doneAt || TODAY).replace(/-/g,'.') + ' 수확 끝</span> · <span class="nw">' + qtyText(e) + '</span></div>' +
       '<div class="chev">전체 일정(' + scheduleOf(e).length + '가지) ›</div></div>' +
       '<div class="dday done" aria-label="수확 끝">🧺</div>' +
     '</div>' +
@@ -2716,7 +2893,7 @@ function renderDetail(){
   const info = cropInfo(e.crop);
   $('#detEmoji').innerHTML = cropThumb(e.crop);
   $('#detName').textContent = e.crop;
-  $('#detMeta').textContent = e.date.replace(/-/g,'.') + ' 심음 · ' + e.count + unitOf(e);
+  $('#detMeta').textContent = e.date.replace(/-/g,'.') + ' 심음 · ' + qtyText(e);
   const list = scheduleOf(e);
   const doneN = list.filter(it=>isDone(e.id,it.key)).length;
   const zNow = activeZone();
@@ -5968,7 +6145,7 @@ function dayAutoCard(e, it){
   const done = isDone(e.id, it.key);
   const when = it.month ? (it.span || '') : it.date.slice(5).replace('-','/');
   return '<div class="card dcard"><div class="task"><div class="emoji">'+cropThumb(e.crop)+'</div>'+
-    '<div class="body"><div class="crop">'+esc(e.crop)+' · '+e.count+unitOf(e)+'</div>'+
+    '<div class="body"><div class="crop">'+esc(e.crop)+' · '+qtyText(e)+'</div>'+
     '<div class="label">'+pill(it.kind)+esc(label)+'</div>'+
     '<div class="when">'+esc(when)+'</div></div>'+
     '<button class="check sm '+(done?'on':'')+'" data-chk="'+e.id+'|'+it.key+'" aria-label="완료">✓</button></div>'+
@@ -5993,13 +6170,24 @@ function dayTodoHtml(){
   entries.forEach(e => scheduleOf(e).forEach(it => {
     if (it.date === selectedDay && !isDone(e.id, it.key)) rows.push({e, it});
   }));
+  const planted = entries.filter(e => e.date === selectedDay);
   const mine = todosOf(selectedDay).filter(t => !isTodoDone(selectedDay, t.id));
-  let h = rows.map(x => dayAutoCard(x.e, x.it)).join('') + mine.map(dayOwnCard).join('');
-  if (!rows.length && !mine.length){
+  let h = planted.map(dayPlantCard).join('') + rows.map(x => dayAutoCard(x.e, x.it)).join('') + mine.map(dayOwnCard).join('');
+  if (!rows.length && !mine.length && !planted.length){
     h += '<div class="empty">이 날은 일정이 없어요.<br>아래에서 할 일을 적어 보세요.</div>';
   }
   h += '<button class="addbtn" data-todoadd="1">＋ 이 날 할 일 적기</button>';
   return h;
+}
+/* 달력 날짜 아래 「심은 날」 카드 — 내 텃밭에 가지 않고 여기서 바로 날짜·수량을 고친다 */
+function dayPlantCard(e){
+  return '<div class="card dcard"><div class="task"><div class="emoji">'+cropThumb(e.crop)+'</div>'+
+    '<div class="body"><div class="crop">'+esc(e.crop)+' · '+qtyText(e)+'</div>'+
+    '<div class="label"><span class="pill harv">심기</span>이 날 심었어요</div>'+
+    '<div class="when">'+e.date.replace(/-/g,'.')+' · '+dayCountText(dayDiff(e.date, TODAY))+'</div></div></div>'+
+    '<div class="dact">'+
+      '<button type="button" data-editdate="'+esc(e.id)+'">✏️ 날짜·수량 수정</button>'+
+    '</div></div>';
 }
 /* ‘한 일’ = 텃밭 일지(journal:<날짜>) 그대로. 달력에서 적고 고치고 지운다 */
 function dayDoneHtml(){
@@ -6157,8 +6345,9 @@ function growDetailHtml(entry, s, isTree){
   const rows = [];
   if (s.plant){
     rows.push('<div class="gdet-r"><span class="gd-d">' + mdDow(s.plant) + '</span>' +
-      '<span class="gd-t">심기 — ' + esc(entry.crop) + ' ' + esc(String(entry.count)) +
-      esc(unitOf(entry)) + ' 심음</span></div>');
+      '<span class="gd-t">심기 — ' + esc(entry.crop) + ' ' + esc(qtyText(entry)) + '</span>' +
+      '<button type="button" class="gedit" data-editdate="' + esc(entry.id) + '" aria-label="' +
+        esc(entry.crop) + ' 심은 날짜·수량 수정">✎ 수정</button></div>');
   }
   s.items.forEach(it => {
     const t = splitTask(it.label);
@@ -6244,7 +6433,9 @@ function growCard(e){
       '<div class="gbody"><div class="gname">' + esc(e.crop) + '</div></div>' +
       '<div class="grow-side">' + growBadge(info, sch) + growFoldBtn(e, folded) + '</div>' +
     '</div>' +
-    '<div class="gmeta">심은 날 ' + String(e.date).replace(/-/g, '.') + ' · ' + e.count + unitOf(e) + '</div>' +
+    '<div class="gmeta"><span>심은 날 ' + String(e.date).replace(/-/g, '.') + ' · ' + qtyText(e) + '</span>' +
+      '<button type="button" class="gedit" data-editdate="' + esc(e.id) + '" aria-label="' + esc(e.crop) +
+        ' 심은 날짜·수량 수정">✎ 수정</button></div>' +
     '<div class="gwrap" id="gbody-' + esc(e.id) + '"' + (folded ? ' hidden' : '') + '>' + body + '</div>' +
   '</div>';
 }
@@ -6510,7 +6701,9 @@ function renderSeasonSheet(){
 }
 let seasonReturn = null;          /* 도감에서 열었으면 저장·닫은 뒤 그 화면으로 돌아온다 */
 function openSeason(){
-  seasonReturn = SHEETS.find(s => { const el = $(s); return el && el.classList.contains('show') && s !== '#seasonSheet'; }) || null;
+  /* 겹쳐 열린 창 중 바로 아래 창을 기억해 두었다가 저장·닫은 뒤 그 창으로 돌아간다 */
+  const top = topOverlay();
+  seasonReturn = (top && top.id) ? '#' + top.id : null;
   seasonDraft = {zone: seasonCfg.zone, weather: seasonCfg.weather};
   $('#seasonMsg').hidden = true;
   renderSeasonSheet();
@@ -6716,19 +6909,75 @@ function saveFinishNow(){
    그래서 새 일정에서 날짜가 오늘보다 뒤인 일정의 체크만 폴다.
    이름을 고친 일정(todoedit)·뺀 일정(todohide)은 날짜와 상관없이 일정 번호(t0·t1·harv)에
    붙어 있어서 그대로 둔다 — 작물별 일정 구성이 바뀌지 않으므로 꼬이지 않는다. */
-let eeTarget = null, eeCount = 1;
-function eeSetCount(n){
-  eeCount = Math.max(1, Math.min(999, Math.round(Number(n) || 1)));
+let eeTarget = null, eeCount = 1, eeMode = 'count', eePyeong = 1, eeAdj = false;
+function eeSetCount(n, manual){
+  eeCount = Math.max(1, Math.min(9999, Math.round(Number(n) || 1)));
+  if (manual) eeAdj = true;
   const el = $('#eeCount');
   if (el) el.value = String(eeCount);
+  const adj = $('#eeAdjVal');
+  if (adj) adj.value = String(eeCount);
   renderEePreview();
+}
+/* 평수로 고칠 때의 환산 — 심기 화면과 같은 표준값(1평당 수량)을 쓴다 */
+function eeAutoCount(){ return pyeongToCount(eePyeong, perPyeongOf(eeEntryCrop())); }
+function eeEntryCrop(){
+  const e = loadEntries().find(x => x.id === eeTarget);
+  return e ? e.crop : null;
+}
+function setEePyeong(p){
+  let v = Number(p);
+  if (!isFinite(v) || v <= 0) v = 0.5;
+  v = Math.min(999, Math.round(v * 10) / 10);
+  const changed = (v !== eePyeong);
+  eePyeong = v;
+  const el = $('#eePyVal'); if (el) el.value = String(eePyeong);
+  if (changed){ eeAdj = false; eeCount = eeAutoCount(); }
+  const adj = $('#eeAdjVal'); if (adj) adj.value = String(eeCount);
+  const cnt = $('#eeCount'); if (cnt) cnt.value = String(eeCount);
+  document.querySelectorAll('#eePyChips [data-eepy]').forEach(b =>
+    b.classList.toggle('on', Number(b.dataset.eepy) === eePyeong));
+  renderEePyConv();
+  renderEePreview();
+}
+function setEeMode(mode, keep){
+  eeMode = (mode === 'pyeong') ? 'pyeong' : 'count';
+  const cb = $('#eeCountBox'), pb = $('#eePyBox');
+  if (cb) cb.hidden = eeMode === 'pyeong';
+  if (pb) pb.hidden = eeMode !== 'pyeong';
+  const mc = $('#eeModeCount'), mp = $('#eeModePyeong');
+  if (mc){ mc.classList.toggle('on', eeMode === 'count'); mc.setAttribute('aria-selected', eeMode === 'count' ? 'true' : 'false'); }
+  if (mp){ mp.classList.toggle('on', eeMode === 'pyeong'); mp.setAttribute('aria-selected', eeMode === 'pyeong' ? 'true' : 'false'); }
+  if (eeMode === 'pyeong' && !keep){
+    eeAdj = false;
+    eeCount = eeAutoCount();
+    const cnt = $('#eeCount'); if (cnt) cnt.value = String(eeCount);
+    const adj = $('#eeAdjVal'); if (adj) adj.value = String(eeCount);
+    renderEePyConv();
+  }
+  renderEePreview();
+}
+function renderEePyConv(){
+  const box = $('#eePyConv');
+  if (!box) return;
+  const e = loadEntries().find(x => x.id === eeTarget);
+  const u = e ? unitOf(e) : '개';
+  const per = perPyeongOf(e ? e.crop : null);
+  const auto = eeAutoCount();
+  let h = '<div class="big">' + pyeongLabel(eePyeong) + ' → 약 ' + auto + u + '</div>';
+  h += '<div class="per">1평당 약 ' + per + u +
+    (per < 1 ? ' (1' + u + '에 ' + perPyeongSpan(per) + ')' : '') + '</div>';
+  if (eeAdj) h += '<div class="note">자동 계산 ' + auto + u + '에서 ' + eeCount + u + '로 직접 조정했어요.</div>';
+  box.innerHTML = h;
 }
 function eeDraft(){
   const e = loadEntries().find(x => x.id === eeTarget);
   if (!e) return null;
   const raw = ($('#eeDate').value || '').trim();
   const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : e.date;
-  return Object.assign({}, e, {date, count: Math.max(1, Math.min(999, Math.round(Number(eeCount) || 1)))});
+  const draft = Object.assign({}, e, {date, count: Math.max(1, Math.min(9999, Math.round(Number(eeCount) || 1)))});
+  if (eeMode === 'pyeong') draft.pyeong = eePyeong; else delete draft.pyeong;
+  return draft;
 }
 /* 수확 예정일: 올해가 아니면 연도를 함께 적는다 (01.26 / 2027.01.26) */
 function mdShortY(d){
@@ -6769,6 +7018,8 @@ function renderEePreview(){
     '<div class="eeprev-h">🌱 바꾸면 이렇게 돼요</div>' +
     '<div class="eeprev-row"><span class="k">심은 날</span><span class="v">' +
       d.date.replace(/-/g, '.') + ' · ' + dayTxt + '</span></div>' +
+    '<div class="eeprev-row"><span class="k">수량</span><span class="v">' + esc(qtyText(d)) +
+      (eeMode === 'pyeong' ? ' · ' + pyeongLabel(eePyeong) + ' 기준으로 환산' : '') + '</span></div>' +
     '<div class="eeprev-row"><span class="k">다음 할 일</span><span class="v">' + nextTxt + '</span></div>' +
     '<div class="eeprev-row"><span class="k">수확 예정</span><span class="v">' + harvTxt + '</span></div>' +
     (note ? '<p class="eeprev-note">' + note + '</p>' : '');
@@ -6786,15 +7037,28 @@ function openEntryEdit(id){
   const e = loadEntries().find(x => x.id === id);
   if (!e) return;
   eeTarget = id;
-  eeCount = Math.max(1, Math.min(999, Math.round(Number(e.count) || 1)));
+  eeCount = Math.max(1, Math.min(9999, Math.round(Number(e.count) || 1)));
   const u = unitOf(e);
-  $('#eeTitle').textContent = e.crop + ' — 심은 날짜 고치기';
+  /* 평수로 넣었던 작물은 평수 칸을 채워 열고, 아니면 개수 칸으로 연다 */
+  const p = entryPyeong(e);
+  eePyeong = p || 1;
+  eeMode = p ? 'pyeong' : 'count';
+  eeAdj = p ? (eeCount !== pyeongToCount(eePyeong, perPyeongOf(e.crop))) : false;
+  $('#eeTitle').textContent = e.crop + ' — 심은 날짜·수량 고치기';
   $('#eeHint').style.color = '';
-  $('#eeHint').textContent = '심은 날을 바꾸면 물 주기·거름 주기·수확 일정이 새 날짜로 다시 맞춰지고, 성장 달력·달력·오늘 할 일에도 바로 반영돼요.';
+  $('#eeHint').textContent = '심은 날이나 수량(평수)을 바꾸면 물 주기·거름 주기·수확 일정이 새 날짜로 다시 맞춰지고, 성장 달력·달력·오늘 할 일에도 바로 반영돼요.';
   $('#eeDate').value = e.date;
   $('#eeCountLabel').textContent = '몇 ' + u + ' 심으셨어요?';
   $('#eeUnit').textContent = u;
+  const adj = $('#eeAdjUnit'); if (adj) adj.textContent = u;
+  const mc = $('#eeModeCount'); if (mc) mc.textContent = u + '로 입력';
   $('#eeCount').value = String(eeCount);
+  $('#eePyVal').value = String(eePyeong);
+  const adjv = $('#eeAdjVal'); if (adjv) adjv.value = String(eeCount);
+  document.querySelectorAll('#eePyChips [data-eepy]').forEach(b =>
+    b.classList.toggle('on', Number(b.dataset.eepy) === eePyeong));
+  setEeMode(eeMode, true);
+  renderEePyConv();
   renderEePreview();
   showSheet('#entryEditSheet');
 }
@@ -6807,15 +7071,18 @@ function saveEntryEdit(){
     $('#eeHint').style.color = 'var(--red)';
     return;
   }
-  const count = Math.max(1, Math.min(999, Math.round(Number(eeCount) || 1)));
+  const count = Math.max(1, Math.min(9999, Math.round(Number(eeCount) || 1)));
   const prev = e.date;
   const next = Object.assign({}, e, {date: raw, count});
+  /* 평수로 고쳤으면 pyeong 을 남기고, 개수로 고쳤으면 예전 평수를 지운다 */
+  if (eeMode === 'pyeong') next.pyeong = eePyeong; else delete next.pyeong;
   saveEntryObj(next);
   if (prev !== raw) clearFutureDone(next);
   closeSheet();
   renderAll();
+  const qty = count + unitOf(next) + (eeMode === 'pyeong' ? ' (' + pyeongLabel(eePyeong) + ')' : '');
   if (prev === raw){
-    toast(e.count === count ? '바뀐 것이 없어요' : count + unitOf(next) + '로 고쳤어요');
+    toast((e.count === count && entryPyeong(e) === entryPyeong(next)) ? '바뀐 것이 없어요' : qty + '로 고쳤어요');
   } else {
     toast('심은 날을 ' + mdShort(raw) + '로 고쳤어요');
   }
@@ -6823,19 +7090,120 @@ function saveEntryEdit(){
 
 function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJournal(); renderBundleList(); }
 
-/* ---- 시트 열고 닫기 ---- */
-const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet'];
+/* ---- 시트 열고 닫기 + 기기 뒤로가기 -------------------------------------
+   창은 위로 겹쳐 열린다. showSheet()는 새 창을 그 위에 올리고, 이미 열려 있는
+   창으로 돌아가는 호출(도감 상세 → 도감, 지역 설정 닫기 → 도감)은 그 위의 창만
+   닫는다 — 그래서 뒤로가기 한 번이면 바로 아래 창이 그대로 드러난다.
+
+   갤럭시 같은 안드로이드에서 창이 열린 채 기기 뒤로가기를 누르면 앱 밖으로
+   나가 버리던 문제: 창이 하나라도 열려 있는 동안 history에 표시를 한 칸 쌓고,
+   뒤로가기(popstate)가 오면 맨 위 창 하나만 닫는다. 아직 창이 남아 있으면
+   다시 한 칸 쌓아 다음 뒤로가기도 한 창씩 닫히게 한다. 화면 안의 ← 뒤로나
+   닫기로 닫을 때는 남은 표시를 history.back()으로 걷어 히스토리가 남지 않게 한다.
+   (창의 겹침은 메모리에 쌓아 두고, history 표시는 ‘창이 열려 있는 동안 한 칸’만
+    둔다 — 창마다 한 칸씩 쌓으면 화면 안에서 닫았다 다시 열 때 히스토리가 꼬인다.) */
+const SHEETS = ['#sheet','#plantStep2','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet'];
+const overlayStack = [];           /* 열린 창 — 뒤가 맨 위 */
+let backCleanupTimer = 0, backIgnoreUntil = 0;
+
+function topOverlay(){
+  const it = overlayStack[overlayStack.length - 1];
+  return it ? it.el : null;
+}
+/* 겹친 창은 연 차례대로 위로 — 페이지마다 DOM 순서가 달라 z-index를 직접 준다
+   (예: 수확 기록은 상세보다 앞에 있어 그냥 두면 상세 밑으로 숨는다) */
+function paintOverlayStack(){
+  overlayStack.forEach((it, i) => { if (it.el) it.el.style.zIndex = String(41 + i); });
+}
+/* history에 우리 표시가 맨 위에 있으면 그대로, 없으면 한 칸 쌓는다 */
+function backArm(){
+  clearTimeout(backCleanupTimer); backCleanupTimer = 0;   /* 닫았다가 바로 다른 창을 열면 걷어 내지 않는다 */
+  if (history.state && history.state.chorok) return;
+  try { history.pushState({chorok:1}, ''); } catch (e) {}
+}
+/* 화면 안에서 창을 닫았을 때: 쌓아 둔 표시를 걷어 낸다(곧 오는 popstate는 무시) */
+function backCleanup(){
+  clearTimeout(backCleanupTimer);
+  backCleanupTimer = setTimeout(() => {
+    backCleanupTimer = 0;
+    if (overlayStack.length) return;                      /* 그새 창이 열렸으면 그대로 둔다 */
+    if (!(history.state && history.state.chorok)) return; /* 우리 표시가 아니면 건드리지 않는다 */
+    backIgnoreUntil = Date.now() + 700;
+    try { history.back(); } catch (e) { backIgnoreUntil = 0; }
+  }, 60);
+}
+function backIgnoring(){
+  return Date.now() < backIgnoreUntil && !overlayStack.length && !(history.state && history.state.chorok);
+}
+/* 맨 위 창 하나만 닫는다 — 아래 창은 그대로 남고 히스토리는 브라우저가 이미 걷어 냈다 */
+function closeTopOverlay(){
+  const it = overlayStack.pop();
+  if (!it) return false;
+  if (it.sel === '#bundlePage') bundleKind = null;
+  if (it.el){
+    it.el.classList.remove('show');
+    if (it.sel === '#bundlePage') it.el.style.zIndex = '';
+  }
+  if (!overlayStack.length) document.body.classList.remove('locked');
+  paintOverlayStack();
+  return true;
+}
+/* 창을 닫은 뒤 히스토리 정리 — 다른 탭에 있으면 그 탭의 뒤로가기 표시는 남긴다 */
+function backSettle(){
+  if (overlayStack.length){ backArm(); return; }
+  if (currentTab() === 'today') backCleanup();
+}
 function closeSheet(){
+  /* 전체 화면 페이지는 모두 닫되, 그 아래 깔린 할 일 목록(#bundlePage)은 남긴다 */
+  const keep = overlayStack.findIndex(it => it.sel === '#bundlePage');
+  const removed = overlayStack.splice(keep >= 0 ? keep + 1 : 0);
+  removed.forEach(it => { if (it.el) it.el.classList.remove('show'); });
   SHEETS.forEach(s => { const el = $(s); if (el) el.classList.remove('show'); });
-  document.body.classList.remove('locked');
+  paintOverlayStack();
+  if (!overlayStack.length) document.body.classList.remove('locked');
+  backSettle();
 }
 function showSheet(sel){
-  closeSheet();
   const el = $(sel);
+  if (!el) return;
+  const at = overlayStack.findIndex(it => it.sel === sel);
+  if (at >= 0){
+    /* 이미 열려 있는 창으로 돌아가기 — 그 위에 열린 창만 닫는다 */
+    overlayStack.splice(at + 1).forEach(it => { if (it.el) it.el.classList.remove('show'); });
+    el.classList.add('show');
+    el.scrollTop = 0;
+    paintOverlayStack();
+    document.body.classList.add('locked');
+    backArm();
+    return;
+  }
+  overlayStack.push({sel, el});
   el.classList.add('show');
   el.scrollTop = 0;
+  paintOverlayStack();
   document.body.classList.add('locked');
+  backArm();
 }
+
+/* 메인 4탭 — 뒤로가기로 다른 탭에서 오늘 탭으로 돌아온다 */
+function currentTab(){
+  const b = document.querySelector('.tab.on');
+  return b ? b.dataset.tab : 'today';
+}
+function goTodayTab(){
+  const b = document.querySelector('.tab[data-tab="today"]');
+  if (b) b.click();
+}
+window.addEventListener('popstate', () => {
+  if (backIgnoring()) return;              /* 화면 안에서 닫으며 우리가 부른 이동 */
+  if (overlayStack.length){
+    closeTopOverlay();                     /* 맨 위 창 하나만 — 아래 창은 그대로 */
+    /* 아래에 창이 남았거나 다른 탭에 있으면 다시 한 칸 쌓아 다음 뒤로가기도 한 단계씩 */
+    if (overlayStack.length || currentTab() !== 'today') backArm();
+    return;
+  }
+  if (currentTab() !== 'today') goTodayTab();
+});
 
 /* ---- 탭 ---- */
 const TABS = {today:'#view-today', garden:'#view-garden', book:'#view-book', cal:'#view-cal'};
@@ -6848,6 +7216,12 @@ document.querySelectorAll('.tab').forEach(btn => {
     if (t === 'garden') renderGarden();
     if (t === 'book') renderBook();
     window.scrollTo(0, 0);
+    /* 안드로이드 뒤로가기: 다른 탭에 있으면 오늘 탭으로 돌아오게 표시를 한 칸 둔다.
+       오늘 탭으로 직접 돌아오면 그 표시를 걷어 뒤로가기가 사이트를 나가지 않게 한다. */
+    if (!overlayStack.length){
+      if (t !== 'today') backArm();
+      else backCleanup();
+    }
   });
 });
 
@@ -6896,14 +7270,9 @@ $('#gsDetail').addEventListener('click', () => openGuideDetail(guideName));
 $('#gdClose').addEventListener('click', () => showSheet('#guideSheet'));
 $('#gdCloseBottom').addEventListener('click', closeSheet);
 $('#gsPlant').addEventListener('click', () => {
-  const name = guideName;
-  const c = CROPS.find(x => x.name === name);
-  closeSheet();
-  openSheet();
-  pick.crop = name;
-  pick.group = c ? c.group : GROUPS[0];
-  setPickUnit(name);
-  renderCrops();
+  if (!guideName) return;
+  /* 도감·도감 상세에서 바로 2단계로 — 「← 뒤로」는 도감 상세로 돌아간다 */
+  openPlantStep2(guideName);
 });
 $('#goPest').addEventListener('click', () => {
   bookSeg = 'pest';
@@ -6991,6 +7360,9 @@ document.addEventListener('click', ev => {
   }
   const harv = ev.target.closest('[data-harv]');
   if (harv){ openHarvest(harv.dataset.harv); return; }
+  /* 심은 날짜·수량 고치기 — 성장 달력 카드(data-grow) 안에 들어 있어도 카드가 아니라 이 버튼이 먼저 잡린다 */
+  const ed = ev.target.closest('[data-editdate]');
+  if (ed){ openEntryEdit(ed.dataset.editdate); return; }
   const cs = ev.target.closest('[data-calseg]');
   if (cs){ calSeg = cs.dataset.calseg; renderCalView(); window.scrollTo(0, 0); return; }
   const gf = ev.target.closest('[data-gfold]');
@@ -7009,8 +7381,6 @@ document.addEventListener('click', ev => {
     renderJGrid();
     return;
   }
-  const ed = ev.target.closest('[data-editdate]');
-  if (ed){ openEntryEdit(ed.dataset.editdate); return; }
 
   const op = ev.target.closest('[data-open]');
   if (op){ openDetail(op.dataset.open); return; }
@@ -7078,21 +7448,65 @@ document.addEventListener('click', ev => {
 });
 
 /* ---- 작물 추가 시트 ---- */
-let pick = {crop:null, group:GROUPS[0], count:10};
+/* mode: 'count'(개수로 입력) | 'pyeong'(평수로 입력)
+   평수로 입력할 때는 pyeong 으로 수량을 환산해 count 에 담고, adj 는 ‘자동값을 직접 고쳤다’ 표시다. */
+let pick = {crop:null, group:GROUPS[0], count:10, mode:'count', pyeong:1, adj:false};
 function openSheet(){
-  pick = {crop:null, group:GROUPS[0], groupBefore:GROUPS[0], count:10};
+  pick = {crop:null, group:GROUPS[0], groupBefore:GROUPS[0], count:10, mode:'count', pyeong:1, adj:false};
   $('#sheetTitle').textContent = '어떤 작물을 심으셨어요?';
   $('#pickHint').textContent = '분류를 고르고, 큰 그림을 누르면 골라져요.';
   $('#pickSearch').value = '';
   $('#plantDate').value = TODAY;
   setCount(10);
   setPickUnit(null);
+  setPickMode('count');
+  setPickPyeong(1);
   resetCustomForm();
   setCustomMode(false);
   renderCrops();
   renderPickCompat();
   showSheet('#sheet');
 }
+
+/* ---- 작물 심기 2단계 (심은 날·수량) -------------------------------------
+   1단계에서 작물 그림을 누르면 이 창이 바로 열린다. 1단계는 겹친 채로
+   아래에 남아 있어서 「← 뒤로」나 기기 뒤로가기 한 번이면 1단계로 돌아온다.
+   도감 상세에서 「+ 내 텃밭에 심기」로 들어오면 도감 상세 위에 바로 열린다. */
+function renderPs2Head(){
+  const box = $('#ps2Head');
+  if (!box) return;
+  const info = cropInfo(pick.crop);
+  const g = GUIDE[pick.crop];
+  const days = (g && g.days) ? '재배 ' + g.days
+    : (info.harv ? '재배 ' + info.harv[0] + '~' + info.harv[1] + '일' : '');
+  box.innerHTML = '<div class="ps2img">' + cropThumb(pick.crop) + '</div>' +
+    '<div style="min-width:0"><div class="ps2name">' + esc(pick.crop) + '</div>' +
+    (days ? '<div class="ps2sub">' + esc(days) + '</div>' : '') + '</div>';
+}
+function openPlantStep2(name){
+  const crop = name || pick.crop;
+  if (!crop) return;
+  pick.crop = crop;
+  const c = CROPS.find(x => x.name === crop);
+  if (c) pick.group = c.group;
+  /* 수량·날짜는 매번 새로 시작한다 */
+  pick.count = 10; pick.mode = 'count'; pick.pyeong = 1; pick.adj = false;
+  setCount(10);
+  setPickUnit(crop);
+  setPickMode('count');
+  setPickPyeong(1);
+  $('#plantDate').value = TODAY;
+  renderPs2Head();
+  renderPickCompat();
+  showSheet('#plantStep2');
+}
+$('#ps2Back').addEventListener('click', () => {
+  if (overlayStack.some(it => it.sel === '#sheet')){ showSheet('#sheet'); return; }
+  if (overlayStack.length > 1){ closeTopOverlay(); backArm(); return; }
+  closeSheet();
+});
+$('#ps2Close').addEventListener('click', closeSheet);
+$('#ps2CloseBottom').addEventListener('click', closeSheet);
 
 /* ---- 도감에 없는 작물 직접 적기 (심기 화면 안의 간단 양식) --------------
    이름·단위·재배 기간·심은 날·개수만 받아 customcrop:<이름>과 entry:에 저장한다.
@@ -7158,6 +7572,69 @@ function setPickUnit(name){
   const u = name ? cropUnit(name) : '개';
   $('#countLabel').textContent = '몇 ' + u + ' 심으셨어요?';
   $('#countUnit').textContent = u;
+  const adj = $('#adjUnit'); if (adj) adj.textContent = u;
+  const qc = $('#qmodeCount'); if (qc) qc.textContent = u + '로 입력';
+  if (pick.mode === 'pyeong'){ pick.adj = false; pick.count = pickAutoCount(); syncPickCount(); renderPyConv(); }
+}
+
+/* ---- 평수로 입력: 평수 ↔ 수량 자동 환산 ----------------------------------
+   심기 화면 안에서만 쓰는 상태(pick)를 그대로 따른다. 평수를 바꾸면 그 작물의
+   1평당 수량으로 다시 계산하고, “환산 수량 직접 조정”을 누르면 그 수를 그대로 저장한다. */
+function pickAutoCount(){ return pyeongToCount(pick.pyeong, perPyeongOf(pick.crop)); }
+function syncPickCount(){
+  const el = $('#countVal'); if (el) el.value = String(pick.count);
+  const adj = $('#adjVal'); if (adj) adj.value = String(pick.count);
+}
+function setPickCount(n, manual){
+  pick.count = Math.max(1, Math.min(9999, Math.round(Number(n) || 1)));
+  if (manual) pick.adj = true;
+  syncPickCount();
+  renderPyConv();
+}
+function setPickPyeong(p){
+  let v = Number(p);
+  if (!isFinite(v) || v <= 0) v = 0.5;
+  v = Math.min(999, Math.round(v * 10) / 10);
+  const changed = (v !== pick.pyeong);
+  pick.pyeong = v;
+  const el = $('#pyVal'); if (el) el.value = String(pick.pyeong);
+  /* 평수를 실제로 바꿨을 때만 수량을 새로 계산한다(직접 고친 수를 함부로 지우지 않게) */
+  if (changed){ pick.adj = false; pick.count = pickAutoCount(); }
+  syncPickCount();
+  document.querySelectorAll('#pyChips [data-py]').forEach(b =>
+    b.classList.toggle('on', Number(b.dataset.py) === pick.pyeong));
+  renderPyConv();
+}
+function setPickMode(mode){
+  pick.mode = (mode === 'pyeong') ? 'pyeong' : 'count';
+  const cb = $('#countBox'), pb = $('#pyBox');
+  if (cb) cb.hidden = pick.mode === 'pyeong';
+  if (pb) pb.hidden = pick.mode !== 'pyeong';
+  const mc = $('#qmodeCount'), mp = $('#qmodePyeong');
+  if (mc){ mc.classList.toggle('on', pick.mode === 'count'); mc.setAttribute('aria-selected', pick.mode === 'count' ? 'true' : 'false'); }
+  if (mp){ mp.classList.toggle('on', pick.mode === 'pyeong'); mp.setAttribute('aria-selected', pick.mode === 'pyeong' ? 'true' : 'false'); }
+  if (pick.mode === 'pyeong'){
+    pick.adj = false;
+    pick.count = pickAutoCount();
+    syncPickCount();
+    renderPyConv();
+  }
+}
+function renderPyConv(){
+  const box = $('#pyConv');
+  if (!box) return;
+  const per = perPyeongOf(pick.crop);
+  const auto = pickAutoCount();
+  const u = pick.crop ? cropUnit(pick.crop) : '개';
+  let h = '<div class="big">' + pyeongLabel(pick.pyeong) + ' → 약 ' + auto + u + '</div>';
+  h += '<div class="per">1평당 약 ' + per + u +
+    (per < 1 ? ' (1' + u + '에 ' + perPyeongSpan(per) + ')' : '') + '</div>';
+  if (!pick.crop){
+    h += '<div class="note">작물을 먼저 고르면 그 작물에 맞춰 다시 계산해요. (도감에 없는 작물은 1평당 10개로 봐요)</div>';
+  } else if (pick.adj){
+    h += '<div class="note">자동 계산 ' + auto + u + '에서 ' + pick.count + u + '로 직접 조정했어요.</div>';
+  }
+  box.innerHTML = h;
 }
 function renderCrops(){
   $('#groupChips').innerHTML = ['전체'].concat(GROUPS).map(g =>
@@ -7190,12 +7667,7 @@ document.addEventListener('click', ev => {
     renderCrops(); return;
   }
   const c = ev.target.closest('[data-c]');
-  if (c){ pick.crop = c.dataset.c;
-    setPickUnit(pick.crop);
-    $('#pickHint').style.color = '';
-    $('#pickHint').textContent = '분류를 고르고, 큰 그림을 누르면 골라져요.';
-    renderPickCompat();
-    renderCrops(); return; }
+  if (c){ openPlantStep2(c.dataset.c); return; }
 });
 /* 작물 검색: 입력하는 그 자리에서 바로 거른다(디바운스 없음) */
 document.addEventListener('input', ev => {
@@ -7290,15 +7762,44 @@ $('#eeCancel').addEventListener('click', closeSheet);
 $('#eeMinus').addEventListener('click', ()=>{ eeSetCount(eeCount - 1); });
 $('#eePlus').addEventListener('click', ()=>{ eeSetCount(eeCount + 1); });
 $('#eeCount').addEventListener('input', ev => {
-  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 3);
+  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
   ev.target.value = digits;
-  eeCount = digits === '' ? 1 : Math.max(1, Math.min(999, Number(digits)));
+  eeCount = digits === '' ? 1 : Math.max(1, Math.min(9999, Number(digits)));
   renderEePreview();
 });
 $('#eeCount').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
 $('#eeCount').addEventListener('blur', ev => { ev.target.value = String(eeCount); renderEePreview(); });
 $('#eeDate').addEventListener('input', renderEePreview);
 $('#eeDate').addEventListener('change', renderEePreview);
+/* 심은 날짜·수량 고치기 — 평수로도 고칠 수 있게(심기 화면과 같은 환산) */
+$('#eeModeCount').addEventListener('click', () => setEeMode('count'));
+$('#eeModePyeong').addEventListener('click', () => setEeMode('pyeong'));
+$('#eePyMinus').addEventListener('click', () => setEePyeong(eePyeong - 0.5));
+$('#eePyPlus').addEventListener('click', () => setEePyeong(eePyeong + 0.5));
+$('#eePyVal').addEventListener('input', ev => {
+  const raw = String(ev.target.value || '').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+  ev.target.value = raw.slice(0, 6);
+});
+$('#eePyVal').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
+$('#eePyVal').addEventListener('blur', ev => { setEePyeong(ev.target.value); });
+$('#eePyVal').addEventListener('change', ev => { setEePyeong(ev.target.value); });
+$('#eeAdjMinus').addEventListener('click', () => { eeSetCount(eeCount - 1, true); renderEePyConv(); });
+$('#eeAdjPlus').addEventListener('click', () => { eeSetCount(eeCount + 1, true); renderEePyConv(); });
+$('#eeAdjVal').addEventListener('input', ev => {
+  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+  ev.target.value = digits;
+  eeCount = digits === '' ? 1 : Math.max(1, Math.min(9999, Number(digits)));
+  eeAdj = true;
+  const cnt = $('#eeCount'); if (cnt) cnt.value = String(eeCount);
+  renderEePyConv();
+  renderEePreview();
+});
+$('#eeAdjVal').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
+$('#eeAdjVal').addEventListener('blur', ev => { ev.target.value = String(eeCount); renderEePreview(); });
+document.addEventListener('click', ev => {
+  const chip = ev.target.closest('#eePyChips [data-eepy]');
+  if (chip){ setEePyeong(Number(chip.dataset.eepy)); return; }
+});
 $('#closeHidden').addEventListener('click', closeSheet);
 $('#closeHiddenBottom').addEventListener('click', closeSheet);
 $('#openJournal').addEventListener('click', () => openJournal(TODAY));
@@ -7307,7 +7808,11 @@ $('#saveEntry').addEventListener('click', () => {
   if (!pick.crop){ $('#pickHint').textContent = '먼저 작물을 골라 주세요 (위에서 큰 그림을 누르면 골라져요).'; $('#pickHint').style.color = 'var(--red)'; $('#sheet').scrollTop = 0; return; }
   const date = $('#plantDate').value || TODAY;
   const id = String(Date.now());
-  localStorage.setItem('entry:'+id, JSON.stringify({id, crop:pick.crop, date, count:pick.count}));
+  /* count 는 언제나 실제 수량(기존 기능과 100% 호환). 평수로 넣었으면 pyeong 도 같이 남겨
+     내 텃밭·달력에서 「90포기 (10평)」으로 보이고 다시 고칠 수 있게 한다. */
+  const obj = {id, crop:pick.crop, date, count:pick.count};
+  if (pick.mode === 'pyeong') obj.pyeong = pick.pyeong;
+  localStorage.setItem('entry:'+id, JSON.stringify(obj));
   closeSheet();
   renderAll();
   document.querySelector('.tab[data-tab="today"]').click();
@@ -7368,19 +7873,50 @@ $('#bundleBackBottom').addEventListener('click', bundleBack);
 
 /* 몇 개 심었는지: − / + 는 하나씩, 가운데 숫자를 누르면 직접 입력 */
 function setCount(n){
-  pick.count = Math.max(1, Math.min(999, Math.round(Number(n) || 1)));
+  pick.count = Math.max(1, Math.min(9999, Math.round(Number(n) || 1)));
   const el = $('#countVal');
   if (el) el.value = String(pick.count);
 }
 $('#minusCount').addEventListener('click', ()=>{ setCount(pick.count - 1); });
 $('#plusCount').addEventListener('click', ()=>{ setCount(pick.count + 1); });
 $('#countVal').addEventListener('input', ev => {
-  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 3);
+  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
   ev.target.value = digits;
-  pick.count = digits === '' ? 1 : Math.max(1, Math.min(999, Number(digits)));
+  pick.count = digits === '' ? 1 : Math.max(1, Math.min(9999, Number(digits)));
 });
 $('#countVal').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
 $('#countVal').addEventListener('blur', ev => { ev.target.value = String(pick.count); });
+
+/* ---- 평수로 입력 (심기 화면) --------------------------------------------
+   평수는 0.5평씩 늘리고 줄인다. 직접 적을 수는 소수(0.5)도 받는다.
+   환산 수량(−/+ · 숫자)을 건드리면 그 값이 저장되지만, 평수를 다시 바꾸면
+   그 작물의 표준값으로 새로 계산한다(직접 고침은 평수에 종속). */
+$('#qmodeCount').addEventListener('click', () => setPickMode('count'));
+$('#qmodePyeong').addEventListener('click', () => setPickMode('pyeong'));
+$('#pyMinus').addEventListener('click', () => setPickPyeong(pick.pyeong - 0.5));
+$('#pyPlus').addEventListener('click', () => setPickPyeong(pick.pyeong + 0.5));
+$('#pyVal').addEventListener('input', ev => {
+  const raw = String(ev.target.value || '').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+  ev.target.value = raw.slice(0, 6);
+});
+$('#pyVal').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
+$('#pyVal').addEventListener('blur', ev => { setPickPyeong(ev.target.value); });
+$('#pyVal').addEventListener('change', ev => { setPickPyeong(ev.target.value); });
+$('#adjMinus').addEventListener('click', () => setPickCount(pick.count - 1, true));
+$('#adjPlus').addEventListener('click', () => setPickCount(pick.count + 1, true));
+$('#adjVal').addEventListener('input', ev => {
+  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+  ev.target.value = digits;
+  pick.count = digits === '' ? 1 : Math.max(1, Math.min(9999, Number(digits)));
+  pick.adj = true;
+  renderPyConv();
+});
+$('#adjVal').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
+$('#adjVal').addEventListener('blur', ev => { ev.target.value = String(pick.count); renderPyConv(); });
+document.addEventListener('click', ev => {
+  const chip = ev.target.closest('#pyChips [data-py]');
+  if (chip){ setPickPyeong(Number(chip.dataset.py)); return; }
+});
 
 $('#prevMonth').addEventListener('click', ()=>{ calCursor.setMonth(calCursor.getMonth()-1); syncCalSel(); renderCal(); });
 $('#nextMonth').addEventListener('click', ()=>{ calCursor.setMonth(calCursor.getMonth()+1); syncCalSel(); renderCal(); });
