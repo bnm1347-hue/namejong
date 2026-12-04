@@ -43,7 +43,7 @@
   input,select,textarea{font-size:max(16px,1em)}
   body.locked{overflow:hidden}
   h1,h2,h3,.jua{font-family:Jua,system-ui,sans-serif;font-weight:400;margin:0}
-  .wrap{width:100%;max-width:560px;min-width:0;margin:0 auto;padding:20px 16px calc(112px + env(safe-area-inset-bottom))}
+  .wrap{width:100%;max-width:560px;min-width:0;margin:0 auto;padding:20px 16px calc(168px + env(safe-area-inset-bottom))}   /* 아래 여백: 탭바 78 + 말하기 버튼 58 + 사이 12 + 숨 쉴 곳 */
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
   .top h1{font-size:32px;letter-spacing:-.5px}
   .date{font-size:19px;color:var(--muted)}
@@ -357,6 +357,18 @@
   .tab{flex:1;background:none;border:0;padding:8px 0 6px;color:#9A9486;font-size:15px;font-family:Pretendard,system-ui}
   .tab .ic{display:block;font-size:24px;line-height:1.2}
   .tab.on{color:var(--green-dark);font-weight:800}
+
+  /* 말하기 버튼 — 네 탭 어디서나 오른쪽 아래, 탭바 바로 위에 떠 있다.
+     탭바(20)보다 아래, 전체 화면 페이지(40)·토스트(70)보다 아래에 둔다.
+     전체 화면 페이지가 열리면(body.locked) 숨겨서 입력칸·안내문을 가리지 않는다. */
+  .ai-fab{position:fixed;right:16px;bottom:calc(78px + 12px + env(safe-area-inset-bottom));z-index:19;
+    width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--green-dark);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    box-shadow:0 6px 16px rgba(60,115,80,.34)}
+  .ai-fab svg{display:block;width:27px;height:27px;fill:#fff}
+  .ai-fab:active{transform:scale(.95)}
+  .locked .ai-fab{display:none}
+  @media (max-width:340px){ .ai-fab{width:54px;height:54px} .ai-fab svg{width:25px;height:25px} }
 
   /* 전체 화면 페이지 (작물 심기·상세·도감·일지·수확·알림·지역) — 반쪽 시트 대신 화면을 꽉 채운다 */
   .page{position:fixed;inset:0;z-index:40;display:none;background:#FFFDF8;
@@ -1110,6 +1122,47 @@
   .phchip.on{border-color:#2F7A46;background:#EDF4EA;color:#1F6B3C}
   .phchip .pe{flex:none;font-size:24px;line-height:1}
   .phfile{font-size:15px;color:#93A08E;margin-top:6px;word-break:break-all}
+
+  /* ---- AI 텃밭 상담 (사진·글로 묻고 답 받기) ---- */
+  .phask{display:block;width:100%;min-height:104px;border:2px solid var(--line);border-radius:18px;background:#fff;
+    padding:12px 14px;font-family:Pretendard,system-ui;font-size:19px;line-height:1.45;color:var(--ink);
+    resize:vertical;word-break:keep-all}
+  .phask:focus{outline:none;border-color:var(--green)}
+  .phask::placeholder{color:#A9B2A2}
+  .phmk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:10px;
+    border:2px solid var(--green);border-radius:999px;background:#fff;color:var(--green-dark);
+    font-family:Jua,system-ui,sans-serif;font-size:20px;line-height:1}
+  .phmk.on{background:#FBE9E5;border-color:#C8584A;color:#A8534A}
+  .phvoice{margin-top:8px;padding:10px 14px;border-radius:14px;background:#FBE9E5;color:#A8534A;
+    font-size:16px;line-height:1.45;word-break:keep-all}
+  .phaistate{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px 16px;border-radius:16px;
+    background:#EDF4EA;color:#2F5A3E;font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all}
+  .phaistate[hidden]{display:none !important}
+  .phaistate .sp{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid #BFDCC3;border-top-color:#2F7A46;
+    animation:aispin .9s linear infinite}
+  @keyframes aispin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .phaistate .sp{animation:none} }
+  .aicard{margin-top:14px;padding:16px 16px 14px;border-radius:20px;background:#fff;border:2px solid #D7E7D2;
+    box-shadow:0 4px 16px rgba(60,70,50,.06)}
+  .aihead{display:flex;align-items:center;gap:8px;font-family:Jua,system-ui,sans-serif;font-size:20px;color:var(--green-dark);white-space:nowrap}
+  .aihead .aie{font-size:22px;line-height:1;flex:none}
+  .aicache{margin-left:auto;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    font-family:Pretendard,system-ui;font-size:13px;font-weight:700;color:#6B8A70;
+    background:#EDF4EA;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  @media (max-width:340px){ .aicache{display:none} }
+  .aisum{margin:10px 0 0;font-size:19px;line-height:1.5;font-weight:700;color:#22301F;word-break:keep-all}
+  .ailab{display:block;font-size:15px;font-weight:800;color:var(--muted);letter-spacing:.2px;margin:14px 0 6px}
+  .aisus{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .aitag{flex:none;max-width:100%;border-radius:999px;background:#EDF4EA;color:#1F6B3C;font-size:16px;font-weight:800;
+    padding:7px 12px;line-height:1.2;word-break:keep-all}
+  .aiwhy{margin:8px 0 0;font-size:16px;line-height:1.5;color:#5C6B57;word-break:keep-all}
+  .aitodo{margin:4px 0 0;padding-left:22px;font-size:18px;line-height:1.55;color:#22301F}
+  .aitodo li{margin:6px 0;word-break:keep-all}
+  .aiask{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#F7F3E8;font-size:16px;line-height:1.5;
+    color:#6B7F6E;word-break:keep-all}
+  .aifoot{margin:12px 0 0;font-size:14px;line-height:1.55;color:#A29B8C;word-break:keep-all}
+  .aifail{margin-top:14px;padding:14px 16px;border-radius:16px;background:#FBE9E5;border:2px solid #E6CFC9;
+    color:#8A4A42;font-size:17px;line-height:1.5;word-break:keep-all}
   /* ---- 처음 화면 안내 ---- */
   .onboard{margin:0 0 16px;padding:18px 18px 16px;border-radius:24px;background:#fff;border:2px solid #D7E7D2;
     text-align:center;box-shadow:0 4px 16px rgba(60,70,50,.06)}
@@ -1456,6 +1509,10 @@
     <div><a href="./privacy.html">개인정보처리방침</a></div>
   </footer>
 </div>
+
+<button class="ai-fab" id="aiFab" type="button" aria-label="AI 텃밭 상담 — 사진으로 묻고 말로 물어보기">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0h-2a4.5 4.5 0 0 1-9 0z"/><rect x="11" y="17.6" width="2" height="3.4" rx="1"/></svg>
+</button>
 
 <div class="tabs">
   <button class="tab on" data-tab="today"><span class="ic">🏡</span>오늘</button>
@@ -1961,22 +2018,30 @@
  </div>
 </div>
 
-<!-- 사진으로 병해충 진단 (전체 화면 페이지) -->
-<div class="page" id="photoSheet" role="dialog" aria-modal="true" aria-label="사진으로 병해충 진단">
+<!-- AI 텃밭 상담 (사진·글·말로 물어보기 — 전체 화면 페이지) -->
+<div class="page" id="photoSheet" role="dialog" aria-modal="true" aria-label="AI 텃밭 상담">
  <div class="page-in">
   <div class="pbar">
     <button class="backbtn" id="phClose" type="button">← 뒤로</button>
-    <h2>📷 사진으로 병해충 진단</h2>
+    <h2>🌱 AI 텃밭 상담</h2>
   </div>
-  <p class="hint">잎이나 열매를 찍어 올리고, 사진에서 보이는 증상을 눌러 주세요. 사진은 휴대폰 밖으로 올라가지 않고 이 화면에서만 보여요.</p>
+  <p class="hint">사진을 찍어 올리고 궁금한 것을 글로 쓰거나 말해 보세요. 「AI에게 물어보기」를 누를 때만 사진·질문이 상담 서버(Google Gemini)로 전송돼요. 올리기만 하면 이 화면에서만 보여요.</p>
   <input type="file" id="phFile" accept="image/*" hidden>
-  <button class="bigbtn" id="phPick" type="button">📷 사진 찍기 / 앨범에서 고르기</button>
+  <button class="bigbtn photobtn" id="phPick" type="button">📷 사진 찍기 / 앨범에서 고르기</button>
   <div class="phbox" id="phBox" hidden><img id="phImg" alt="올린 사진 미리보기"></div>
   <div class="phfile" id="phName" hidden></div>
-  <div class="phnone" id="phNoPhoto">사진을 올리면 위에 크게 보여 드려요. 사진 없이 증상만 골라도 돼요.</div>
+  <div class="phnone" id="phNoPhoto">사진 없이 궁금한 것만 글로 물어봐도 돼요.</div>
 
-  <h3 class="set-sec">사진에서 보이는 건요?</h3>
-  <p class="hint" style="margin-top:0">여러 개를 눌러도 돼요. 고른 증상으로 22가지 병해충 중 후보를 찾아 드려요.</p>
+  <h3 class="set-sec">무엇이 궁금한가요?</h3>
+  <textarea id="phAsk" class="phask" rows="3" aria-label="AI에게 물어볼 내용" placeholder="예) 잎이 하얗게 덮였어요. 무슨 벌레고 지금 뭘 해야 하나요?"></textarea>
+  <button class="phmk" id="phMic" type="button" aria-pressed="false">🎤 말로 물어보기</button>
+  <div class="phvoice" id="phVoice" hidden>듣고 있어요… 말이 끝나면 위 칸에 적어 드려요. 다 되면 「AI에게 물어보기」를 눌러 주세요.</div>
+  <button class="bigbtn" id="phAskGo" type="button" style="margin-top:12px">🤖 AI에게 물어보기</button>
+  <div class="phaistate" id="phAiState" hidden></div>
+  <div id="phAiCard"></div>
+
+  <h3 class="set-sec">증상으로 직접 찾아보기</h3>
+  <p class="hint" style="margin-top:0">사진 없이도 돌 수 있어요. 여러 개를 눌러도 돼요. 고른 증상으로 22가지 병해충 중 후보를 찾아 드려요.</p>
   <div class="phchips" id="phChips"></div>
   <div id="phResult"></div>
  </div>
@@ -10346,7 +10411,8 @@ function askNotifPermission(){
 /* ==== 사진으로 병해충 진단 (독립 웹) =======================================
    피클 앱 전용 prompt: 링크는 독립 웹에서 쓰지 않는다. 사진을 직접 골라
    크게 보고, 사진에서 보이는 증상을 눌러 22종 병해충으로 이어 준다.
-   사진은 어디로도 올리지 않는다(브라우저 안 미리보기만). */
+   사진은 올리기만 하면 브라우저 안 미리보기만이고, 사용자가 「AI에게
+   물어보기」를 누른 때만(그 아래 AI 상담 부분) 중계 서버로 전송된다. */
 let phSigns = [];
 let phUrl = null;
 const PH_SIGNS = [
@@ -10406,11 +10472,248 @@ function renderPhResult(){
     ranked.map(p => pestItemHTML(p, false)).join('') + '</div></div>' + symHtml +
     '<p class="footnote">사진만으로 확정하지는 못해요. 잎 뒤·줄기·뿌리를 한 번 더 보고 골라 주세요. 약은 그 작물에 등록된 것만, 라벨의 사용량과 수확 전 사용 금지 일수를 지켜 주세요.</p>';
 }
-function openPhotoSheet(){
+/* ==== AI 텃밭 상담 (사진·글·말로 묻기) =====================================
+   사진과 질문은 사용자가 「AI에게 물어보기」를 누를 때만 중계 서버로 간다.
+   Gemini 키는 앱에 넣지 않았다 — Cloudflare Worker 시크릿에만 있고, Worker가
+   출처를 좀히고 하루 호출 수를 세고 같은 질문·사진은 6시간 재사용한다.
+   실패·한도(429)·오프라인이면 아래 자가진단(증상 칩)을 그대로 쓸 수 있게 안내한다.
+   피클 미니앱처럼 페이지가 바깥 네트워크로 못 나가는 곳은 앱 뒤에 붙은 다리
+   (api/advise)를 쓴다. */
+const AI_WORKER = 'https://chorokharu-advisor.bnm1347-hue.workers.dev';
+const AI_TIMEOUT_MS = 30000;
+let phPhotoFile = null;      /* 마지막으로 고른 사진 원본(전송용) */
+let phAiBusy = false;
+
+function aiEndpoints(){
+  return /\.github\.io$/i.test(location.hostname || '')
+    ? [AI_WORKER + '/advise', 'api/advise']     /* 정적 웹(GitHub Pages): 중계 Worker 먼저 */
+    : ['api/advise', AI_WORKER + '/advise'];    /* 피클 미니앱·로컬: 앱 뒤 다리 먼저 */
+}
+
+/* 사진을 긴 변 1024px JPEG로 줄여 보낸다(아이폰 원본 3~5MB를 그대로 보내지 않게) */
+function phPhotoPayload(file){
+  return new Promise(resolve => {
+    if (!file) return resolve(null);
+    const fr = new FileReader();
+    fr.onerror = () => resolve(null);
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = () => resolve(null);
+      img.onload = () => {
+        try {
+          const MAX = 1024;
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) return resolve(null);
+          const sc = Math.min(1, MAX / Math.max(w, h));
+          w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const cx = cv.getContext('2d');
+          cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);   /* 투명 PNG도 사진처럼 */
+          cx.drawImage(img, 0, 0, w, h);
+          const data = String(cv.toDataURL('image/jpeg', 0.82)).split(',')[1];
+          resolve(data ? { mime: 'image/jpeg', data: data } : null);
+        } catch (e) { resolve(null); }
+      };
+      img.src = String(fr.result || '');
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+async function aiPost(payload){
+  const list = aiEndpoints();
+  let last = { status: 0, error: 'network' };
+  for (let i = 0; i < list.length; i++){
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), AI_TIMEOUT_MS);
+    let res = null;
+    try {
+      res = await fetch(list[i], {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctl.signal
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      if (e && e.name === 'AbortError') return { ok: false, status: 0, error: 'timeout' };
+      last = { status: 0, error: 'network' };
+      continue;                               /* 이 경로가 막혔다 — 다음 경로 */
+    }
+    clearTimeout(timer);
+    let j = null;
+    try { j = await res.json(); } catch (e) { j = null; }
+    /* 이 주소에는 다리가 없다 — 정적 서버의 404·405·501, HTML 오류 페이지 */
+    if (!j) { last = { status: res.status }; continue; }
+    if (res.ok && j.ok && j.answer) return { ok: true, answer: j.answer, model: j.model, cached: !!j.cached };
+    return { ok: false, status: res.status, error: j.error || ('http' + res.status) };
+  }
+  return { ok: false, status: last.status, error: last.error };
+}
+
+function aiSetState(txt){
+  const box = $('#phAiState');
+  if (!box) return;
+  box.hidden = !txt;
+  box.innerHTML = txt ? '<span class="sp" aria-hidden="true"></span><span>' + esc(txt) + '</span>' : '';
+}
+
+function renderAiCard(a, cached){
+  const box = $('#phAiCard');
+  const sus = (a.suspects || []).filter(s => s && s.name).slice(0, 3);
+  const todo = (a.todo || []).filter(Boolean).slice(0, 5);
+  box.innerHTML =
+    '<div class="aicard">' +
+      '<div class="aihead"><span class="aie" aria-hidden="true">🤖</span>AI 텃밭 상담' +
+        (cached ? '<span class="aicache">받아 둔 답</span>' : '') + '</div>' +
+      (a.summary ? '<p class="aisum">' + esc(a.summary) + '</p>' : '') +
+      (sus.length
+        ? '<span class="ailab">의심되는 것</span><div class="aisus">' + sus.map(s =>
+            '<span class="aitag">' + esc(s.name) + (s.confidence ? ' · ' + esc(s.confidence) : '') + '</span>').join('') +
+          '</div>' + (sus[0].why ? '<p class="aiwhy">' + esc(sus[0].why) + '</p>' : '')
+        : '') +
+      (todo.length
+        ? '<span class="ailab">지금 할 일</span><ol class="aitodo">' + todo.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'
+        : '') +
+      (a.ask_more ? '<p class="aiask">더 알려주시면 더 정확해져요 — ' + esc(a.ask_more) + '</p>' : '') +
+      '<p class="aifoot">사진만으로 확정하지는 못해요. 약은 그 작물에 등록된 것만, 라벨의 사용량과 수확 전 사용 금지 일수를 지켜 주세요.</p>' +
+    '</div>';
+}
+
+function renderAiFail(out){
+  let msg = '지금은 AI가 답을 못 했어요. 아래 증상을 골라 자가진단을 써 보세요.';
+  if (out && out.status === 429) msg = '오늘 AI 상담이 많아 잠깐 쉬고 있어요. 아래 증상을 골라 자가진단을 써 보세요.';
+  else if (out && out.error === 'timeout') msg = '답이 늦어지고 있어요. 잠시 뒤에 한 번 더 눌러 보시고, 아래 증상으로도 찾아볼 수 있어요.';
+  else if (out && out.status === 403) msg = '지금은 AI에게 연결이 안 돼요(이 화면 주소가 허락되지 않음). 아래 증상을 골라 자가진단을 써 보세요.';
+  $('#phAiCard').innerHTML = '<div class="aifail"><b>' + esc(msg) + '</b><br>' +
+    '인터넷이 약하면 다시 한 번 눌러 보세요.</div>';
+  const chips = $('#phChips');
+  if (chips && chips.scrollIntoView) chips.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function askAiAdvisor(){
+  if (phAiBusy) return;
+  const q = (($('#phAsk') && $('#phAsk').value) || '').trim();
+  if (!q && !phPhotoFile){
+    toast('사진을 올리거나 궁금한 것을 글로 써 주세요');
+    if ($('#phAsk')) $('#phAsk').focus();
+    return;
+  }
+  phAiBusy = true;
+  stopListen();
+  const go = $('#phAskGo');
+  go.disabled = true;
+  go.textContent = '🤖 물어보는 중…';
+  $('#phAiCard').innerHTML = '';
+  aiSetState(phPhotoFile ? '사진을 보고 있어요… 10초쯤 걸려요' : '답을 생각하고 있어요… 10초쯤 걸려요');
+  const image = await phPhotoPayload(phPhotoFile);
+  const payload = {
+    question: q,
+    crops: activeEntries().map(e => String(e.crop)).filter(Boolean).slice(0, 6),
+    region: hasRegion() ? regionDisplay(region) : '',
+    date: TODAY
+  };
+  if (image) payload.image = image;
+  const out = await aiPost(payload);
+  phAiBusy = false;
+  go.disabled = false;
+  go.textContent = '🤖 AI에게 물어보기';
+  aiSetState('');
+  if (out.ok) renderAiCard(out.answer, out.cached);
+  else renderAiFail(out);
+}
+
+/* ---- 말하기 (브라우저 SpeechRecognition) ---------------------------------
+   브라우저·기기마다 되고 안 되고가 갈린다(안드로이드 크롬 O, 아이폰 사파리는
+   Siri가 켜져 있을 때만, 인앱 웹뷰는 X). 지원되지 않으면 버튼은 그대로 두고
+   왜 안 되는지 알려 준 뒤 글칸으로 보낸다. 인식 결과는 글칸에 채우기만 하고
+   자동으로 보내지 않는다(사용자가 확인·수정한 뒤 직접 누른다). */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let recog = null, listening = false, phBackStop = null;
+
+function setVoiceUI(on){
+  listening = on;
+  const mic = $('#phMic');
+  if (mic){
+    mic.classList.toggle('on', on);
+    mic.setAttribute('aria-pressed', on ? 'true' : 'false');
+    mic.textContent = on ? '⏹ 듣는 중 · 그만 듣기' : '🎤 말로 물어보기';
+  }
+  const v = $('#phVoice');
+  if (v) v.hidden = !on;
+}
+
+function stopListen(){
+  if (!listening) return;
+  try { if (recog) recog.stop(); } catch (e) {}
+}
+
+function stopListenNow(){
+  if (!SR) return;
+  try { if (recog) recog.abort(); } catch (e) {}
+  setVoiceUI(false);
+}
+
+function startListen(){
+  if (!SR){
+    toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요');
+    if ($('#phAsk')) $('#phAsk').focus();
+    return;
+  }
+  if (listening){ stopListen(); return; }
+  try { recog = new SR(); }
+  catch (e){ toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요'); return; }
+  recog.lang = 'ko-KR';
+  recog.interimResults = true;
+  recog.continuous = false;
+  recog.maxAlternatives = 1;
+  const base = (($('#phAsk') && $('#phAsk').value) || '').trim();
+  recog.onstart = () => setVoiceUI(true);
+  recog.onresult = ev => {
+    let text = '';
+    for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+    const ask = $('#phAsk');
+    if (ask) ask.value = (base ? base + ' ' : '') + text.trim();
+  };
+  recog.onerror = ev => {
+    const code = (ev && ev.error) || '';
+    setVoiceUI(false);
+    if (code === 'not-allowed' || code === 'service-not-allowed')
+      toast('말하기 권한을 허락해야 쓸 수 있어요 · 글로 물어봐 주세요');
+    else if (code === 'no-speech')
+      toast('말이 들리지 않았어요 · 다시 눌러 말해 주세요');
+    else if (code === 'network')
+      toast('인터넷이 약해 말을 못 알아들었어요 · 글로 물어봐 주세요');
+    else if (code !== 'aborted')
+      toast('말하기가 안 됐어요 · 글로 물어봐 주세요');
+  };
+  recog.onend = () => {
+    setVoiceUI(false);
+    if (phBackStop){ window.removeEventListener('popstate', phBackStop); phBackStop = null; }
+  };
+  try { recog.start(); }
+  catch (e){ setVoiceUI(false); toast('말하기를 켜지 못했어요 · 글로 물어봐 주세요'); return; }
+  /* 화면을 뒤로가기로 닫으면 마이크도 거둔다 */
+  if (phBackStop) window.removeEventListener('popstate', phBackStop);
+  phBackStop = () => stopListenNow();
+  window.addEventListener('popstate', phBackStop);
+}
+
+function openPhotoSheet(opts){
   phSigns = [];
   renderPhChips();
   renderPhResult();
+  $('#phAiCard').innerHTML = '';
+  aiSetState('');
   showSheet('#photoSheet');
+  if (opts && opts.voice){
+    if (SR) startListen();
+    else {
+      toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요');
+      if ($('#phAsk')) $('#phAsk').focus();
+    }
+  }
 }
 
 $('#openBackup').addEventListener('click', openBackup);
@@ -10430,22 +10733,27 @@ $('#notifTest').addEventListener('click', showTodayNotif);
   const el = $(sel);
   if (el) el.addEventListener('click', openPhotoSheet);
 });
-$('#phClose').addEventListener('click', closeSheet);
+$('#phClose').addEventListener('click', () => { stopListenNow(); closeSheet(); });
 $('#phPick').addEventListener('click', () => $('#phFile').click());
+$('#phAskGo').addEventListener('click', askAiAdvisor);
+$('#phMic').addEventListener('click', startListen);
+$('#aiFab').addEventListener('click', () => openPhotoSheet({ voice: true }));
+/* 말로 묻기: 누르면 말하기 버튼이 아니라 이 화면을 열고 바로 듣는다 */
 $('#phFile').addEventListener('change', ev => {
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
   if (!/^image\//i.test(f.type || '')){ toast('사진 파일만 올릴 수 있어요'); return; }
   if (f.size > 12 * 1024 * 1024){ toast('사진이 너무 커요 · 12MB 아래로 줄여 주세요'); return; }
   if (phUrl){ try { URL.revokeObjectURL(phUrl); } catch (e) {} }
+  phPhotoFile = f;
   phUrl = URL.createObjectURL(f);
   $('#phImg').src = phUrl;
   $('#phBox').hidden = false;
   $('#phNoPhoto').hidden = true;
   const nm = $('#phName');
   nm.hidden = false;
-  nm.textContent = (f.name || '사진') + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB · 이 사진은 휴대폰 밖으로 나가지 않아요';
-  toast('사진을 올렸어요 · 보이는 증상을 눌러 주세요');
+  nm.textContent = (f.name || '사진') + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB · 「AI에게 물어보기」를 누를 때만 이 사진이 상담 서버로 전송돼요';
+  toast('사진을 올렸어요 · 궁금한 것을 쓰거나 말해 보세요');
 });
 document.addEventListener('click', ev => {
   const ps = ev.target.closest('[data-phsign]');
