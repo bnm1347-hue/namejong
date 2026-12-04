@@ -6977,12 +6977,14 @@ function growDetailHtml(entry, s, isTree){
   }
   s.items.forEach(it => {
     const t = splitTask(it.label);
-    const tip = t.tip || KIND_TIP[it.kind] || '';
+    /* 약을 끊으라는 줄(수확 전 금지·뿌린 뒤 7일)에는 '골고루 뿌리기' 안내를 붙이지 않는다 */
+    const caution = /수확 전 약 금지|약 뿌린 뒤/.test(it.label);
+    const tip = t.tip || (caution ? '' : (KIND_TIP[it.kind] || ''));
     const done = isDone(entry.id, it.key);
     const when = isTree ? (it.span || (it.month + '월')) : mdDow(it.date);
     const kl = it.kind === 'harv' ? '수확' : (KIND_LABEL[it.kind] || '일');
     /* 이름이 종류로 시작하면 종류를 한 번 더 적지 않는다 — '물 — 물주기' → '물주기' */
-    const head = t.title.indexOf(kl) === 0 ? esc(t.title) : kl + ' — ' + esc(t.title);
+    const head = (caution || t.title.indexOf(kl) === 0) ? esc(t.title) : kl + ' — ' + esc(t.title);
     const cls = 'gdet-r' + (done ? ' done' : '') + (it.treeNow ? ' now' : '');
     let badge = '';
     if (it.kind === 'harv'){ const dt = ddayText(it, isTree); badge = '<span class="gd-b ' + relCls(dt) + '">' + dt + '</span>'; }
