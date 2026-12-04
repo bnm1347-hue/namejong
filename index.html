@@ -18,6 +18,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<!-- 웹폰트: 미니앱과 같은 제목(Jua)·본문(Pretendard) 글꼴. 못 불러오면 아래 글꼴 목록의 시스템 글꼴로 자연스럽게 넘어간다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <title>내모종</title>
 <style>
   :root{
@@ -110,12 +115,16 @@
   .bigbtn.ghost{background:#fff;color:var(--green-dark);border:2px solid var(--green);box-shadow:none}
   .bigbtn[hidden]{display:none !important}
   .bigbtn.danger{background:#fff;color:#A8534A;border:2px solid #E6CFC9;box-shadow:none}
+  /* 오늘 탭 「사진으로 진단」 — 320px에서도 한 줄로 들어가게 글자를 조금 줄이고 줄바꿈을 막는다 */
+  .bigbtn.photobtn{font-size:21px;letter-spacing:-.4px;white-space:nowrap;padding-left:8px;padding-right:8px}
+  @media (max-width:340px){ .bigbtn.photobtn{font-size:19px} }
 
   .entry-head{display:flex;align-items:center;gap:12px;cursor:pointer}
   .entry-head .emoji{font-size:38px}
   .entry-head .name{font-family:Jua,system-ui;font-size:26px}
   .entry-head .meta{font-size:17px;color:var(--muted);margin-top:2px;word-break:keep-all;line-height:1.35}
   .entry-head .meta .nw{white-space:nowrap}
+  .entry-head .meta .dayn{color:var(--green-dark);font-weight:800}
   .chev{font-size:16px;color:var(--green-dark);font-weight:700;margin-top:4px;white-space:nowrap}
   .dday{font-family:Jua,system-ui;font-size:20px;color:var(--green-dark);background:var(--green-soft);
     padding:6px 12px;border-radius:999px;white-space:nowrap}
@@ -126,15 +135,20 @@
   .hsum{margin-top:12px;font-size:19px;font-weight:700;color:var(--green-dark);line-height:1.45;word-break:keep-all}
   .harvbtn{width:100%;min-height:60px;margin-top:12px;border-radius:16px;border:2px solid var(--green);
     background:#fff;color:var(--green-dark);font-size:20px;font-weight:700;font-family:Pretendard,system-ui}
-  .delrow{margin-top:8px;text-align:right}
-  .del{background:none;border:0;color:#A9A296;font-size:16px;text-decoration:underline;padding:6px}
+  /* 지우기는 「수확 끝냄」과 16px 넘게 떨어뜨리고 줄로 나눠 잘못 누르지 않게 한다 */
+  .delrow{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);text-align:right}
+  .del{background:none;border:0;color:#A9A296;font-size:16px;text-decoration:underline;
+    padding:10px 8px;min-height:44px}
   .del.confirm{color:var(--red);font-weight:700}
 
   /* 내 텃밭 카드: '전체 일정 보기'와 나란히 두는 ’날짜 수정’ 버튼 */
-  .linkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .chevbtn{background:none;border:0;padding:2px 0;margin:0;font-family:Pretendard,system-ui;font-size:16px;
+  .linkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
+  /* 손가락으로 누르기 편하게 「전체 일정」·「날짜 수정」 모두 44px 이상 */
+  .chevbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:0 0 0 -6px;
+    background:none;border:0;font-family:Pretendard,system-ui;font-size:17px;
     font-weight:700;color:var(--green-dark);white-space:nowrap}
-  .dateedit{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;
+  .chevbtn:active{color:var(--green)}
+  .dateedit{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;
     border:1.5px solid #BFDCC5;background:#fff;color:var(--green-dark);border-radius:999px;
     padding:0 16px;font-family:Pretendard,system-ui;font-size:15px;font-weight:800;white-space:nowrap;
     letter-spacing:-.2px}
@@ -587,6 +601,11 @@
   .warnbox{background:#FDF0DC;border:2px solid #E8A24A;border-radius:18px;padding:14px 16px;margin:12px 0;
     color:#8A4D11;font-size:19px;font-weight:700;line-height:1.5;word-break:keep-all}
   .warnbox .alt{display:block;margin-top:8px;font-size:18px;font-weight:600;color:#8A6A3A}
+  .warnbox[hidden]{display:none !important}
+  /* 저장이 안 된 이유를 놓치지 않게 칸을 짧게 흔들어 준다 */
+  @keyframes nxshake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+    30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+  .shake{animation:nxshake .45s ease-in-out}
   .bigselect{display:block;width:100%;max-width:100%;min-width:0;font-size:21px;padding:14px 12px;border-radius:16px;border:2px solid var(--line);
     background:#fff;font-family:Pretendard,system-ui;color:var(--ink);min-height:60px}
 
@@ -639,6 +658,13 @@
     background:rgba(34,48,31,.94);color:#fff;font-size:18px;line-height:1.4;text-align:center;
     word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* 되돌리기 버튼이 붙은 토스트 — 버튼만 누를 수 있게 그 부분의 포인터를 살린다 */
+  .toast.act{display:flex;align-items:center;gap:12px;text-align:left;pointer-events:auto;
+    max-width:92vw;padding:10px 14px 10px 18px}
+  .toast.act .tt{flex:1;min-width:0}
+  .toast.act .ta{flex:none;border:0;background:none;color:#C6EBCB;font-family:Pretendard,system-ui;
+    font-size:18px;font-weight:800;text-decoration:underline;text-underline-offset:3px;
+    padding:8px 6px;min-height:44px}
 
   /* 오늘 탭 바로가기 — 알림·지역 날씨를 두 칸 나란히 */
   .quick2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;width:100%}
@@ -916,7 +942,7 @@
       <button class="quick-card" id="openSeason" type="button" aria-label="지역·날씨에 맞춰 조정 열기">
         <span class="qc-top"><span class="qc-em">🌡</span><span class="qc-go" aria-hidden="true">›</span></span>
         <span class="qc-title" id="seasonTitle">남부내륙 보정</span>
-        <span class="qc-sub" id="seasonSummary">날씨 반영 -7일</span>
+        <span class="qc-sub" id="seasonSummary">날씨 반영 계산 중</span>
       </button>
     </div>
 
@@ -934,6 +960,8 @@
     </div>
 
     <!-- 할 일이 많아도 오늘 탭이 길어지지 않게, 묶음은 요약만 두고 누르면 별도 페이지로 넘어간다 -->
+    <div id="bundleToday"></div>
+    <div id="bundleOverdue"></div>
     <div id="bundleWeekend"></div>
     <div id="bundleWeek"></div>
 
@@ -944,7 +972,7 @@
       <div style="font-family:Jua,system-ui;font-size:22px;color:var(--green-dark)">🩺 잎이 이상하거나 벌레가 보여요?</div>
       <div style="font-size:18px;color:#5C6B57;line-height:1.45;margin-top:4px;word-break:keep-all">증상을 누르면 원인과 대처법을 바로 알려 드려요.</div>
       <button class="bigbtn ghost" id="goPest" style="margin-top:12px">병해충 도움 받기</button>
-      <button class="bigbtn ghost" id="openPhoto" type="button" style="margin-top:10px">📷 사진으로 병해충 진단</button>
+      <button class="bigbtn ghost photobtn" id="openPhoto" type="button" style="margin-top:10px" aria-label="사진으로 병해충 진단">📷 사진으로 진단</button>
     </div>
 
     <h2 class="sec-title">📔 텃밭 일지</h2>
@@ -962,7 +990,7 @@
     <div id="gardenDone"></div>
     <div id="hiddenBox"></div>
     <button class="bigbtn ghost" id="openBackup" type="button" style="margin:18px 0 4px">💾 내 기록 백업·복구</button>
-    <p class="footnote">일정은 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
+    <p class="footnote">일정은 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
   </section>
 
   <!-- 도감 · 병해충 -->
@@ -1228,6 +1256,7 @@
     <label>무게 (kg · 몰라도 돼요)</label>
     <input type="number" id="harvKg" inputmode="decimal" step="0.1" min="0" placeholder="예: 2.5">
   </div>
+  <p class="warnbox" id="harvWarn" hidden></p>
   <button class="bigbtn" id="saveHarvest">저장</button>
   <button class="bigbtn ghost" id="closeHarvestBottom" style="margin-top:10px">닫기</button>
  </div>
@@ -1513,7 +1542,7 @@
     <button class="backbtn" id="closeAlarm">← 뒤로</button>
     <h2>🔔 알림 설정</h2>
   </div>
-  <p class="hint">필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.</p>
+  <p class="hint" id="alarmTopHint">필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.</p>
 
   <div class="icscard">
     <div class="ict"><span class="ice">📅</span>폰 캘린더에 일정 넣기</div>
@@ -1539,13 +1568,15 @@
   </div>
   <div class="warnbox" id="icsMsg" hidden></div>
 
-  <h3 class="set-sec">브라우저 알림</h3>
-  <p class="hint" style="margin-top:0">안드로이드 크롬처럼 웹 알림을 지원하는 브라우저에서만 쓸 수 있어요. 권한을 허용하면 오늘 할 일을 화면에 띄워 드려요.</p>
-  <button class="setrow" type="button" id="notifBtn" aria-label="브라우저 알림 켜기">
-    <span class="se">🔔</span><span class="sb">브라우저 알림<span class="ss" id="notifState">눌러서 알림 권한을 허용해 주세요</span></span><span class="ac">›</span>
-  </button>
-  <button class="bigbtn ghost" id="notifTest" type="button" hidden style="margin-top:10px">오늘 할 일 알림 미리 받기</button>
-  <p class="footnote" id="notifIos">아이폰 사파리는 브라우저 알림을 지원하지 않아요 — 위의 「📅 폰 캘린더에 일정 넣기」를 써 주세요.</p>
+  <div id="notifBlock">
+    <h3 class="set-sec">브라우저 알림</h3>
+    <p class="hint" style="margin-top:0">안드로이드 크롬처럼 웹 알림을 지원하는 브라우저에서만 쓸 수 있어요. 권한을 허용하면 오늘 할 일을 화면에 띄워 드려요.</p>
+    <button class="setrow" type="button" id="notifBtn" aria-label="브라우저 알림 켜기">
+      <span class="se">🔔</span><span class="sb">브라우저 알림<span class="ss" id="notifState">눌러서 알림 권한을 허용해 주세요</span></span><span class="ac">›</span>
+    </button>
+    <button class="bigbtn ghost" id="notifTest" type="button" hidden style="margin-top:10px">오늘 할 일 알림 미리 받기</button>
+  </div>
+  <p class="footnote" id="notifIos" hidden>아이폰 사파리는 브라우저 알림을 지원하지 않아요 — 위의 「📅 폰 캘린더에 일정 넣기」로 캘린더에 넣어 주세요.</p>
 
   <div class="homescreen"><span class="hse">📱</span><span><b>아이폰</b>: Safari 공유 버튼(□↑) → 「홈 화면에 추가」를 누르면 앱처럼 아이콘이 생겨요.</span></div>
 
@@ -1881,6 +1912,17 @@ function setEntryDone(entryId, on){
 function isDone(id, taskKey){ return localStorage.getItem('done:'+id+':'+taskKey) === '1'; }function setDone(id, taskKey, on){
   if (on) localStorage.setItem('done:'+id+':'+taskKey, '1');
   else localStorage.removeItem('done:'+id+':'+taskKey);
+}
+/* 「D+21」 대신 초보자도 바로 읽는 말로 적는다 — 내 텃밭 카드·심은 날짜 고치기·성장 달력이 함께 쓴다 */
+function dayCountText(n){
+  if (n < 0) return Math.abs(n) + '일 뒤 심음';
+  if (n === 0) return '오늘 심음';
+  return '심은 지 ' + n + '일';
+}
+/* 「날씨 반영 -3일」 대신 방향이 읽히는 말로 */
+function wxAdjText(days){
+  if (!days) return '';
+  return '날씨로 ' + Math.abs(days) + '일 ' + (days < 0 ? '앞당김' : '늦춤');
 }
 /* ---- 도감에 없는 작물 직접 적기 ----------------------------------------
    저장 키: customcrop:<이름>  {name, emoji, unit, harv:[며칠,며칠], custom:true}
@@ -2295,12 +2337,16 @@ function taskCard(entry, item){
     '</div></div>';
 }
 
-/* 오늘 탭의 세 묶음(이번 주 주말 / 다음 주 / 곧 수확)을 한 번에 계산한다 */
+/* 오늘 탭의 묶음(오늘 / 밀린 일 / 이번 주 주말 / 다음 주 / 곧 수확)을 한 번에 계산한다.
+   - 밀린 일(오늘 이전 날짜)은 따로 모아 접어 두고, 「이번 주 주말 할 일」에는 이번 주 토·일 일정만 담는다.
+   - 「곧 수확」은 오늘부터 30일 안에 수확할 게 있으면 주말 묶음과 겹쳐도 여기에도 보여 준다.
+     (예전에는 이번 주말 안에 드는 수확이 주말 묶음에만 담겨, 수확이 있는데도
+      「아직 수확할 때가 안 됐어요」로 보이는 모순이 있었다.) */
 function computeBuckets(){
   const entries = activeEntries();
-  const weekend = [], week = [], harvest = [];
-  let overdue = 0;
+  const today = [], overdue = [], weekend = [], week = [], harvest = [];
   const weekCut = dayDiff(TODAY, WEEKEND.sun) + 7;   // 이번 주말 다음 주 일요일까지
+  const inWeekend = d => d >= WEEKEND.sat && d <= WEEKEND.sun;
 
   entries.forEach(e => scheduleOf(e).forEach(it => {
     if (isDone(e.id, it.key)) return;
@@ -2310,25 +2356,35 @@ function computeBuckets(){
       if (TODAY > addDays(end, 14)) return;        // 수확 때가 한참 지난 건 넘어감
     }
     const diff = dayDiff(TODAY, it.date);
-    if (it.date <= WEEKEND.sun){
-      if (diff < 0) overdue++;
-      weekend.push({e, it, diff});                 // 이번 주말까지 해야 할 일 (밀린 일 포함)
-    } else if (it.kind === 'harv'){
-      if (diff <= 30) harvest.push({e, it, diff});
-    } else if (diff <= weekCut){
-      week.push({e, it, diff});
+    const row = {e, it, diff};
+    /* 나무의 ‘지금 하는 일’은 날짜(그 달 1일)가 지났어도 밀린 일이 아니다 */
+    if (it.month && it.treeNow){ (inWeekend(TODAY) ? weekend : today).push(row); return; }
+    const hEnd = it.kind === 'harv' ? (it.harvEnd || it.date) : null;
+    const ongoing = !!hEnd && it.date <= TODAY && TODAY <= hEnd;   // 지금 수확 기간
+    if (it.kind === 'harv' && diff <= 30 && hEnd >= TODAY) harvest.push(row);
+    if (it.date < TODAY && !ongoing){
+      overdue.push(row);                           // 밀린 일은 따로 — 주말 묶음을 불리지 않게
+    } else if (it.date === TODAY || ongoing){
+      (inWeekend(TODAY) ? weekend : today).push(row);
+    } else if (it.date <= WEEKEND.sun){
+      weekend.push(row);                           // 이번 주 토·일
+    } else if (it.kind !== 'harv' && diff <= weekCut){
+      week.push(row);
     }
   }));
 
   const byDate = (a, b) => a.it.date.localeCompare(b.it.date);
-  weekend.sort(byDate); week.sort(byDate); harvest.sort(byDate);
-  return {entries, weekend, week, harvest, overdue, weekCut};
+  today.sort(byDate); weekend.sort(byDate); week.sort(byDate); harvest.sort(byDate);
+  overdue.sort(byDate);                            // 오래된 것부터 — 달력 순서와 같게
+  return {entries, today, overdue, weekend, week, harvest, weekCut};
 }
 
 /* 할 일 묶음 요약 행 — 오늘 탭은 짧게, 누르면 그 묶음만 보는 페이지로 넘어간다 */
 const BUNDLES = {
-  weekend:{emoji:'☀️', name:'이번 주 주말 할 일', empty:'이번 주 주말에 할 일이 없어요 🌿'},
-  week:{emoji:'📅', name:'다음 주 할 일', empty:'다음 주는 할 일이 없어요 🌿'}
+  today:{emoji:'📌', name:'오늘 할 일', unit:'할 일', empty:'오늘 할 일이 없어요 🌿'},
+  overdue:{emoji:'⏰', name:'밀린 일', unit:'밀린 일', empty:'밀린 일이 없어요 🌿'},
+  weekend:{emoji:'☀️', name:'이번 주 주말 할 일', unit:'할 일', empty:'이번 주 주말에 할 일이 없어요 🌿'},
+  week:{emoji:'📅', name:'다음 주 할 일', unit:'할 일', empty:'다음 주는 할 일이 없어요 🌿'}
 };
 let bundleKind = null;
 
@@ -2344,7 +2400,8 @@ function bundleLabel(e, it){
 }
 function bucketRows(kind){
   const b = computeBuckets();
-  return kind === 'weekend' ? b.weekend : b.week;
+  return kind === 'weekend' ? b.weekend : kind === 'today' ? b.today
+       : kind === 'overdue' ? b.overdue : b.week;
 }
 function bundleSummaryHtml(kind, arr){
   const B = BUNDLES[kind], n = arr.length;
@@ -2360,7 +2417,7 @@ function bundleSummaryHtml(kind, arr){
       '<span class="bc" aria-hidden="true">›</span>' +
     '</span>' +
     '<span class="bsec-meta">' +
-      '<span class="bn' + (n ? '' : ' none') + '">' + (n ? '할 일 ' + n + '개' : '할 일 없음') + '</span>' +
+      '<span class="bn' + (n ? '' : ' none') + '">' + (n ? (B.unit || '할 일') + ' ' + n + '개' : (B.unit || '할 일') + ' 없음') + '</span>' +
       '<span class="bs">' + (n ? '눌러서 전체 보기' : '지금은 할 일이 없어요') + '</span>' +
     '</span>' +
     (n ? '<span class="bsec-prev">' + prev + '</span>' : '') +
@@ -2388,8 +2445,8 @@ function renderBundleList(){
   const rows = bucketRows(bundleKind);
   $('#bundleTitle').textContent = B.name;
   $('#bundleCount').textContent = rows.length
-      ? '할 일 ' + rows.length + '개 · 체크하면 오늘 화면과 달력에 바로 반영돼요'
-      : '할 일 없음';
+      ? (B.unit || '할 일') + ' ' + rows.length + '개 · 체크하면 오늘 화면과 달력에 바로 반영돼요'
+      : (B.unit || '할 일') + ' 없음';
   $('#bundleList').innerHTML = rows.length
       ? rows.map(x => bundleCard(x.e, x.it)).join('')
       : '<div class="empty">' + B.empty + '<br>다른 할 일은 오늘 화면에서 보세요.</div>';
@@ -2419,7 +2476,7 @@ window.addEventListener('popstate', () => {
 });
 
 function renderToday(){
-  const {entries, weekend, week, harvest, overdue} = computeBuckets();
+  const {entries, today, overdue, weekend, week, harvest} = computeBuckets();
 
   /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다
      (수확을 끝낸 기록이 있으면 처음 온 사람이 아니므로 숨긴다) */
@@ -2429,16 +2486,29 @@ function renderToday(){
   const kinds = weekend.reduce((acc,x)=>{ acc[x.it.kind] = (acc[x.it.kind]||0)+1; return acc; }, {});
   const ktxt = ['water','med','work','fert','harv'].filter(k=>kinds[k]).map(k=>KIND_LABEL[k]+' '+kinds[k]).join(' · ');
   $('#wkTotal').textContent = weekend.length
-      ? '가지 · ' + (ktxt ? ktxt : '이번 주말까지') + (overdue ? ' · 밀린 일 ' + overdue + '개' : '')
+      ? '가지 · ' + (ktxt ? ktxt : '이번 주말까지') + (overdue.length ? ' · 밀린 일 ' + overdue.length + '개' : '')
       : '이번 주말에 할 일이 없어요' + (entries.length ? ' · 심은 작물 ' + entries.length + '가지' : '');
 
-  /* 주말·다음 주는 요약 행만 — 전체 목록은 누르면 별도 페이지에서 */
+  /* 오늘 할 일·밀린 일은 따로 한 줄씩, 주말·다음 주는 요약 행만 — 전체 목록은 누르면 별도 페이지에서.
+     빈 묶음은 줄 자체를 만들지 않아 오늘 화면이 길어지지 않는다. */
+  $('#bundleToday').innerHTML = today.length ? bundleSummaryHtml('today', today) : '';
+  $('#bundleOverdue').innerHTML = overdue.length ? bundleSummaryHtml('overdue', overdue) : '';
   $('#bundleWeekend').innerHTML = bundleSummaryHtml('weekend', weekend);
   $('#bundleWeek').innerHTML = bundleSummaryHtml('week', week);
 
   ['#titleHarvest','#listHarvest'].forEach(s => { $(s).style.display = entries.length ? '' : 'none'; });
+  /* 빈 「곧 수확」은 사실대로 — 30일 밖에 수확이 있으면 가장 가까운 수확일을 함께 알려 준다 */
+  let nextH = null;
+  entries.forEach(e => scheduleOf(e).forEach(it => {
+    if (it.kind !== 'harv' || isDone(e.id, it.key)) return;
+    if ((it.harvEnd || it.date) < TODAY) return;
+    if (!nextH || it.date < nextH.date) nextH = {date: it.date, crop: e.crop};
+  }));
   $('#listHarvest').innerHTML = harvest.length ? harvest.map(x => taskCard(x.e, x.it)).join('')
-                                               : '<div class="empty">아직 수확할 때가 안 됐어요</div>';
+    : '<div class="empty">' + (nextH
+        ? '앞으로 30일 안에 수확할 작물은 없어요.<br>가장 가까운 수확은 ' + mdShort(nextH.date) +
+          ' (' + dayDiff(TODAY, nextH.date) + '일 뒤) ' + esc(nextH.crop) + '이에요.'
+        : '아직 수확할 때가 된 작물이 없어요.') + '</div>';
 }
 
 function renderGarden(){
@@ -2468,7 +2538,7 @@ function renderGarden(){
     const grown = dayDiff(e.date, TODAY);
     const dday = info.months && grown >= 365
         ? Math.floor(grown/365) + '년차'
-        : 'D+' + Math.max(0, grown);
+        : dayCountText(grown);
     const nextHtml = next ? (()=>{
       const diff = dayDiff(TODAY, next.date);
       const rel = diff === 0 ? '오늘 할 일이에요'
@@ -2489,15 +2559,14 @@ function renderGarden(){
     /* 「수확 가까운 순」으로 보고 있을 때는 왜 이 순서인지 보이게 수확 때를 한 줄 더 적는다 */
     const harvLine = gardenSort === 'harv' ? '<div class="hsum">' + esc(harvOrderLine(e)) + '</div>' : '';
     return '<div class="card">'+
-      '<div class="entry-head" data-open="'+e.id+'" role="button" aria-label="전체 일정 보기">'+
+      '<div class="entry-head" data-open="'+e.id+'" role="button" aria-label="'+esc(e.crop)+' 일정 '+sch.length+'가지 보기">'+
         '<div class="emoji">'+cropThumb(e.crop)+'</div>'+
         '<div class="body" style="flex:1;min-width:0"><div class="name">'+e.crop+'</div>'+
-        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw">'+e.count+unitOf(e)+'</span></div></div>'+
-        '<div class="dday">'+dday+'</div>'+
+        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw dayn">'+dday+'</span> · <span class="nw">'+e.count+unitOf(e)+'</span></div></div>'+
       '</div>'+
       /* 심은 날짜·개수는 이 카드에서 바로 고친다 — 고치면 내 텃밭·성장 달력·월간 달력·오늘
          일정이 모두 새 날짜로 다시 계산된다(일정 날짜는 언제나 entry.date에서 나온다). */
-      '<div class="linkrow"><button type="button" class="chevbtn" data-open="'+e.id+'">전체 일정 보기 ›</button>'+
+      '<div class="linkrow"><button type="button" class="chevbtn" data-open="'+e.id+'" aria-label="'+esc(e.crop)+' 일정 '+sch.length+'가지 보기">전체 일정('+sch.length+'가지) ›</button>'+
         '<button type="button" class="dateedit" data-editdate="'+e.id+'" aria-label="'+esc(e.crop)+' 심은 날짜와 개수 수정">날짜 수정</button></div>'+
       nextHtml +
       harvLine +
@@ -2582,12 +2651,12 @@ function doneCard(e){
   const info = cropInfo(e.crop);
   const sum = harvestSummary(e.id, unitOf(e));
   return '<div class="card donecard">' +
-    '<div class="entry-head" data-open="' + e.id + '" role="button" aria-label="전체 일정 보기">' +
+    '<div class="entry-head" data-open="' + e.id + '" role="button" aria-label="' + esc(e.crop) + ' 일정 ' + scheduleOf(e).length + '가지 보기">' +
       '<div class="emoji">' + cropThumb(e.crop) + '</div>' +
       '<div class="body" style="flex:1;min-width:0"><div class="name">' + esc(e.crop) + '</div>' +
       '<div class="meta"><span class="nw">' + e.date.replace(/-/g,'.') + ' 심음</span> · <span class="nw">' +
         String(e.doneAt || TODAY).replace(/-/g,'.') + ' 수확 끝</span> · <span class="nw">' + e.count + unitOf(e) + '</span></div>' +
-      '<div class="chev">전체 일정 보기 ›</div></div>' +
+      '<div class="chev">전체 일정(' + scheduleOf(e).length + '가지) ›</div></div>' +
       '<div class="dday done" aria-label="수확 끝">🧺</div>' +
     '</div>' +
     (sum ? '<div class="hsum">🧺 ' + esc(sum) + '</div>' : '') +
@@ -2616,10 +2685,11 @@ function renderRecTop(){
   if (!box) return;
   const e = lastDoneCrop ? loadEntries().find(x => x.id === lastDoneCrop && isEntryDone(x)) : null;
   if (!e){ box.innerHTML = ''; return; }
+  /* 이어 심을 작물 추천 카드는 아래 「수확 끝난 작물」 카드 안에 한 번만 보여 준다.
+     (예전에는 여기와 카드 안에 같은 추천 3종이 두 번 나왔다) */
   box.innerHTML = '<div class="recbox">' +
     '<button type="button" class="recx" data-recclose="1" aria-label="추천 닫기">✕</button>' +
-    '<div class="rec-done">🧺 ' + esc(e.crop) + ' 수확 끝냈어요 · 이 자리에 이어 심을 작물이에요</div>' +
-    recChipsHtml(e.crop) +
+    '<div class="rec-done">🧺 ' + esc(e.crop) + ' 수확 끝냈어요 · 아래 ‘수확 끝난 작물’에서 이 자리에 이어 심을 작물을 골라 보세요</div>' +
   '</div>';
 }
 /* 추천 작물을 눌렀을 때: 심기 화면을 그 작물로 미리 골라 연다 */
@@ -2649,7 +2719,7 @@ function renderDetail(){
   const zNow = activeZone();
   const daysTxt = harvestDaysText(e.crop);
   const wxBit = (wxAdj.days && list.some(it => it._wx))
-    ? '<span class="wxadj">요즘 날씨 반영 ' + (wxAdj.days > 0 ? '+' : '') + wxAdj.days + '일</span>' : '';
+    ? '<span class="wxadj">' + wxAdjText(wxAdj.days) + '</span>' : '';
   $('#detSum').innerHTML =
     '<div class="zbase" style="margin:0 0 8px">📍 ' + esc(regionDisplay(region)) + ' · ' + zNow + ' 기준' +
       (daysTxt ? '<span class="zw">재배 ' + daysTxt + '</span>' : '') + wxBit + '</div>' +
@@ -2667,7 +2737,7 @@ function renderDetail(){
       when = it.span + ' · ' + rel;
     } else {
       const rel = diff === 0 ? '오늘' : (diff > 0 ? diff+'일 뒤' : Math.abs(diff)+'일 지남');
-      when = (it.offset == null ? '' : 'D+' + it.offset + ' · ') +
+      when = (it.offset == null ? '' : (it.offset === 0 ? '심은 날 · ' : '심은 지 ' + it.offset + '일 · ')) +
              it.date.slice(5).replace('-','/') + ' · ' + rel;
     }
     return '<div class="drow '+(done?'done':'')+(it.treePast?' past':'')+'">'+
@@ -3282,7 +3352,7 @@ function sowSectionHTML(name){
   const g = GUIDE[name] || {};
   const zNow = activeZone();
   const wxBit = (wxAdj.days && wxAppliesNow())
-    ? '<span class="wxadj">요즘 날씨 반영 ' + (wxAdj.days > 0 ? '+' : '') + wxAdj.days + '일</span>' : '';
+    ? '<span class="wxadj">' + wxAdjText(wxAdj.days) + '</span>' : '';
   const head = '<div class="zbar">📍 ' + esc(regionDisplay(region)) + ' · ' + zNow + ' 기준' + wxBit +
     '<span class="zb-sub">' + (seasonCfg.zone
       ? '직접 고른 권역이에요.'
@@ -5747,6 +5817,14 @@ function hiddenTasks(){
   return out.sort((a,b)=> String(a.it.date).localeCompare(String(b.it.date)) ||
     a.e.crop.localeCompare(b.e.crop, 'ko'));
 }
+/* 달력·묶음 목록의 🗑 빼기: 한 번 누르면 바로 숨기고 5초 동안 되돌리기 토스트를 띄운다.
+   숨긴 일정은 「숨긴 일정 N개 보기」에서 예전처럼 되살릴 수 있다. */
+function hideTask(entryId, key){
+  localStorage.setItem('todohide:' + entryId + ':' + key, '1');
+  renderAll();
+  if (detailId && $('#detailSheet').classList.contains('show')) renderDetail();
+  toastAction('일정을 뺐어요', '되돌리기', () => restoreHidden(entryId, key));
+}
 function restoreHidden(entryId, key){
   localStorage.removeItem('todohide:' + entryId + ':' + key);
   renderAll();
@@ -5970,8 +6048,10 @@ function splitTask(label){
 function ddayText(it, isTree){
   if (it.harvEnd && it.date <= TODAY && TODAY <= it.harvEnd) return '지금 수확';
   const d = dayDiff(TODAY, it.date);
-  if (isTree) return d >= 0 ? 'D-' + d : '올해 지남';   /* 나무는 해마다 반복이라 ‘지난 날짜’ 대신 */
-  return d >= 0 ? 'D-' + d : 'D+' + Math.abs(d);
+  if (isTree) return d >= 0 ? d + '일 뒤' : '올해 지남';   /* 나무는 해마다 반복이라 ‘지난 날짜’ 대신 */
+  if (it.kind === 'harv')
+    return d > 0 ? d + '일 뒤 수확' : (d === 0 ? '오늘 수확' : '수확 적기 ' + Math.abs(d) + '일 지남');
+  return d > 0 ? d + '일 뒤' : (d === 0 ? '오늘' : Math.abs(d) + '일 지남');
 }
 
 /* 한 작물의 일정을 4단계로 나눈다. st[0..3] = {i, n, name, items[], plant?} */
@@ -6104,9 +6184,8 @@ function growBadge(info, sch){
   const h = harvestOf(sch);
   if (!h) return '';
   if (h.end < TODAY) return '<div class="gdd past"><b>수확 끝</b><small>' + mdShort(h.end) + '</small></div>';
-  if (h.start <= TODAY) return '<div class="gdd ready"><b>D+' + Math.abs(dayDiff(TODAY, h.start)) +
-    '</b><small>수확 가능</small></div>';
-  return '<div class="gdd"><b>D-' + dayDiff(TODAY, h.start) + '</b><small>수확 예정</small></div>';
+  if (h.start <= TODAY) return '<div class="gdd ready"><b>지금 수확</b><small>~' + mdShort(h.end) + '</small></div>';
+  return '<div class="gdd"><b>' + dayDiff(TODAY, h.start) + '일 뒤</b><small>수확</small></div>';
 }
 
 function growDone(h){
@@ -6330,7 +6409,7 @@ function renderGrow(){
     '종</b> · 곧 수확 <b>' + soon + '종</b></div>';
   const gz = activeZone();
   const gwx = (wxAdj.days && wxAppliesNow())
-    ? '<span class="wxadj">요즘 날씨 반영 ' + (wxAdj.days > 0 ? '+' : '') + wxAdj.days + '일</span>' : '';
+    ? '<span class="wxadj">' + wxAdjText(wxAdj.days) + '</span>' : '';
   $('#growZone').innerHTML = '📍 ' + esc(regionDisplay(region)) + ' · ' + gz + ' 기준' + gwx;
   const list = gardenList(entries);
   syncGardenBars(entries.length, list.length);
@@ -6357,7 +6436,7 @@ function renderSeasonEntry(){
   const t = $('#seasonTitle');
   if (t) t.textContent = activeZone() + ' 보정';
   el.textContent = seasonCfg.weather
-    ? (wxAdj.days ? '날씨 반영 ' + (wxAdj.days > 0 ? '+' : '') + wxAdj.days + '일' : '날씨 반영 켜짐')
+    ? (wxAdj.days ? wxAdjText(wxAdj.days) : '날씨 반영 켜짐')
     : '날씨 반영 꺼짐';
 }
 
@@ -6565,6 +6644,8 @@ function openHarvest(id){
   $('#harvDate').value = TODAY;
   $('#harvKg').value = '';
   $('#harvCountVal').textContent = '0';
+  const warn = $('#harvWarn');
+  if (warn){ warn.hidden = true; warn.textContent = ''; }
   showSheet('#harvestSheet');
 }
 
@@ -6644,7 +6725,7 @@ function renderEePreview(){
   const d = eeDraft();
   if (!e || !d){ box.hidden = true; box.innerHTML = ''; return; }
   const grown = dayDiff(d.date, TODAY);
-  const dayTxt = grown >= 0 ? 'D+' + grown : Math.abs(grown) + '일 뒤에 심는 것으로';
+  const dayTxt = grown >= 0 ? dayCountText(grown) : Math.abs(grown) + '일 뒤에 심는 것으로';
   const sch = scheduleAll(d);
   const tree = !!cropInfo(d.crop).months;
   const next = sch.find(it => !isDone(d.id, it.key) && !it.treePast);
@@ -6819,11 +6900,8 @@ document.addEventListener('click', ev => {
   }
   const bad = ev.target.closest('[data-badel]');
   if (bad){
-    askTwice(bad, () => {
-      const parts = bad.dataset.badel.split('|');
-      localStorage.setItem('todohide:' + parts[0] + ':' + parts[1], '1');
-      renderAll(); toast('그 일정을 뺐어요');
-    });
+    const parts = bad.dataset.badel.split('|');
+    hideTask(parts[0], parts[1]);
     return;
   }
 });
@@ -6877,6 +6955,14 @@ document.addEventListener('click', ev => {
     chk.classList.toggle('on', next);
     if (detailId && $('#detailSheet').classList.contains('show')) renderDetail();
     setTimeout(renderAll, 280);
+    /* 잘못 눌렀을 때 탭 한 번으로 되돌리게 5초 동안 되돌리기 토스트를 띄운다 */
+    if (next){
+      toastAction('완료했어요', '되돌리기', () => {
+        setDone(id, key, false);
+        renderAll();
+        if (detailId && $('#detailSheet').classList.contains('show')) renderDetail();
+      });
+    }
     return;
   }
   const harv = ev.target.closest('[data-harv]');
@@ -6951,11 +7037,8 @@ document.addEventListener('click', ev => {
   }
   const aDel = ev.target.closest('[data-adel]');
   if (aDel){
-    askTwice(aDel, () => {
-      const parts = aDel.dataset.adel.split('|');
-      localStorage.setItem('todohide:' + parts[0] + ':' + parts[1], '1');
-      renderAll(); toast('그 일정을 뺐어요');
-    });
+    const parts = aDel.dataset.adel.split('|');
+    hideTask(parts[0], parts[1]);
     return;
   }
   const jAdd = ev.target.closest('[data-jadd], [data-jedit]');
@@ -7212,13 +7295,26 @@ $('#saveHarvest').addEventListener('click', () => {
   const raw = $('#harvKg').value.trim();
   const kg = raw ? Math.max(0, Number(raw) || 0) : 0;
   if (!harvCount && !kg){
+    /* 저장 버튼 바로 위에서 이유를 보여 주고, 숫자 칸을 짧게 흔든다(위쪽 안내만 바뀌면 못 보고 지나친다) */
     const te = loadEntries().find(x => x.id === harvTarget);
-    $('#harvHint').textContent = '몇 ' + (te ? unitOf(te) : '개') + ' 땄는지 적어 주세요.';
+    const msg = '몇 ' + (te ? unitOf(te) : '개') + ' 땄는지 1 이상 적어 주세요.';
+    $('#harvHint').textContent = msg;
+    const warn = $('#harvWarn');
+    if (warn){ warn.textContent = msg; warn.hidden = false; }
+    const box = $('#harvestSheet .stepper');
+    if (box){
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+      setTimeout(() => box.classList.remove('shake'), 600);
+      try { box.scrollIntoView({block:'center', behavior:'smooth'}); } catch (e) {}
+    }
     return;
   }
   localStorage.setItem('harvest:'+harvTarget+':'+Date.now(), JSON.stringify({date, count:harvCount, kg}));
   closeSheet();
   renderAll();
+  toast(harvCount ? harvCount + ' 기록을 저장했어요' : '수확 기록을 저장했어요');
 });
 
 $('#saveJournal').addEventListener('click', () => {
@@ -7933,10 +8029,35 @@ function toast(msg){
     el.setAttribute('role', 'status');
     document.body.appendChild(el);
   }
+  el.classList.remove('act');
+  el.innerHTML = '';
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+/* 되돌리기 버튼이 붙은 토스트 — 5초 동안 「되돌리기」를 누르면 방금 한 일을 그 자리에서 되돌린다 */
+function toastAction(msg, label, fn, ms){
+  let el = document.getElementById('appToast');
+  if (!el){
+    el = document.createElement('div');
+    el.id = 'appToast';
+    el.className = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.innerHTML = '<span class="tt">' + esc(msg) + '</span>' +
+                 '<button type="button" class="ta">' + esc(label) + '</button>';
+  el.classList.add('show', 'act');
+  const btn = el.querySelector('.ta');
+  if (btn) btn.addEventListener('click', () => {
+    clearTimeout(toast._t);
+    el.classList.remove('show', 'act');
+    el.innerHTML = '';
+    try { fn(); } catch (e) {}
+  });
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.classList.remove('show', 'act'); el.innerHTML = ''; }, ms || 5000);
 }
 
 /* ---- 알림 설정 -------------------------------------------------------
@@ -8013,9 +8134,28 @@ function renderIcsDesc(){
   const h = Number(alarmDraft.hour) === 19 ? '저녁 7시' : '오전 ' + Number(alarmDraft.hour) + '시';
   el.innerHTML = '아이폰·안드로이드 기본 캘린더에 심은 작물 일정을 넣어 <b>' + h + '</b>에 울리게 해요.';
 }
+/* 아이폰·아이패드는 브라우저 알림을 쓸 수 없다 — 그 부분을 숨기고 폰 캘린더(.ics) 안내만 남긴다.
+   (버튼을 보여 주고 ‘지원하지 않아요’ 경고를 띄우던 모순을 없앤다) */
+function isIosDevice(){
+  const ua = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(ua)) return true;
+  return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;   /* 아이패드 사파리 */
+}
+function renderAlarmPlatform(){
+  const ios = isIosDevice();
+  const block = $('#notifBlock');
+  if (block) block.hidden = ios;
+  const iosNote = $('#notifIos');
+  if (iosNote) iosNote.hidden = !ios;
+  const hint = $('#alarmTopHint');
+  if (hint) hint.textContent = ios
+    ? '필요한 날에만 알려드려요. 아래 「폰 캘린더에 일정 넣기」로 아이폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
+    : '필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.';
+}
 function openAlarm(){
   alarmDraft = {enabled:alarm.enabled, kinds:alarm.kinds.slice(),
                 leadDays:alarm.leadDays, hour:alarm.hour};
+  renderAlarmPlatform();
   renderAlarmSettings();
   renderNotifState();
   showSheet('#alarmSheet');
@@ -8548,6 +8688,7 @@ $('#onboardPlant').addEventListener('click', () => { openSheet(); });
   buildGardenBars();
   renderAll();
   renderAlarmEntry();
+  renderAlarmPlatform();
   renderRegionName();
   renderSeasonEntry();
   loadWeather(true);
