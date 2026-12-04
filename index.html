@@ -1517,6 +1517,41 @@ h1,h2,h3,.jua,.v8h{font-family:Pretendard,system-ui,-apple-system,sans-serif;fon
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 36%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 36%)}
 .wx-below{margin:0 4px 12px}
+
+/* 달력 칸: 정사각(aspect-ratio) 폭 때문에 넘치지 않게 */
+.mcal{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0}
+.mcal .day{aspect-ratio:auto;width:auto;height:42px;border:0;background:none;border-radius:11px;
+  font-size:13.5px;color:#33422F;gap:3px}
+.mcal .day.today{background:#2E7D32;color:#fff;font-weight:800}
+.mcal .day.sel{background:#EDF6EC;box-shadow:inset 0 0 0 1.5px #9CCB9E;font-weight:800;color:#2E7D32}
+.mcal .day.today.sel{background:#2E7D32;color:#fff;box-shadow:none}
+.gcard{aspect-ratio:4/3.1}
+.wxcard .wx-note{font-size:12px}
+.wx-photo{width:118px}
+
+/* 도감 3열 (id 규칙 덮어쓰기) */
+#guideList{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 8px!important;grid-auto-rows:auto!important}
+/* 병해충 목록 */
+.phbtn.gal{background:#fff;color:#2E6B36;border:1px solid #E7EEE1}
+.pgroup{background:#fff;border:1px solid #EDF2E7;border-radius:16px;margin-bottom:10px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(30,56,34,.05)}
+.pgrouphead{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:12px 13px;
+  min-height:0;text-align:left}
+.pgrouphead .pge{font-size:17px;width:24px;flex:none;text-align:center}
+.pgrouphead .pgt{flex:1;min-width:0}
+.pgrouphead .pgt b{display:block;font-size:13.5px;font-weight:800;color:#1E2E20}
+.pgrouphead .pgt small{display:block;font-size:10.5px;color:#93A08C;line-height:1.4;margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgrouphead .pgc{color:#B9C4B6;font-size:11px;flex:none}
+.pitem{display:flex;align-items:center;gap:9px;width:100%;border:0;border-top:1px solid #F3F6EF;
+  background:none;padding:10px 13px;min-height:0;text-align:left}
+.pitem .pie{font-size:16px;width:24px;flex:none;text-align:center}
+.pitem .pin{flex:1;min-width:0}
+.pitem .pin b{display:block;font-size:13px;font-weight:700;color:#1E2E20;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .pin small{display:block;font-size:10.5px;color:#93A08C;margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .piar{color:#C3CCC0;font-size:14px;flex:none}
 </style>
 </head>
 <body>
