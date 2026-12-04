@@ -1,24 +1,21 @@
-/* 초록하루 Service Worker
-   밭처럼 신호가 약한 곳에서도 화면이 열리도록 index.html 과 사진을 미리 담아 둔다.
+/* 내모종 Service Worker
+   밭처럼 신호가 약한 곳에서도 화면이 열리도록 index.html 과 작물 사진을 미리 담아 둔다.
    - 페이지·이미지 같은 우리 사이트 요청: 네트워크 먼저 → 실패하면 캐시
    - api/ 요청과 바깥 날씨(Open-Meteo 등): 손대지 않고 그대로 통과
    - 새 판을 올리면 CACHE 이름을 바꾸면 된다 */
-const CACHE = 'naemojong-v14';
+const CACHE = 'naemojong-v15';
 const CORE = ['./', './index.html', './privacy.html', './manifest.webmanifest', './icon.svg',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './assets/hero-garden.webp', './assets/my-garden-banner.webp',
-  './assets/pest-leaf.webp', './assets/harvest-basket.webp',
-  './assets/weather-banner.svg', './assets/watering-can.svg', './assets/seedling.webp'];
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const CROPS = ['baechu','sangchu','sigeumchi','kkaennip','buchu','daepa','yeolmu','ssukgat','gochu','tomato',
   'oi','hobak','gaji','kong','oksusu','gamja','goguma','mu','danggeun','yangpa','maneul','chamkkae','deulkkae',
   'gam','daechu','sagwa','bae','podo','maesil','blueberry','boksunga','jadu','muhwagwa','bam','ttalgi','subak',
   'chamoe','pimang','jjokpa','cheonggyeongchae','keil','geundae','auk'];
-const ASSETS = CROPS.map(id => './assets/crops/' + id + '.webp');
+const PHOTOS = CROPS.map(id => './assets/crops/' + id + '.webp');
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => Promise.all(CORE.concat(ASSETS).map(url => cache.add(url).catch(() => null))))
+      .then(cache => Promise.all(CORE.concat(PHOTOS).map(url => cache.add(url).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
