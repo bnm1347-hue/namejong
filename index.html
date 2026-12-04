@@ -369,6 +369,19 @@
   .ai-fab:active{transform:scale(.95)}
   .locked .ai-fab{display:none}
   @media (max-width:340px){ .ai-fab{width:54px;height:54px} .ai-fab svg{width:25px;height:25px} }
+  /* 듣고 있는 동안 — 버튼이 빨갛게 바뀌고 파동 링이 퍼지며 아이콘이 두근거린다 */
+  .ai-fab.listening{background:#C8584A}
+  .ai-fab.listening::before,
+  .ai-fab.listening::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+    border:3px solid rgba(200,88,74,.85);animation:aiRing 1.5s ease-out infinite}
+  .ai-fab.listening::after{animation-delay:.75s}
+  .ai-fab.listening svg{animation:aiBeat 1.1s ease-in-out infinite}
+  @keyframes aiRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.05);opacity:0}}
+  @keyframes aiBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+  @media (prefers-reduced-motion:reduce){
+    .ai-fab.listening::before,.ai-fab.listening::after,.ai-fab.listening svg{animation:none}
+    .ai-fab.listening::before,.ai-fab.listening::after{display:none}
+  }
 
   /* 전체 화면 페이지 (작물 심기·상세·도감·일지·수확·알림·지역) — 반쪽 시트 대신 화면을 꽉 채운다 */
   .page{position:fixed;inset:0;z-index:40;display:none;background:#FFFDF8;
@@ -1132,9 +1145,16 @@
   .phmk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:10px;
     border:2px solid var(--green);border-radius:999px;background:#fff;color:var(--green-dark);
     font-family:Jua,system-ui,sans-serif;font-size:20px;line-height:1}
-  .phmk.on{background:#FBE9E5;border-color:#C8584A;color:#A8534A}
-  .phvoice{margin-top:8px;padding:10px 14px;border-radius:14px;background:#FBE9E5;color:#A8534A;
-    font-size:16px;line-height:1.45;word-break:keep-all}
+  .phmk{position:relative}
+  .phmk.on{background:#FBE9E5;border-color:#C8584A;color:#A8534A;animation:aiMicPulse 1.4s ease-in-out infinite}
+  @keyframes aiMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,88,74,.34)}55%{box-shadow:0 0 0 10px rgba(200,88,74,0)}}
+  @media (prefers-reduced-motion:reduce){ .phmk.on{animation:none} }
+  .phvoice{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px 14px;border-radius:14px;
+    background:#FBE9E5;color:#A8534A;font-size:16px;line-height:1.45;word-break:keep-all;font-weight:700}
+  .phvoice[hidden]{display:none !important}
+  .phvoice .rec{flex:none;width:10px;height:10px;border-radius:50%;background:#C8584A;animation:aiDot 1s ease-in-out infinite}
+  @keyframes aiDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+  @media (prefers-reduced-motion:reduce){ .phvoice .rec{animation:none} }
   .phaistate{display:flex;align-items:center;gap:10px;margin-top:12px;padding:14px 16px;border-radius:16px;
     background:#EDF4EA;color:#2F5A3E;font-size:17px;font-weight:700;line-height:1.4;word-break:keep-all}
   .phaistate[hidden]{display:none !important}
@@ -2035,7 +2055,7 @@
   <h3 class="set-sec">무엇이 궁금한가요?</h3>
   <textarea id="phAsk" class="phask" rows="3" aria-label="AI에게 물어볼 내용" placeholder="예) 잎이 하얗게 덮였어요. 무슨 벌레고 지금 뭘 해야 하나요?"></textarea>
   <button class="phmk" id="phMic" type="button" aria-pressed="false">🎤 말로 물어보기</button>
-  <div class="phvoice" id="phVoice" hidden>듣고 있어요… 말이 끝나면 위 칸에 적어 드려요. 다 되면 「AI에게 물어보기」를 눌러 주세요.</div>
+  <div class="phvoice" id="phVoice" role="status" aria-live="polite" hidden><span class="rec" aria-hidden="true"></span><span>말이 끝나면 위 칸에 저절로 적어 드려요. 다 되면 「AI에게 물어보기」를 눌러 주세요.</span></div>
   <button class="bigbtn" id="phAskGo" type="button" style="margin-top:12px">🤖 AI에게 물어보기</button>
   <div class="phaistate" id="phAiState" hidden></div>
   <div id="phAiCard"></div>
@@ -10501,17 +10521,25 @@ function phPhotoPayload(file){
       img.onerror = () => resolve(null);
       img.onload = () => {
         try {
-          const MAX = 1024;
-          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-          if (!w || !h) return resolve(null);
-          const sc = Math.min(1, MAX / Math.max(w, h));
-          w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
-          const cv = document.createElement('canvas');
-          cv.width = w; cv.height = h;
-          const cx = cv.getContext('2d');
-          cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);   /* 투명 PNG도 사진처럼 */
-          cx.drawImage(img, 0, 0, w, h);
-          const data = String(cv.toDataURL('image/jpeg', 0.82)).split(',')[1];
+          if (!(img.naturalWidth || img.width)) return resolve(null);
+          /* 긴 변 1024px부터 시작해, 피클 미니앱 백엔드의 요청 크기 제한(192KB) 아래로
+             들어올 때까지 한 단계씩 줄인다. 웹(GitHub Pages)은 1024px 그대로 쓴다. */
+          const LIMIT = 170000;                       /* base64 글자 수 */
+          let data = '';
+          const steps = [[1024, 0.82], [800, 0.72], [640, 0.6], [520, 0.55]];
+          for (let i = 0; i < steps.length; i++){
+            const MAX = steps[i][0];
+            let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            const sc = Math.min(1, MAX / Math.max(w, h));
+            w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+            const cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            const cx = cv.getContext('2d');
+            cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);   /* 투명 PNG도 사진처럼 */
+            cx.drawImage(img, 0, 0, w, h);
+            data = String(cv.toDataURL('image/jpeg', steps[i][1])).split(',')[1] || '';
+            if (data && data.length <= LIMIT) break;
+          }
           resolve(data ? { mime: 'image/jpeg', data: data } : null);
         } catch (e) { resolve(null); }
       };
@@ -10630,27 +10658,37 @@ async function askAiAdvisor(){
    왜 안 되는지 알려 준 뒤 글칸으로 보낸다. 인식 결과는 글칸에 채우기만 하고
    자동으로 보내지 않는다(사용자가 확인·수정한 뒤 직접 누른다). */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-let recog = null, listening = false, phBackStop = null;
+let recog = null, listening = false, phBackStop = null, stoppedByUser = false;
+
+function buzz(pattern){
+  /* 진동은 안드로이드 크롬에서만 된다(아이폰 사파리에는 navigator.vibrate가 없다).
+     없으면 조용히 넘어가고, 위의 파동 애니메이션이 그 역할을 대신한다. */
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
 
 function setVoiceUI(on){
   listening = on;
-  const mic = $('#phMic');
+  const mic = $('#phMic'), fab = $('#aiFab'), v = $('#phVoice');
   if (mic){
     mic.classList.toggle('on', on);
     mic.setAttribute('aria-pressed', on ? 'true' : 'false');
-    mic.textContent = on ? '⏹ 듣는 중 · 그만 듣기' : '🎤 말로 물어보기';
+    mic.textContent = on ? '⏹ 듣고 있어요… 다시 누르면 멈춤' : '🎤 말로 물어보기';
   }
-  const v = $('#phVoice');
+  if (fab) fab.classList.toggle('listening', on);
   if (v) v.hidden = !on;
+  if (on) buzz(20);
 }
 
 function stopListen(){
   if (!listening) return;
+  stoppedByUser = true;
   try { if (recog) recog.stop(); } catch (e) {}
+  buzz(12);
 }
 
 function stopListenNow(){
   if (!SR) return;
+  stoppedByUser = false;
   try { if (recog) recog.abort(); } catch (e) {}
   setVoiceUI(false);
 }
@@ -10661,7 +10699,7 @@ function startListen(){
     if ($('#phAsk')) $('#phAsk').focus();
     return;
   }
-  if (listening){ stopListen(); return; }
+  if (listening){ stopListen(); return; }   /* 한 번 더 누르면 멈춤 */
   try { recog = new SR(); }
   catch (e){ toast('이 기기에서는 말하기가 안 돼요 · 글로 물어봐 주세요'); return; }
   recog.lang = 'ko-KR';
@@ -10691,6 +10729,11 @@ function startListen(){
   recog.onend = () => {
     setVoiceUI(false);
     if (phBackStop){ window.removeEventListener('popstate', phBackStop); phBackStop = null; }
+    if (stoppedByUser){
+      stoppedByUser = false;
+      /* 멈춰도 지금까지 알아들은 글자는 칸에 그대로 남긴다 */
+      toast('듣기를 멈췄어요 · 적힌 글을 확인하고 「AI에게 물어보기」를 눌러 주세요');
+    }
   };
   try { recog.start(); }
   catch (e){ setVoiceUI(false); toast('말하기를 켜지 못했어요 · 글로 물어봐 주세요'); return; }
