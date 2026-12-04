@@ -3600,10 +3600,11 @@ const GUIDE_CATS = ['전체', '잎채소', '열매채소', '뿌리채소', '콩�
 function guideCatOf(name){
   const c = CROPS.find(x => x.name === name);
   if (!c) return '과수·기타';
+  if (name === '콩' || name === '옥수수') return '콩과작물';
   if (c.group === '잎채소') return '잎채소';
   if (c.group === '열매채소') return '열매채소';
   if (c.group === '과수·나무') return '과수·기타';
-  return (name === '콩' || name === '옥수수') ? '콩과작물' : '뿌리채소';
+  return '뿌리채소';
 }
 function renderGuide(){
   const cats = $('#guideCats');
