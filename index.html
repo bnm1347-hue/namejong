@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<title>내모종</title>
+<title>초록하루</title>
 <style>
   :root{
     --cream:#FBF7EE; --card:#FFFFFF; --green:#5E9E6E; --green-dark:#3C7350;
@@ -918,7 +918,7 @@
     font-family:Pretendard,system-ui;font-size:15px;font-weight:800;color:#2F5F3C;text-align:left}
   .harvlink .hl-ic{font-size:19px}
   .harvlink .hl-t{flex:1;min-width:0}
-  .harvlink .hl-s{font-size:12px;font-weight:600;color:#7B8E75;margin-top:1px}
+  .harvlink .hl-s{display:block;font-size:12px;font-weight:600;color:#7B8E75;margin-top:3px;line-height:1.35}
   .harvlink .hl-c{font-size:18px;color:#9DB396}
 
   /* 내 텃밭 배너 */
@@ -940,9 +940,11 @@
   .crow .cimg{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover;background:#EDF2E7;border:0;padding:0}
   .crow .cbody{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0}
   .crow .cn{font-size:15.5px;font-weight:800;color:#25361F;letter-spacing:-.2px;line-height:1.25}
-  .crow .csub{font-size:12px;color:#8C9A86;margin:2px 0 5px;line-height:1.35;
-    overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
-  .crow .cbar{height:6px;border-radius:99px;background:#E9EFE1;overflow:hidden}
+  .crow .csub{font-size:12px;color:#75846F;margin:2px 0 0;line-height:1.4;font-weight:600;
+    overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .crow .cnext{display:block;font-size:11px;color:#A2AF9C;margin:1px 0 0;line-height:1.35;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crow .cbar{height:6px;border-radius:99px;background:#E9EFE1;overflow:hidden;margin-top:6px}
   .crow .cbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB56A,#4F8F5C)}
   .crow .cper{font-size:11px;color:#8C9A86;margin-top:3px}
   .cbadge{flex:none;min-width:64px;text-align:center;background:var(--v8-mint);border-radius:12px;padding:8px 6px;
@@ -1199,7 +1201,7 @@
       <img class="bg" src="./assets/hero-garden.webp" alt="" decoding="async">
       <div class="ov"></div>
       <div class="hin">
-        <div class="brand"><span class="bi" aria-hidden="true">🌱</span>내모종
+        <div class="brand"><span class="bi" aria-hidden="true">🌱</span>초록하루
           <button class="bell" id="openAlarm" type="button" aria-label="알림 설정 열기">
             <span aria-hidden="true">🔔</span><i class="bdot" aria-hidden="true"></i>
           </button>
@@ -1223,14 +1225,14 @@
       <!-- 처음 온 사람·심은 작물이 없을 때 -->
       <div class="onboard" id="onboard" hidden>
         <div class="ob-emoji" aria-hidden="true">🌱</div>
-        <div class="ob-h">심은 작물이 아직 없어요</div>
-        <div class="ob-s">키우는 작물을 고르면 물·약·수확 일정을 챙겨드려요. 아래 버튼으로 첫 작물을 심어 보세요.</div>
+        <div class="ob-h">아직 심은 작물이 없어요</div>
+        <div class="ob-s">키우는 작물과 심은 날만 고르면, 물 주기·약 치기·수확 날짜를 이 화면에 맞춰 드려요.</div>
         <button class="bigbtn" id="onboardPlant" type="button">🌱 첫 작물 심기</button>
         <button class="ob-loc" id="onboardLoc" type="button">📍 현재 위치로 지역 맞추기</button>
       </div>
 
-      <!-- 오늘 할 일 -->
-      <div class="card2 tcard">
+      <!-- 2. 오늘 할 일 -->
+      <div class="card2 tcard" id="todayCard">
         <div class="chead"><span class="ci" aria-hidden="true">📋</span><span class="ttl">오늘 할 일</span>
           <button class="more" type="button" data-gotab="cal">더보기 ›</button></div>
         <div class="tbody2">
@@ -1239,63 +1241,13 @@
         </div>
       </div>
 
-      <!-- 내 텃밭 미리보기 -->
-      <div class="sechead"><span class="ci" aria-hidden="true">🌿</span><span class="ttl">내 텃밭</span>
+      <!-- 3. 내가 키우는 작물 -->
+      <div class="sechead" id="gardenHead"><span class="ci" aria-hidden="true">🌿</span><span class="ttl">내가 키우는 작물</span>
         <button class="more" type="button" data-gotab="garden">더보기 ›</button></div>
       <div class="grid2" id="gardenPreview"></div>
 
-      <button class="harvlink" id="harvLink" type="button">
-        <span class="hl-ic" aria-hidden="true">🧺</span>
-        <span class="hl-t">수확 기록<span class="hl-s" id="harvLinkSub">올해 수확량과 작물별 기록을 봐요</span></span>
-        <span class="hl-c" aria-hidden="true">›</span>
-      </button>
-
-      <!-- 이번 주말 요약 (기존 기능) -->
-      <div class="sechead"><span class="ci" aria-hidden="true">☀️</span><span class="ttl">이번 주말</span>
-        <span class="more" id="wkDates"></span></div>
-      <div class="card2 wk2">
-        <div class="wk-wx" id="wkWx"></div>
-        <div class="wk-note" id="wkNote"></div>
-        <div class="wk-total">
-          <span class="wk-num" id="wkNum">0</span>
-          <span class="wk-total-txt" id="wkTotal">이번 주말에 할 일이 없어요</span>
-        </div>
-      </div>
-      <div id="bundleWeekend"></div>
-      <div id="bundleWeek"></div>
-
-      <!-- 곧 수확 -->
-      <div class="sechead" id="titleHarvest"><span class="ci" aria-hidden="true">🌾</span><span class="ttl">곧 수확</span></div>
-      <div class="card2" id="listHarvest" style="padding:6px 14px"></div>
-
-      <!-- 알림 · 지역 설정 -->
-      <button class="linkrow" id="openSeason" type="button" aria-label="지역·날씨에 맞춰 조정 열기">
-        <span class="lr-ic" aria-hidden="true">🌡</span>
-        <span class="lr-b"><span class="lr-t">지역·날씨에 맞춰 조정</span><span class="lr-s" id="seasonSummary">남부내륙 기준 · 날씨 조정 켜짐</span></span>
-        <span class="lr-c" aria-hidden="true">›</span>
-      </button>
-      <button class="linkrow" id="alarmRow" type="button" aria-label="알림 설정 열기">
-        <span class="lr-ic" aria-hidden="true">🔔</span>
-        <span class="lr-b"><span class="lr-t">알림 설정</span><span class="lr-s" id="alarmSummary">약·수확·웃거름·주말 · 하루 전 · 오전 7시</span></span>
-        <span class="lr-c" aria-hidden="true">›</span>
-      </button>
-
-      <!-- 병해충 도움 -->
-      <button class="linkrow" id="goPest" type="button">
-        <span class="lr-ic" aria-hidden="true">🩺</span>
-        <span class="lr-b"><span class="lr-t">잎이 이상하거나 벌레가 보여요?</span><span class="lr-s">증상을 누르면 원인과 대처법을 바로 알려 드려요</span></span>
-        <span class="lr-c" aria-hidden="true">›</span>
-      </button>
-      <button class="linkrow" id="openPhoto" type="button">
-        <span class="lr-ic" aria-hidden="true">📷</span>
-        <span class="lr-b"><span class="lr-t">사진으로 병해충 진단</span><span class="lr-s">사진은 휴대폰 밖으로 올라가지 않아요</span></span>
-        <span class="lr-c" aria-hidden="true">›</span>
-      </button>
-
-      <!-- 텃밭 일지 -->
-      <div class="sechead"><span class="ci" aria-hidden="true">📔</span><span class="ttl">텃밭 일지</span></div>
-      <button class="v8btn soft" id="openJournal">오늘 일지 남기기</button>
-      <div id="listJournal" style="margin-top:12px"></div>
+      <!-- 4. 작물 심기 -->
+      <button class="v8btn lime" id="homePlant" type="button" style="margin-top:16px">🌱 작물 심기</button>
 
       <p class="footnote" style="margin-top:14px">일정 근거 농촌진흥청 농사로 · 날씨 Open-Meteo · <a href="./privacy.html">개인정보처리방침</a></p>
     </div>
@@ -1320,7 +1272,6 @@
 
       <button class="v8btn lime" id="gardenPhotoBtn2" type="button" style="margin-top:6px">📷 텃밭 사진 등록하기</button>
       <button class="v8btn soft" id="openHarvestLog2" type="button">🧺 수확 기록 보기</button>
-      <button class="v8btn soft" id="openBackup" type="button">💾 내 기록 백업·복구</button>
       <p class="footnote">일정은 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
     </div>
   </section>
@@ -1489,7 +1440,10 @@
     <h2>지역 고르기</h2>
   </div>
   <p class="hint">전국 어디든 찾아서 고르면, 그 지역 날씨를 바로 보여 드려요.</p>
-  <button class="bigbtn ghost" id="locateBtn" type="button" style="margin:0 0 14px">📍 현재 위치로 지역 찾기</button>
+  <button class="bigbtn ghost" id="locateBtn" type="button" style="margin:0 0 10px">📍 현재 위치로 지역 찾기</button>
+  <button class="setrow" type="button" id="openSeason" aria-label="지역·날씨에 맞춰 조정 열기" style="margin:0 0 14px">
+    <span class="se">🌡</span><span class="sb">지역·날씨에 맞춰 조정<span class="ss" id="seasonSummary">남부내륙 기준 · 날씨 조정 켜짐</span></span><span class="ac">›</span>
+  </button>
   <div class="warnbox" id="regionLocMsg" hidden></div>
   <div class="searchwrap">
     <div class="srch">
@@ -1898,7 +1852,7 @@
   <p class="hint">휴대폰을 바꾸거나 기록을 지우기 전에 백업 파일을 내려받아 두세요. 새 휴대폰에서 같은 주소를 열고 아래에서 백업 파일을 고르면 텃밭·일지·설정이 그대로 돌아와요.</p>
   <div class="bkcount" id="backupCount"></div>
   <button class="bigbtn" id="doBackup" type="button">📥 백업 파일 내려받기 (.json)</button>
-  <p class="hint" id="backupHint" style="margin-top:8px">파일 이름은 naemojong-backup-YYYY-MM-DD.json 이에요. 기록·일정·설정만 담기고 사진은 들어가지 않아요.</p>
+  <p class="hint" id="backupHint" style="margin-top:8px">파일 이름은 chorokharu-backup-YYYY-MM-DD.json 이에요. 기록·일정·설정만 담기고 사진은 들어가지 않아요.</p>
 
   <h3 class="set-sec">백업 파일로 되살리기</h3>
   <label class="bkpick" for="restoreFile">📂 백업 파일 고르기 (.json)</label>
@@ -1936,7 +1890,7 @@
  <div class="page-in">
   <div class="pbar">
     <button class="backbtn" id="closeAlarm">← 뒤로</button>
-    <h2>🔔 알림 설정</h2>
+    <h2>🔔 알림 · 설정</h2>
   </div>
   <p class="hint">필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.</p>
 
@@ -1975,6 +1929,10 @@
   <div class="homescreen"><span class="hse">📱</span><span><b>아이폰</b>: Safari 공유 버튼(□↑) → 「홈 화면에 추가」를 누르면 앱처럼 아이콘이 생겨요.</span></div>
 
   <div class="warnbox" id="alarmMsg" hidden></div>
+  <h3 class="set-sec">설정 · 데이터</h3>
+  <button class="setrow" type="button" id="openBackup" aria-label="내 기록 백업·복구 열기">
+    <span class="se">💾</span><span class="sb">내 기록 백업·복구<span class="ss">휴대폰을 바꾸기 전에 기록을 파일로 저장해 두세요</span></span><span class="ac">›</span>
+  </button>
   <button class="bigbtn" id="saveAlarm" style="margin-top:18px">저장</button>
   <p class="footnote">여기서 고른 시각·며칠 전 설정이 「폰 캘린더에 일정 넣기」에 그대로 담겨요.</p>
  </div>
@@ -2828,25 +2786,14 @@ window.addEventListener('popstate', () => {
 });
 
 function renderToday(){
-  const {entries, weekend, week, harvest, overdue} = computeBuckets();
+  const has = loadEntries().length > 0;
 
-  /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다 */
+  /* 처음 온 사람·심은 작물이 없을 때는 빈 카드를 두지 않고 안내 카드만 보여 준다 */
   const ob = $('#onboard');
-  if (ob) ob.hidden = loadEntries().length > 0;
-  $('#wkNum').textContent = weekend.length;
-  const kinds = weekend.reduce((acc,x)=>{ acc[x.it.kind] = (acc[x.it.kind]||0)+1; return acc; }, {});
-  const ktxt = ['water','med','work','fert','harv'].filter(k=>kinds[k]).map(k=>KIND_LABEL[k]+' '+kinds[k]).join(' · ');
-  $('#wkTotal').textContent = weekend.length
-      ? '가지 · ' + (ktxt ? ktxt : '이번 주말까지') + (overdue ? ' · 밀린 일 ' + overdue + '개' : '')
-      : '이번 주말에 할 일이 없어요' + (entries.length ? ' · 심은 작물 ' + entries.length + '가지' : '');
-
-  $('#bundleWeekend').innerHTML = bundleSummaryHtml('weekend', weekend);
-  $('#bundleWeek').innerHTML = bundleSummaryHtml('week', week);
-
-  ['#titleHarvest','#listHarvest'].forEach(sel => { const el = $(sel); if (el) el.style.display = entries.length ? '' : 'none'; });
-  $('#listHarvest').innerHTML = harvest.length
-      ? harvest.slice(0, 6).map(x => wrowHtml(x.e, x.it)).join('')
-      : '<div class="tempty">아직 수확할 때가 안 됐어요</div>';
+  if (ob) ob.hidden = has;
+  ['#todayCard','#gardenHead','#gardenPreview','#homePlant'].forEach(sel => {
+    const el = $(sel); if (el) el.style.display = has ? '' : 'none';
+  });
 
   renderTodayTasks();
   renderGardenPreview();
@@ -2977,19 +2924,23 @@ function renderGarden(){
     const sch = scheduleOf(e);
     const pr = cropProgress(e);
     const bd = harvestBadge(pr.left, pr.tree);
-    const grown = dayDiff(e.date, TODAY);
-    const dday = info.months && grown >= 365
-        ? Math.floor(grown / 365) + '년차'
-        : 'D+' + Math.max(0, grown);
-    const next = sch.find(it => !isDone(e.id, it.key) && !it.treePast);
+    /* 남은 일을 가까운 순서로 — 맨 앞 한 줄, 그다음 한 줄까지 적는다.
+       날짜는 ‘D+12’ 대신 ‘3일 뒤 · 웃거름 주기’처럼 오늘 기준 말로 보여 준다. */
+    const works = sch.filter(it => it.kind !== 'harv' && !isDone(e.id, it.key) && !it.treePast);
+    const next = works[0], after = works[1];
+    const workTxt = it => splitTask(it.label).title;
     const nextTxt = next
-        ? (next.kind === 'harv' ? '수확할 때가 다가와요' : next.label)
+        ? relText(dayDiff(TODAY, next.date)) + ' · ' + workTxt(next)
         : '할 일을 다 했어요 🌿';
+    const afterTxt = after
+        ? '다음은 ' + relText(dayDiff(TODAY, after.date)) + ' ' + workTxt(after)
+        : '';
     return '<div class="crow">' +
       '<img class="cimg" src="' + cropPhoto(e.crop) + '" alt="" loading="lazy" data-open="' + e.id + '" role="button" tabindex="0">' +
       '<button class="cbody" type="button" data-open="' + e.id + '">' +
         '<span class="cn">' + esc(e.crop) + '</span>' +
-        '<span class="csub">' + esc(nextTxt) + ' · ' + dday + '</span>' +
+        '<span class="csub">' + esc(nextTxt) + '</span>' +
+        (afterTxt ? '<span class="cnext">' + esc(afterTxt) + '</span>' : '') +
         '<span class="cbar"><i style="width:' + pr.pct + '%"></i></span>' +
         '<span class="cper">' + (pr.tree ? '해마다 반복하는 일정' : pr.pct + '% 성장 중') + ' · ' + e.count + unitOf(e) + '</span>' +
       '</button>' +
@@ -3161,8 +3112,8 @@ function renderDetail(){
                 : (diff === 0 ? '오늘' : diff + '일 뒤'));
       when = it.span + ' · ' + rel;
     } else {
-      const rel = diff === 0 ? '오늘' : (diff > 0 ? diff+'일 뒤' : Math.abs(diff)+'일 지남');
-      when = (it.offset == null ? '' : 'D+' + it.offset + ' · ') +
+      const rel = relText(diff);
+      when = (it.offset == null ? '' : (it.offset === 0 ? '심은 날' : '심은 지 ' + it.offset + '일') + ' · ') +
              it.date.slice(5).replace('-','/') + ' · ' + rel;
     }
     return '<div class="drow '+(done?'done':'')+(it.treePast?' past':'')+'">'+
@@ -6352,8 +6303,8 @@ function splitTask(label){
 function ddayText(it, isTree){
   if (it.harvEnd && it.date <= TODAY && TODAY <= it.harvEnd) return '지금 수확';
   const d = dayDiff(TODAY, it.date);
-  if (isTree) return d >= 0 ? 'D-' + d : '올해 지남';   /* 나무는 해마다 반복이라 ‘지난 날짜’ 대신 */
-  return d >= 0 ? 'D-' + d : 'D+' + Math.abs(d);
+  if (isTree) return d >= 0 ? relText(d) : '올해 지남';   /* 나무는 해마다 반복이라 ‘지난 날짜’ 대신 */
+  return relText(d);
 }
 
 /* 한 작물의 일정을 4단계로 나눈다. st[0..3] = {i, n, name, items[], plant?} */
@@ -6486,9 +6437,9 @@ function growBadge(info, sch){
   const h = harvestOf(sch);
   if (!h) return '';
   if (h.end < TODAY) return '<div class="gdd past"><b>수확 끝</b><small>' + mdShort(h.end) + '</small></div>';
-  if (h.start <= TODAY) return '<div class="gdd ready"><b>D+' + Math.abs(dayDiff(TODAY, h.start)) +
-    '</b><small>수확 가능</small></div>';
-  return '<div class="gdd"><b>D-' + dayDiff(TODAY, h.start) + '</b><small>수확 예정</small></div>';
+  if (h.start <= TODAY) return '<div class="gdd ready"><b>수확철</b><small>' + Math.abs(dayDiff(TODAY, h.start)) +
+    '일째</small></div>';
+  return '<div class="gdd"><b>' + dayDiff(TODAY, h.start) + '일 뒤</b><small>수확 예정</small></div>';
 }
 
 function growDone(h){
@@ -6884,6 +6835,9 @@ function openJournal(date){
   showSheet('#journalSheet');
 }
 function renderJournal(){
+  const box = $('#listJournal');
+  if (!box) return;
+  const btn = $('#openJournal');
   const rows = [];
   for (let i=0;i<7;i++){
     const d = addDays(TODAY, -i);
@@ -6898,9 +6852,9 @@ function renderJournal(){
       (checks.length ? '<div class="jc">'+checks.map(c=>'<span class="jtag">'+esc(c)+'</span>').join('')+'</div>' : '')+
       (memo ? '<div class="jm">'+esc(memo)+'</div>' : '')+'</div>');
   }
-  $('#listJournal').innerHTML = rows.length ? rows.join('')
+  box.innerHTML = rows.length ? rows.join('')
       : '<div class="empty">아직 남긴 일지가 없어요.<br>오늘 한 일을 한 줄만 남겨 보세요.</div>';
-  $('#openJournal').textContent = journalOf(TODAY) ? '오늘 일지 고치기' : '오늘 일지 남기기';
+  if (btn) btn.textContent = journalOf(TODAY) ? '오늘 일지 고치기' : '오늘 일지 남기기';
 }
 
 /* ---- 달력 할 일 적기·고치기 ---- */
@@ -7121,11 +7075,11 @@ $('#gsPlant').addEventListener('click', () => {
   setPickUnit(name);
   renderCrops();
 });
-$('#goPest').addEventListener('click', () => {
+const goPestBtn = $('#goPest');
+if (goPestBtn) goPestBtn.addEventListener('click', () => {
   bookSeg = 'pest';
   document.querySelector('.tab[data-tab="book"]').click();
 });
-
 /* ---- 오늘 탭 할 일 묶음 → 별도 페이지 ---- */
 document.addEventListener('click', ev => {
   const bu = ev.target.closest('[data-bundle]');
@@ -7514,7 +7468,8 @@ $('#closeFinish').addEventListener('click', closeSheet);
 $('#closeFinishBottom').addEventListener('click', closeSheet);
 $('#closeHidden').addEventListener('click', closeSheet);
 $('#closeHiddenBottom').addEventListener('click', closeSheet);
-$('#openJournal').addEventListener('click', () => openJournal(TODAY));
+const journalBtn = $('#openJournal');
+if (journalBtn) journalBtn.addEventListener('click', () => openJournal(TODAY));
 
 $('#saveEntry').addEventListener('click', () => {
   if (!pick.crop){ $('#pickHint').textContent = '먼저 작물을 골라 주세요 (위에서 큰 그림을 누르면 골라져요).'; $('#pickHint').style.color = 'var(--red)'; $('#sheet').scrollTop = 0; return; }
@@ -7903,6 +7858,7 @@ function renderRegionName(){
 }
 function renderWeekendWx(w){
   const box = $('#wkWx'), note = $('#wkNote');
+  if (!box || !note) return;
   if (!w){ box.textContent = ''; note.textContent = ''; return; }
   const one = (label, d) => {
     if (!d) return null;
@@ -8369,7 +8325,7 @@ $('#saveAlarm').addEventListener('click', () => {
 
 /* ==== 내 기록 백업·복구 =====================================================
    휴대폰을 바꾸거나 기록을 지울 때를 위해, 이 사이트가 localStorage 에 두는
-   내모종 데이터만 JSON 한 파일로 내려받고 다시 올려 되살린다.
+   초록하루 데이터만 JSON 한 파일로 내려받고 다시 올려 되살린다.
    사진·다른 사이트 데이터는 담기지 않는다. */
 const BACKUP_PREFIXES = ['entry:','done:','todohide:','todoedit:','journal:','customcrop:','harvest:','todo:'];
 const BACKUP_KEYS = ['지역','region','alarm:settings','season:settings','gardenSort'];
@@ -8421,7 +8377,7 @@ function renderBackupSheet(){
     ? '지금 기록: 심은 작물 ' + st.entries + '가지 · 일지 ' + st.journals + '일 · 저장 항목 ' + st.total + '개'
     : (st.total ? '지금 기록: 저장 항목 ' + st.total + '개 (아직 심은 작물은 없어요)'
                 : '지금은 백업할 기록이 없어요. 작물을 심고 일지를 남기면 함께 담겨요.');
-  $('#backupHint').textContent = '파일 이름: naemojong-backup-' + TODAY + '.json · 기록·일정·설정만 담기고 사진은 들어가지 않아요.';
+  $('#backupHint').textContent = '파일 이름: chorokharu-backup-' + TODAY + '.json · 기록·일정·설정만 담기고 사진은 들어가지 않아요.';
   pendingRestore = null;
   $('#restorePicked').hidden = true;
   const btn = $('#doRestore');
@@ -8431,12 +8387,17 @@ function renderBackupSheet(){
   $('#restoreFile').value = '';
   backupMsg('');
 }
-function openBackup(){ renderBackupSheet(); showSheet('#backupSheet'); }
+let backupBackTo = '';
+function openBackup(){
+  backupBackTo = document.querySelector('#alarmSheet.show') ? '#alarmSheet' : '';
+  renderBackupSheet();
+  showSheet('#backupSheet');
+}
 function doBackup(){
   const keys = collectBackup();
-  const payload = {app:'내모종', kind:'naemojong-backup', version:1,
+  const payload = {app:'초록하루', kind:'naemojong-backup', version:1,
                    exportedAt:new Date().toISOString(), keys:keys};
-  downloadFile('naemojong-backup-' + TODAY + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  downloadFile('chorokharu-backup-' + TODAY + '.json', JSON.stringify(payload, null, 2), 'application/json');
   backupMsg('백업 파일을 내려받았어요 · ' + TODAY + ' · 항목 ' + Object.keys(keys).length + '개', 'ok');
 }
 function parseBackup(text){
@@ -8456,9 +8417,9 @@ function parseBackup(text){
 }
 function backupErrorText(e){
   const m = e && e.message;
-  if (m === 'json') return '이 파일은 JSON 이 아니라 열 수 없어요. 내모종에서 내려받은 naemojong-backup-....json 파일을 골라 주세요.';
-  if (m === 'empty') return '이 파일에는 내모종 기록이 없어요. 내모종에서 내려받은 백업 파일인지 확인해 주세요.';
-  return '백업 파일 모양이 달라서 읽지 못했어요. 내모종에서 내려받은 naemojong-backup-....json 파일을 골라 주세요.';
+  if (m === 'json') return '이 파일은 JSON 이 아니라 열 수 없어요. 초록하루에서 내려받은 chorokharu-backup-....json 파일을 골라 주세요.';
+  if (m === 'empty') return '이 파일에는 초록하루 기록이 없어요. 초록하루에서 내려받은 백업 파일인지 확인해 주세요.';
+  return '백업 파일 모양이 달라서 읽지 못했어요. 초록하루에서 내려받은 chorokharu-backup-....json 파일을 골라 주세요.';
 }
 function applyBackupText(text){
   let keys = null;
@@ -8467,7 +8428,7 @@ function applyBackupText(text){
   const names = Object.keys(keys);
   const ent = names.filter(k => k.indexOf('entry:') === 0).length;
   $('#restorePicked').hidden = false;
-  $('#restorePicked').textContent = '고른 파일: 내모종 기록 ' + names.length + '항목 · 심은 작물 ' + ent + '가지';
+  $('#restorePicked').textContent = '고른 파일: 초록하루 기록 ' + names.length + '항목 · 심은 작물 ' + ent + '가지';
   const btn = $('#doRestore');
   btn.hidden = false;
   btn.classList.remove('confirm');
@@ -8574,8 +8535,8 @@ function buildIcs(){
   if (!plan.evs.length) return {text:'', count:0, plan:plan};
   const stamp = icsNowUtc();
   const startMin = plan.hour * 60;
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//내모종//namejong//KO',
-             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:내모종 텃밭',
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//초록하루//namejong//KO',
+             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:초록하루 텃밭',
              'X-WR-TIMEZONE:Asia/Seoul'];
   plan.evs.forEach(ev => {
     L.push('BEGIN:VEVENT');
@@ -8618,7 +8579,7 @@ function downloadIcs(){
     icsNote('지금은 넣을 일정이 없어요. 「내 텃밭」에 작물을 심으면 앞으로 60일의 물주기·약·비료·수확 일정이 담겨요.');
     return;
   }
-  downloadFile('naemojong-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
+  downloadFile('chorokharu-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
   icsNote('앞으로 60일 일정 ' + built.count + '개(물주기·약·비료·수확)를 담았어요 · 알림 ' + hourText(built.plan.hour) +
     (built.plan.lead > 0 ? ' · ' + built.plan.lead + '일 전에도' : '') +
     ' — 내려받은 파일을 눌러 캘린더에 추가하세요.', 'ok');
@@ -8652,7 +8613,7 @@ function showTodayNotif(){
   const t = todayHomework();
   const body = t.length ? t.slice(0, 4).join('\n') + (t.length > 4 ? '\n외 ' + (t.length - 4) + '개' : '')
                         : '오늘 할 일은 없어요. 텃밭 한 번 둘러보세요.';
-  try { new Notification('🌱 내모종 오늘 할 일', {body: body, tag: 'naemojong-today'}); }
+  try { new Notification('🌱 초록하루 오늘 할 일', {body: body, tag: 'naemojong-today'}); }
   catch (e) { icsNote('알림을 띄우지 못했어요. 캘린더 등록을 써 주세요.'); return; }
   icsNote('오늘 할 일 알림을 띄웠어요. 브라우저를 닫으면 오지 않으니, 매일 받으려면 캘린더에 등록해 두세요.', 'ok');
 }
@@ -8750,13 +8711,16 @@ function openPhotoSheet(){
 }
 
 $('#openBackup').addEventListener('click', openBackup);
-$('#closeBackup').addEventListener('click', closeSheet);
+$('#closeBackup').addEventListener('click', () => {
+  const to = backupBackTo; backupBackTo = '';
+  if (to) showSheet(to); else closeSheet();
+});
 $('#doBackup').addEventListener('click', doBackup);
 $('#doRestore').addEventListener('click', doRestoreNow);
 $('#restoreFile').addEventListener('change', ev => {
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
-  if (f.size > 5 * 1024 * 1024){ backupMsg('파일이 너무 커요(5MB 넘음). 내모종 백업 파일을 골라 주세요.'); return; }
+  if (f.size > 5 * 1024 * 1024){ backupMsg('파일이 너무 커요(5MB 넘음). 초록하루 백업 파일을 골라 주세요.'); return; }
   readBackupFile(f);
 });
 $('#icsBtn').addEventListener('click', downloadIcs);
@@ -8851,6 +8815,7 @@ function locateRegion(){
 $('#locateBtn').addEventListener('click', locateRegion);
 $('#onboardLoc').addEventListener('click', () => { openRegionSheet(); locateRegion(); });
 $('#onboardPlant').addEventListener('click', () => { openSheet(); });
+$('#homePlant').addEventListener('click', () => { openSheet(); });
 
 /* ================= 2026-12-04 개편: 사진 · 진행률 · 수확 기록 ================= */
 const CROP_PHOTO = {
@@ -8878,11 +8843,13 @@ function cropProgress(e){
   const pct = Math.max(4, Math.min(100, Math.round(grown / total * 100)));
   return {pct, left: h ? dayDiff(TODAY, h.date) : null, tree: false};
 }
+/* 오늘 기준 며칠 뒤 / 며칠 지남 — D+n 대신 쓰는 말 */
+function relText(d){ return d === 0 ? '오늘' : (d > 0 ? d + '일 뒤' : Math.abs(d) + '일 지남'); }
 function harvestBadge(left, tree){
   if (tree) return {cls:'', top:'올해', bot:'일정', short:'올해 일정'};
   if (left == null) return {cls:'', top:'수확', bot:'-', short:'수확 -'};
-  if (left > 0) return {cls:'', top:'수확', bot:left + '일 전', short:'수확 ' + left + '일 전'};
-  if (left === 0) return {cls:'', top:'수확', bot:'오늘', short:'수확 오늘'};
+  if (left > 0) return {cls:'', top:'수확', bot:left + '일 뒤', short:'수확 ' + left + '일 뒤'};
+  if (left === 0) return {cls:'', top:'오늘', bot:'수확', short:'오늘 수확'};
   return {cls:'over', top:'수확', bot:Math.abs(left) + '일 지남', short:'수확 ' + Math.abs(left) + '일 지남'};
 }
 
@@ -9076,7 +9043,8 @@ function renderTip(){
 /* ---- 시작 ---- */
 (function init(){
   const now = new Date();
-  $('#wkDates').textContent = WEEKEND.sat.slice(5).replace('-','/') + ' 토 · ' + WEEKEND.sun.slice(5).replace('-','/') + ' 일';
+  const wkDates = $('#wkDates');
+  if (wkDates) wkDates.textContent = WEEKEND.sat.slice(5).replace('-','/') + ' 토 · ' + WEEKEND.sun.slice(5).replace('-','/') + ' 일';
   buildGardenBars();
   renderAll();
   renderAlarmEntry();
