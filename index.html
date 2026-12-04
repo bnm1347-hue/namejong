@@ -654,7 +654,7 @@
 
   /* 화면 아래 짧은 알림 */
   .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
-    transform:translate(-50%,10px);max-width:88vw;padding:14px 20px;border-radius:16px;
+    transform:translate(-50%,10px);width:max-content;max-width:88vw;padding:14px 20px;border-radius:16px;
     background:rgba(34,48,31,.94);color:#fff;font-size:18px;line-height:1.4;text-align:center;
     word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
