@@ -5933,8 +5933,8 @@ function fitGrow(){
       n.style.marginLeft = '';
       const r = n.querySelector('.tndot').getBoundingClientRect();
       const c = r.left + r.width / 2;
-      if (c - lastC < 20) n.style.marginLeft = '16px';
-      lastC = c + (n.style.marginLeft ? 16 : 0);
+      if (c - lastC < 30) n.style.marginLeft = '14px';
+      lastC = c + (n.style.marginLeft ? 14 : 0);
     });
     const box = n => n.querySelector('.tlab').getBoundingClientRect();
     const laneEnd = [-1e9, -1e9, -1e9];
