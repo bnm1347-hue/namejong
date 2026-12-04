@@ -654,7 +654,8 @@
   .det-head > div{min-width:0}
   .det-head .emoji{font-size:46px;line-height:1;flex:none}
   .det-head h2{font-size:28px}
-  .det-meta{font-size:17px;color:var(--muted);margin-top:2px}
+  .det-meta{font-size:17px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .det-meta .gedit{margin-left:0}
   .det-sum{font-size:17px;color:var(--green-dark);background:var(--green-soft);border-radius:16px;
     padding:12px 14px;margin:12px 0 4px;line-height:1.5;word-break:keep-all}
   .drow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -2893,7 +2894,10 @@ function renderDetail(){
   const info = cropInfo(e.crop);
   $('#detEmoji').innerHTML = cropThumb(e.crop);
   $('#detName').textContent = e.crop;
-  $('#detMeta').textContent = e.date.replace(/-/g,'.') + ' 심음 · ' + qtyText(e);
+  /* 전체 일정 화면에서도 바로 심은 날짜·수량을 고친다(내 텃밭에 돌아가지 않게) */
+  $('#detMeta').innerHTML = '<span>' + e.date.replace(/-/g,'.') + ' 심음 · ' + esc(qtyText(e)) + '</span>' +
+    '<button type="button" class="gedit" data-editdate="' + esc(e.id) + '" aria-label="' +
+      esc(e.crop) + ' 심은 날짜·수량 수정">✎ 수정</button>';
   const list = scheduleOf(e);
   const doneN = list.filter(it=>isDone(e.id,it.key)).length;
   const zNow = activeZone();
@@ -7078,8 +7082,14 @@ function saveEntryEdit(){
   if (eeMode === 'pyeong') next.pyeong = eePyeong; else delete next.pyeong;
   saveEntryObj(next);
   if (prev !== raw) clearFutureDone(next);
+  /* 전체 일정(detailSheet) 위에서 고쳤으면 고친 내용이 보이는 그 화면으로 돌아간다 */
+  const fromDetail = overlayStack.some(it => it.sel === '#detailSheet');
   closeSheet();
   renderAll();
+  if (fromDetail && detailId && loadEntries().some(x => x.id === detailId)){
+    renderDetail();
+    showSheet('#detailSheet');
+  }
   const qty = count + unitOf(next) + (eeMode === 'pyeong' ? ' (' + pyeongLabel(eePyeong) + ')' : '');
   if (prev === raw){
     toast((e.count === count && entryPyeong(e) === entryPyeong(next)) ? '바뀐 것이 없어요' : qty + '로 고쳤어요');
