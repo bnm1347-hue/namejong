@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<title>내모종</title>
+<title>초록하루</title>
 <style>
   :root{
     --cream:#FBF7EE; --card:#FFFFFF; --green:#5E9E6E; --green-dark:#3C7350;
@@ -901,7 +901,7 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>내모종</h1>
+    <h1>초록하루</h1>
     <div class="date" id="todayLabel"></div>
   </div>
 
@@ -1504,7 +1504,7 @@
   <p class="hint">휴대폰을 바꾸거나 기록을 지우기 전에 백업 파일을 내려받아 두세요. 새 휴대폰에서 같은 주소를 열고 아래에서 백업 파일을 고르면 텃밭·일지·설정이 그대로 돌아와요.</p>
   <div class="bkcount" id="backupCount"></div>
   <button class="bigbtn" id="doBackup" type="button">📥 백업 파일 내려받기 (.json)</button>
-  <p class="hint" id="backupHint" style="margin-top:8px">파일 이름은 naemojong-backup-YYYY-MM-DD.json 이에요. 기록·일정·설정만 담기고 사진은 들어가지 않아요.</p>
+  <p class="hint" id="backupHint" style="margin-top:8px">파일 이름은 chorokharu-backup-YYYY-MM-DD.json 이에요. 기록·일정·설정만 담기고 사진은 들어가지 않아요.</p>
 
   <h3 class="set-sec">백업 파일로 되살리기</h3>
   <label class="bkpick" for="restoreFile">📂 백업 파일 고르기 (.json)</label>
@@ -8247,7 +8247,7 @@ $('#saveAlarm').addEventListener('click', () => {
 
 /* ==== 내 기록 백업·복구 =====================================================
    휴대폰을 바꾸거나 기록을 지울 때를 위해, 이 사이트가 localStorage 에 두는
-   내모종 데이터만 JSON 한 파일로 내려받고 다시 올려 되살린다.
+   초록하루 데이터만 JSON 한 파일로 내려받고 다시 올려 되살린다.
    사진·다른 사이트 데이터는 담기지 않는다. */
 const BACKUP_PREFIXES = ['entry:','done:','todohide:','todoedit:','journal:','customcrop:','harvest:','todo:'];
 const BACKUP_KEYS = ['지역','region','alarm:settings','season:settings','gardenSort'];
@@ -8267,6 +8267,15 @@ function collectBackup(){
   return keys;
 }
 function downloadFile(name, text, mime){
+  /* 안드로이드 앱(웹뷰)은 blob: 내려받기를 파일로 저장하지 못한다 —
+     앱이 넣어 주는 다리(ChorokharuNative)가 있으면 앱에 맡겨 다운로드 폴더에 저장한다.
+     웹 브라우저에는 이 다리가 없으니 아래 평소 내려받기로 그대로 간다. */
+  try {
+    if (window.ChorokharuNative && typeof window.ChorokharuNative.saveFile === 'function'){
+      window.ChorokharuNative.saveFile(name, String(text), mime || 'application/octet-stream');
+      return;
+    }
+  } catch (e) { /* 다리가 없거나 실패하면 웹 내려받기로 넘어간다 */ }
   const blob = new Blob([text], {type: mime || 'application/octet-stream'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -8299,7 +8308,7 @@ function renderBackupSheet(){
     ? '지금 기록: 심은 작물 ' + st.entries + '가지 · 일지 ' + st.journals + '일 · 저장 항목 ' + st.total + '개'
     : (st.total ? '지금 기록: 저장 항목 ' + st.total + '개 (아직 심은 작물은 없어요)'
                 : '지금은 백업할 기록이 없어요. 작물을 심고 일지를 남기면 함께 담겨요.');
-  $('#backupHint').textContent = '파일 이름: naemojong-backup-' + TODAY + '.json · 기록·일정·설정만 담기고 사진은 들어가지 않아요.';
+  $('#backupHint').textContent = '파일 이름: chorokharu-backup-' + TODAY + '.json · 기록·일정·설정만 담기고 사진은 들어가지 않아요.';
   pendingRestore = null;
   $('#restorePicked').hidden = true;
   const btn = $('#doRestore');
@@ -8312,9 +8321,9 @@ function renderBackupSheet(){
 function openBackup(){ renderBackupSheet(); showSheet('#backupSheet'); }
 function doBackup(){
   const keys = collectBackup();
-  const payload = {app:'내모종', kind:'naemojong-backup', version:1,
+  const payload = {app:'초록하루', kind:'chorokharu-backup', version:1,
                    exportedAt:new Date().toISOString(), keys:keys};
-  downloadFile('naemojong-backup-' + TODAY + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  downloadFile('chorokharu-backup-' + TODAY + '.json', JSON.stringify(payload, null, 2), 'application/json');
   backupMsg('백업 파일을 내려받았어요 · ' + TODAY + ' · 항목 ' + Object.keys(keys).length + '개', 'ok');
 }
 function parseBackup(text){
@@ -8334,9 +8343,9 @@ function parseBackup(text){
 }
 function backupErrorText(e){
   const m = e && e.message;
-  if (m === 'json') return '이 파일은 JSON 이 아니라 열 수 없어요. 내모종에서 내려받은 naemojong-backup-....json 파일을 골라 주세요.';
-  if (m === 'empty') return '이 파일에는 내모종 기록이 없어요. 내모종에서 내려받은 백업 파일인지 확인해 주세요.';
-  return '백업 파일 모양이 달라서 읽지 못했어요. 내모종에서 내려받은 naemojong-backup-....json 파일을 골라 주세요.';
+  if (m === 'json') return '이 파일은 JSON 이 아니라 열 수 없어요. 초록하루에서 내려받은 chorokharu-backup-....json 파일을 골라 주세요.';
+  if (m === 'empty') return '이 파일에는 초록하루 기록이 없어요. 초록하루에서 내려받은 백업 파일인지 확인해 주세요.';
+  return '백업 파일 모양이 달라서 읽지 못했어요. 초록하루에서 내려받은 chorokharu-backup-....json 파일을 골라 주세요.';
 }
 function applyBackupText(text){
   let keys = null;
@@ -8345,7 +8354,7 @@ function applyBackupText(text){
   const names = Object.keys(keys);
   const ent = names.filter(k => k.indexOf('entry:') === 0).length;
   $('#restorePicked').hidden = false;
-  $('#restorePicked').textContent = '고른 파일: 내모종 기록 ' + names.length + '항목 · 심은 작물 ' + ent + '가지';
+  $('#restorePicked').textContent = '고른 파일: 초록하루 기록 ' + names.length + '항목 · 심은 작물 ' + ent + '가지';
   const btn = $('#doRestore');
   btn.hidden = false;
   btn.classList.remove('confirm');
@@ -8452,12 +8461,12 @@ function buildIcs(){
   if (!plan.evs.length) return {text:'', count:0, plan:plan};
   const stamp = icsNowUtc();
   const startMin = plan.hour * 60;
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//내모종//namejong//KO',
-             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:내모종 텃밭',
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//초록하루//chorokharu//KO',
+             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:초록하루 텃밭',
              'X-WR-TIMEZONE:Asia/Seoul'];
   plan.evs.forEach(ev => {
     L.push('BEGIN:VEVENT');
-    L.push('UID:naemojong-' + ev.id + '-' + ev.key + '-' + String(ev.date).replace(/-/g, '') + '@namejong');
+    L.push('UID:chorokharu-' + ev.id + '-' + ev.key + '-' + String(ev.date).replace(/-/g, '') + '@chorokharu');
     L.push('DTSTAMP:' + stamp);
     L.push('DTSTART:' + icsStamp(ev.date, startMin));
     L.push('DTEND:' + icsStamp(ev.date, startMin + 30));
@@ -8496,7 +8505,7 @@ function downloadIcs(){
     icsNote('지금은 넣을 일정이 없어요. 「내 텃밭」에 작물을 심으면 앞으로 60일의 물주기·약·비료·수확 일정이 담겨요.');
     return;
   }
-  downloadFile('naemojong-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
+  downloadFile('chorokharu-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
   icsNote('앞으로 60일 일정 ' + built.count + '개(물주기·약·비료·수확)를 담았어요 · 알림 ' + hourText(built.plan.hour) +
     (built.plan.lead > 0 ? ' · ' + built.plan.lead + '일 전에도' : '') +
     ' — 내려받은 파일을 눌러 캘린더에 추가하세요.', 'ok');
@@ -8530,7 +8539,7 @@ function showTodayNotif(){
   const t = todayHomework();
   const body = t.length ? t.slice(0, 4).join('\n') + (t.length > 4 ? '\n외 ' + (t.length - 4) + '개' : '')
                         : '오늘 할 일은 없어요. 텃밭 한 번 둘러보세요.';
-  try { new Notification('🌱 내모종 오늘 할 일', {body: body, tag: 'naemojong-today'}); }
+  try { new Notification('🌱 초록하루 오늘 할 일', {body: body, tag: 'chorokharu-today'}); }
   catch (e) { icsNote('알림을 띄우지 못했어요. 캘린더 등록을 써 주세요.'); return; }
   icsNote('오늘 할 일 알림을 띄웠어요. 브라우저를 닫으면 오지 않으니, 매일 받으려면 캘린더에 등록해 두세요.', 'ok');
 }
@@ -8634,7 +8643,7 @@ $('#doRestore').addEventListener('click', doRestoreNow);
 $('#restoreFile').addEventListener('change', ev => {
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
-  if (f.size > 5 * 1024 * 1024){ backupMsg('파일이 너무 커요(5MB 넘음). 내모종 백업 파일을 골라 주세요.'); return; }
+  if (f.size > 5 * 1024 * 1024){ backupMsg('파일이 너무 커요(5MB 넘음). 초록하루 백업 파일을 골라 주세요.'); return; }
   readBackupFile(f);
 });
 $('#icsBtn').addEventListener('click', downloadIcs);
