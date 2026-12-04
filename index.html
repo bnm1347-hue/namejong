@@ -15,7 +15,9 @@
 </script>
 <meta name="theme-color" content="#2F7A46">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <title>내모종</title>
 <style>
   :root{
@@ -509,6 +511,30 @@
   .det-foot{background:#FFFDF8;padding-top:12px}
   .footnote{font-size:15px;color:#A29B8C;line-height:1.6;margin-top:18px;word-break:keep-all}
 
+  /* 알림 설정 맨 위 「폰 캘린더에 일정 넣기」 카드 — 웹사이트에서 가장 확실한 방법 */
+  .icscard{background:linear-gradient(160deg,#EAF4E4,#DFF0E6);border:2px solid #CBE2CE;border-radius:22px;
+    padding:16px 16px 14px;margin:2px 0 12px}
+  .icscard .ict{display:flex;align-items:center;gap:8px;font-family:Jua,system-ui;font-size:23px;
+    color:#2F5A3E;line-height:1.25;word-break:keep-all}
+  .icscard .ict .ice{font-size:26px;line-height:1}
+  .icscard .ics{font-size:19px;line-height:1.5;color:#3E6246;margin:8px 0 4px;word-break:keep-all}
+  .icscard .ics b{color:#2F5A3E}
+  .icscard .iclab{font-family:Pretendard,system-ui;font-size:16px;font-weight:800;color:#4C6A52;
+    margin:14px 0 6px;line-height:1.3}
+  .icscard .optgrid,.icscard .optcol{gap:8px;margin-bottom:0}
+  .icscard .optbtn{min-height:54px;font-size:17px;background:#fff;border-color:#CBE2CE;color:#4C6A52;
+    border-radius:14px;padding:8px 6px}
+  .icscard .optbtn.on{background:#2F7A46;border-color:#2F7A46;color:#fff}
+  .icscard .bigbtn{margin-top:16px;background:#2F7A46;box-shadow:0 6px 18px rgba(47,122,70,.28)}
+  .icscard .icn{font-size:15px;color:#57755E;line-height:1.5;margin:10px 0 0;word-break:keep-all}
+  /* 홈 화면에 추가 팁 · 사이트 하단 */
+  .homescreen{display:flex;align-items:flex-start;gap:10px;background:#F7F3E8;border:1px solid #EFE6D2;
+    border-radius:16px;padding:12px 14px;margin:16px 0 0;font-size:16px;line-height:1.5;color:#6C6350;
+    word-break:keep-all}
+  .homescreen .hse{flex:none;font-size:22px;line-height:1.25}
+  .sitefoot{margin:26px 0 4px;text-align:center;font-size:15px;line-height:1.75;color:#A29B8C;word-break:keep-all}
+  .sitefoot a{color:#6C7A67;text-decoration:underline;text-underline-offset:2px}
+
   /* 화면 아래 짧은 알림 */
   .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
     transform:translate(-50%,10px);max-width:88vw;padding:14px 20px;border-radius:16px;
@@ -786,7 +812,6 @@
 
     <h2 class="sec-title">📔 텃밭 일지</h2>
     <button class="bigbtn" id="openJournal">오늘 일지 남기기</button>
-    <a class="voice" href="prompt:텃밭 일지에 남겨 주세요 — 오늘 한 일을 말해 주세요 (앱이 받아 적어요)">🎙 말로 일지 남기기</a>
     <div id="listJournal" style="margin-top:14px"></div>
   </section>
 
@@ -861,8 +886,7 @@
       </div>
 
       <button class="bigbtn" id="openPhoto2" type="button">📷 사진 올려서 바로 진단하기</button>
-      <a class="voice" href="prompt:텃밭 작물에 문제가 생겼어요. 사진이랑 같이 봐 주세요 — ">💬 피클 앱에서 사진으로 물어보기</a>
-      <p class="footnote">사진을 같이 보내면 동동이 잎·열매 상태를 보고 더 정확하게 알려 드려요.<br>약을 칠 때는 그 작물에 등록된 약만, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요.</p>
+      <p class="footnote">사진은 휴대폰 밖으로 올라가지 않아요. 사진에서 보이는 증상을 함께 눌러 주세요.<br>약을 칠 때는 그 작물에 등록된 약만, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요.</p>
     </div>
   </section>
 
@@ -897,6 +921,11 @@
       <div id="listDone"></div>
     </div>
   </section>
+
+  <footer class="sitefoot">
+    <div>일정 근거 농촌진흥청 농사로 · 날씨 Open-Meteo</div>
+    <div><a href="./privacy.html">개인정보처리방침</a></div>
+  </footer>
 </div>
 
 <div class="tabs">
@@ -1153,8 +1182,7 @@
   <div id="detExtra"></div>
   <div id="detList"></div>
   <div class="det-foot">
-    <a class="voice" href="prompt:심은 작물의 성장 사진과 메모를 남기고 싶어요 — ">📷 성장 사진·메모 남기기</a>
-    <button class="bigbtn ghost" id="closeDetailBottom" style="margin-top:10px">닫기</button>
+    <button class="bigbtn ghost" id="closeDetailBottom">닫기</button>
   </div>
  </div>
 </div>
@@ -1199,7 +1227,6 @@
   </div>
   <div id="gdBody"></div>
   <div class="gd-foot">
-    <a class="voice" id="gdPhoto" href="prompt:내모종 도감에서 본 작물 사진과 메모를 남기고 싶어요 — ">📷 사진·메모 남기기</a>
     <div class="gd-src" id="gdSrc">출처: 농촌진흥청 농사로 (https://www.nongsaro.go.kr)</div>
     <button class="bigbtn ghost" id="gdCloseBottom">닫기</button>
   </div>
@@ -1222,7 +1249,6 @@
   </div>
   <div id="psBody"></div>
   <button class="bigbtn" id="openPhoto3" type="button">📷 사진 올려서 바로 진단하기</button>
-  <a class="voice" href="prompt:텃밭 작물에 병해충이 생긴 것 같아요. 사진이랑 같이 봐 주세요 — ">💬 피클 앱에서 사진으로 물어보기</a>
   <div class="det-foot">
     <button class="bigbtn ghost" id="psCloseBottom">닫기</button>
   </div>
@@ -1269,10 +1295,6 @@
   <p class="hint" style="margin-top:0">여러 개를 눌러도 돼요. 고른 증상으로 22가지 병해충 중 후보를 찾아 드려요.</p>
   <div class="phchips" id="phChips"></div>
   <div id="phResult"></div>
-
-  <div class="det-foot" style="border-top:0;padding-top:0">
-    <a class="voice" id="phAsk" href="prompt:텃밭 작물에 병해충이 생긴 것 같아요. 사진이랑 같이 봐 주세요 — ">💬 피클 앱에서 사진으로 더 자세히 물어보기</a>
-  </div>
  </div>
 </div>
 
@@ -1283,60 +1305,45 @@
     <button class="backbtn" id="closeAlarm">← 뒤로</button>
     <h2>🔔 알림 설정</h2>
   </div>
-  <p class="hint">매일 사소한 알림 대신, 고르신 중요한 날에만 채팅으로 알려드려요. 시간 변경은 저장 후 바로 반영되도록 연결돼 있어요.</p>
+  <p class="hint">필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.</p>
 
-  <h3 class="set-sec">알림 받기</h3>
-  <div class="optgrid" id="alarmOnOff">
-    <button class="optbtn on" type="button" data-alarm-on="1">🔔 켜짐</button>
-    <button class="optbtn" type="button" data-alarm-on="0">🔕 꺼짐</button>
+  <div class="icscard">
+    <div class="ict"><span class="ice">📅</span>폰 캘린더에 일정 넣기</div>
+    <p class="ics" id="icsDesc">아이폰·안드로이드 기본 캘린더에 심은 작물 일정을 넣어 <b>오전 7시</b>에 울리게 해요.</p>
+
+    <p class="iclab">알림 시각</p>
+    <div class="optgrid" id="alarmHour">
+      <button class="optbtn on" type="button" data-alarm-hour="7">오전 7시</button>
+      <button class="optbtn" type="button" data-alarm-hour="8">오전 8시</button>
+      <button class="optbtn" type="button" data-alarm-hour="9">오전 9시</button>
+      <button class="optbtn" type="button" data-alarm-hour="19">저녁 7시</button>
+    </div>
+
+    <p class="iclab">며칠 전에 미리 알릴까요?</p>
+    <div class="optcol" id="alarmLead">
+      <button class="optbtn" type="button" data-alarm-lead="0">당일만</button>
+      <button class="optbtn on" type="button" data-alarm-lead="1">하루 전 + 당일</button>
+      <button class="optbtn" type="button" data-alarm-lead="3">3일 전 + 당일</button>
+    </div>
+
+    <button class="bigbtn" id="icsBtn" type="button">📅 폰 캘린더(.ics)에 일정 넣기</button>
+    <p class="icn">내려받은 파일을 누르면 캘린더에 추가돼요. 앱을 닫아 두어도 휴대폰이 알려 줘요.</p>
   </div>
+  <div class="warnbox" id="icsMsg" hidden></div>
 
-  <h3 class="set-sec">어떤 날에 알릴까요?</h3>
-  <button class="setrow on" type="button" data-alarm-kind="med" aria-pressed="true">
-    <span class="se">🧪</span><span class="sb">약 치는 날<span class="ss">방제·약 관주하는 날</span></span><span class="sd"></span>
-  </button>
-  <button class="setrow on" type="button" data-alarm-kind="harv" aria-pressed="true">
-    <span class="se">🌾</span><span class="sb">수확할 때<span class="ss">수확 적기가 되면</span></span><span class="sd"></span>
-  </button>
-  <button class="setrow on" type="button" data-alarm-kind="fert" aria-pressed="true">
-    <span class="se">🌱</span><span class="sb">웃거름·손질(지지대·솎기)<span class="ss">비료 주는 날, 솎아내기·지지대 세우기</span></span><span class="sd"></span>
-  </button>
-  <button class="setrow on" type="button" data-alarm-kind="weekend" aria-pressed="true">
-    <span class="se">📅</span><span class="sb">주말 할 일 묶음 (금요일 저녁)<span class="ss">주말에 갈 일을 금요일 저녁에 한 번에</span></span><span class="sd"></span>
-  </button>
-  <button class="setrow" type="button" data-alarm-kind="water" aria-pressed="false">
-    <span class="se">💧</span><span class="sb">물주기<span class="ss">매일 알림이 부담되면 꺼 두세요</span></span><span class="sd"></span>
-  </button>
-
-  <h3 class="set-sec">며칠 전에 미리 알릴까요?</h3>
-  <div class="optcol" id="alarmLead">
-    <button class="optbtn" type="button" data-alarm-lead="0">당일만</button>
-    <button class="optbtn on" type="button" data-alarm-lead="1">하루 전 + 당일</button>
-    <button class="optbtn" type="button" data-alarm-lead="3">3일 전 + 당일</button>
-  </div>
-
-  <h3 class="set-sec">알림 시각</h3>
-  <div class="optgrid" id="alarmHour">
-    <button class="optbtn on" type="button" data-alarm-hour="7">오전 7시</button>
-    <button class="optbtn" type="button" data-alarm-hour="8">오전 8시</button>
-    <button class="optbtn" type="button" data-alarm-hour="9">오전 9시</button>
-    <button class="optbtn" type="button" data-alarm-hour="19">저녁 7시</button>
-  </div>
-
-  <h3 class="set-sec">휴대폰 알림 (웹사이트에서도)</h3>
-  <p class="hint" style="margin-top:0">위에서 고른 시각·종류 그대로 휴대폰 자체 알람을 받을 수 있어요. 둘 중 편한 것을 쓰세요.</p>
-  <button class="setrow" type="button" id="icsBtn" aria-label="폰 캘린더에 일정 넣기">
-    <span class="se">📅</span><span class="sb">폰 캘린더에 일정 넣기<span class="ss">앞으로 60일 할 일을 .ics 파일로 받아 내 캘린더에 등록 — 등록하면 휴대폰 알람이 울려요</span></span><span class="ac">⬇</span>
-  </button>
+  <h3 class="set-sec">브라우저 알림</h3>
+  <p class="hint" style="margin-top:0">안드로이드 크롬처럼 웹 알림을 지원하는 브라우저에서만 쓸 수 있어요. 권한을 허용하면 오늘 할 일을 화면에 띄워 드려요.</p>
   <button class="setrow" type="button" id="notifBtn" aria-label="브라우저 알림 켜기">
     <span class="se">🔔</span><span class="sb">브라우저 알림<span class="ss" id="notifState">눌러서 알림 권한을 허용해 주세요</span></span><span class="ac">›</span>
   </button>
   <button class="bigbtn ghost" id="notifTest" type="button" hidden style="margin-top:10px">오늘 할 일 알림 미리 받기</button>
-  <div class="warnbox" id="icsMsg" hidden></div>
+  <p class="footnote" id="notifIos">아이폰 사파리는 브라우저 알림을 지원하지 않아요 — 위의 「📅 폰 캘린더에 일정 넣기」를 써 주세요.</p>
+
+  <div class="homescreen"><span class="hse">📱</span><span><b>아이폰</b>: Safari 공유 버튼(□↑) → 「홈 화면에 추가」를 누르면 앱처럼 아이콘이 생겨요.</span></div>
 
   <div class="warnbox" id="alarmMsg" hidden></div>
   <button class="bigbtn" id="saveAlarm" style="margin-top:18px">저장</button>
-  <p class="footnote">피클 앱에서는 위 설정대로 채팅 알림이 와요. 브라우저로 열었을 때는 위의 휴대폰 알림을 써 주세요.</p>
+  <p class="footnote">여기서 고른 시각·며칠 전 설정이 「폰 캘린더에 일정 넣기」에 그대로 담겨요.</p>
  </div>
 </div>
 
@@ -3974,7 +3981,6 @@ function renderGuideDetail(name){
     $('#gdSrc').textContent = '아직 자료를 정리하는 중이에요';
   }
   $('#gdBody').innerHTML = h;
-  $('#gdPhoto').setAttribute('href', 'prompt:내모종 도감 ' + name + ' 사진과 메모를 남기고 싶어요 — ');
 }
 let guideDetailName = null;
 function openGuideDetail(name){
@@ -6751,12 +6757,10 @@ let alarm = loadAlarm();
 let alarmDraft = null;
 
 function alarmSummary(){
-  if (!alarm.enabled) return '알림 꺼짐 · 다시 켜려면 눌러 주세요';
-  const ks = ALARM_KINDS.filter(k => alarm.kinds.includes(k)).map(k => ALARM_KIND_NAME[k]);
-  if (!ks.length) return '알림 켜짐 · 알릴 날을 골라 주세요';
+  /* 독립 웹에서는 알림 설정이 곧 「폰 캘린더(.ics)에 일정 넣기」 설정이다 — 시각·며칠 전만 보여 준다. */
   const lead = alarm.leadDays === 0 ? '당일만' : (alarm.leadDays === 1 ? '하루\u00a0전' : '3일\u00a0전');
   const hour = alarm.hour === 19 ? '저녁\u00a07시' : '오전\u00a0' + alarm.hour + '시';
-  return [ks.join('\u00a0· '), lead, hour].join('\u00a0· ');
+  return ['폰\u00a0캘린더', lead, hour].join('\u00a0· ');
 }
 function renderAlarmEntry(){
   const el = $('#alarmSummary');
@@ -6775,7 +6779,15 @@ function renderAlarmSettings(){
     b.classList.toggle('on', Number(b.dataset.alarmLead) === alarmDraft.leadDays));
   document.querySelectorAll('[data-alarm-hour]').forEach(b =>
     b.classList.toggle('on', Number(b.dataset.alarmHour) === alarmDraft.hour));
+  renderIcsDesc();
   $('#alarmMsg').hidden = true;
+}
+/* 캘린더 카드의 설명을 고른 시각에 맞춰 바꿔 쓴다 — "... 넣어 오전 9시에 울리게 해요." */
+function renderIcsDesc(){
+  const el = $('#icsDesc');
+  if (!el || !alarmDraft) return;
+  const h = Number(alarmDraft.hour) === 19 ? '저녁 7시' : '오전 ' + Number(alarmDraft.hour) + '시';
+  el.innerHTML = '아이폰·안드로이드 기본 캘린더에 심은 작물 일정을 넣어 <b>' + h + '</b>에 울리게 해요.';
 }
 function openAlarm(){
   alarmDraft = {enabled:alarm.enabled, kinds:alarm.kinds.slice(),
@@ -6807,14 +6819,11 @@ document.addEventListener('click', ev => {
 });
 $('#saveAlarm').addEventListener('click', () => {
   if (!alarmDraft) return;
-  if (alarmDraft.enabled && !alarmDraft.kinds.length){
-    const box = $('#alarmMsg');
-    box.hidden = false;
-    box.textContent = '알림 받을 날을 하나 이상 골라 주세요. 다 끄시려면 위에서 「꺼짐」을 골라 주세요.';
-    box.scrollIntoView({block: 'center', behavior: 'smooth'});
-    return;
-  }
-  alarm = {enabled:alarmDraft.enabled, kinds:ALARM_KINDS.filter(k => alarmDraft.kinds.includes(k)),
+  /* 웹사이트에서는 캘린더·브라우저 알림만 쓰므로 「알림 받을 날」 고르기가 없다.
+     저장은 시각·며칠 전만 반영하고, 예전 저장값의 종류는 그대로 둔다. */
+  alarm = {enabled:true,
+           kinds:(alarmDraft.kinds.length ? ALARM_KINDS.filter(k => alarmDraft.kinds.includes(k))
+                                          : alarmDefaults().kinds.slice()),
            leadDays:alarmDraft.leadDays, hour:alarmDraft.hour};
   localStorage.setItem(ALARM_KEY, JSON.stringify(alarm));
   renderAlarmEntry();
@@ -7135,7 +7144,7 @@ function askNotifPermission(){
 }
 
 /* ==== 사진으로 병해충 진단 (독립 웹) =======================================
-   prompt: 링크는 피클 앱 안에서만 열린다. 일반 브라우저에서는 사진을 직접 골라
+   피클 앱 전용 prompt: 링크는 독립 웹에서 쓰지 않는다. 사진을 직접 골라
    크게 보고, 사진에서 보이는 증상을 눌러 22종 병해충으로 이어 준다.
    사진은 어디로도 올리지 않는다(브라우저 안 미리보기만). */
 let phSigns = [];
