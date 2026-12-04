@@ -1552,6 +1552,10 @@ h1,h2,h3,.jua,.v8h{font-family:Pretendard,system-ui,-apple-system,sans-serif;fon
 .pitem .pin small{display:block;font-size:10.5px;color:#93A08C;margin-top:1px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pitem .piar{color:#C3CCC0;font-size:14px;flex:none}
+
+.wxcard .wx-sub{font-size:10.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxcard .wx-note{font-size:11.5px;line-height:1.35}
+.wx-photo{width:112px}
 </style>
 </head>
 <body>
@@ -8900,9 +8904,8 @@ async function loadWeather(showLoading){
     setWxNote(j.note || '', j.note_kind || '');
     const t = j.today || {}, m = j.tomorrow || {};
     const bits = [];
-    if (t.high_c != null) bits.push('오늘 ' + t.high_c + '°/' + t.low_c + '°');
+    if (t.high_c != null) bits.push('오늘 최고 ' + t.high_c + '° · 최저 ' + t.low_c + '°');
     if (t.precip) bits.push('비 ' + t.precip + '%');
-    if (m.high_c != null) bits.push('내일 ' + m.high_c + '°/' + m.low_c + '°');
     $('#wxSub').textContent = bits.join(' · ');
     $('#wxAttr').innerHTML = (j.attribution || '').replace(/\[([^\]]+)\]\(([^)]+)\)/g,
       '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
