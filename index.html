@@ -727,6 +727,77 @@
     .quick-card .qc-sub{font-size:12.5px}
   }
   /* 도감 상세 — 🌱 함께 심으면 좋아요 / ⚠️ 피해야 할 작물 카드 */
+  /* ===== 어르신 시인성: 날짜·할 일 종류를 크고 진하게 (2026-12-04 요청) ===== */
+  .pill{font-size:17.5px;font-weight:800;padding:4px 12px;border-radius:999px;margin-right:7px;vertical-align:2px}
+  .pill.med{background:#FBE0DA;color:#A32B1E}
+  .pill.fert{background:#DCE8F8;color:#16457E}
+  .pill.harv{background:#DDEFDC;color:#245C32}
+  .pill.work{background:#F6E9CF;color:#794D0B}
+  .pill.water{background:#D5EDF3;color:#155E6B}
+  .task .label{font-weight:800;font-size:24px}
+  .task .when,.next .when,.drow .when{display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+    margin-top:6px;font-size:18px;font-weight:700;color:#1F2937;line-height:1.35;word-break:keep-all}
+  .wrel{display:inline-block;flex:none;font-size:18px;font-weight:800;line-height:1.2;
+    padding:3px 10px;border-radius:999px;background:#EFEBE0;color:#1F2937}
+  .wrel.today,.wrel.late{background:#FCE1DA;color:#C62828}
+  .wrel.soon{background:#DDF0DB;color:#1B5E20}
+  .wrel.far{background:#EFEBE0;color:#1F2937}
+  .wdate{font-size:18px;font-weight:800;color:#111827}
+  .wdot{color:#9A9384;font-weight:700;font-size:17px}
+  .wpre{font-size:17px;font-weight:700;color:#4B5563}
+  .bsec-prev .pd{font-size:16.5px;font-weight:800;color:#1F2937}
+  .gstg .gs-l{font-size:16.5px;font-weight:700;color:#2B3A28}
+  .gdet-r .gd-d{font-size:17px;font-weight:800;color:#1F2937}
+  .gdet-r .gd-b{font-size:16px;font-weight:800}
+  .gdet-r .gd-b.soon{color:#1B5E20}
+  .gdet-r .gd-b.today,.gdet-r .gd-b.late{color:#C62828}
+  .gdd b{font-size:18px;font-weight:800}
+  .gdd.soon b{color:#1B5E20}
+  .gdd.today b{color:#C62828}
+  /* ===== 🐛 시기별 약·방제 안내 (도감 상세) ===== */
+  .pg{display:grid;gap:10px;margin-top:2px}
+  .pg-step{border:2px solid #E2EDD9;border-radius:18px;background:#fff;padding:12px 14px}
+  .pg-h{display:flex;align-items:center;gap:9px;font-family:Jua,system-ui;font-size:20px;
+    line-height:1.3;color:var(--green-dark);word-break:keep-all}
+  .pg-no{flex:none;width:27px;height:27px;border-radius:50%;background:var(--green);color:#fff;
+    font-family:Pretendard,system-ui;font-weight:800;font-size:15px;line-height:27px;text-align:center}
+  .pg-list{margin:9px 0 0;padding:0;list-style:none}
+  .pg-list li{position:relative;padding-left:15px;font-size:17.5px;line-height:1.5;color:#3E4A3B;word-break:keep-all}
+  .pg-list li + li{margin-top:7px}
+  .pg-list li:before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#96BA8B}
+  .pg-when{margin-top:12px;display:grid;gap:6px}
+  .pg-when b{font-size:17px;color:#7A6A48}
+  .pg-chip{display:block;background:#F4F8EE;border:1px solid #DBE9D1;border-radius:12px;padding:8px 11px;
+    font-size:17px;line-height:1.4;color:#2F5A3A;font-weight:700;word-break:keep-all}
+  .pg-chip i{display:block;margin-top:2px;font-style:normal;font-size:15.5px;font-weight:700;color:#6C7A67}
+  .pg-tip{margin-top:12px;background:#FFF7E3;border:1px solid #F1E1B4;border-radius:14px;padding:10px 12px;
+    font-size:17px;line-height:1.5;color:#7A5E1E;word-break:keep-all}
+  .pg-src{margin-top:10px;font-size:14px;line-height:1.55;color:#A29B8C;word-break:keep-all}
+  /* ===== 달력 「이 날 할 일」 — 종류 칩 (2026-12-04 요청) ===== */
+  .tchips{display:flex;flex-wrap:wrap;gap:8px}
+  .tchip{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:10px 14px;
+    border:2px solid #E4DECE;border-radius:14px;background:#fff;color:#3E4A3B;
+    font-family:Pretendard,system-ui;font-size:18px;font-weight:800;line-height:1.2;word-break:keep-all}
+  .tchip span{font-size:21px;line-height:1}
+  .tchip.on{border-color:#2F7A46;background:#E8F3E4;color:#1F5330;box-shadow:0 2px 8px rgba(47,122,70,.15)}
+  #todoCrop{width:100%;min-height:58px;border:2px solid #E4DECE;border-radius:14px;background:#fff;
+    font-family:Pretendard,system-ui;font-size:19px;font-weight:700;color:#22301F;padding:10px 12px}
+  .qadd{margin-top:12px;padding:12px 12px 10px;border:2px dashed #D8E4CE;border-radius:18px;background:#F8FBF4}
+  .qadd-h{font-size:17px;font-weight:800;color:#3C7350;margin-bottom:9px;word-break:keep-all}
+  .qchips{display:flex;flex-wrap:wrap;gap:8px}
+  .qchip{display:inline-flex;align-items:center;gap:5px;min-height:50px;padding:9px 13px;
+    border:2px solid #CFE3C6;border-radius:999px;background:#fff;color:#245C32;
+    font-family:Pretendard,system-ui;font-size:17.5px;font-weight:800;line-height:1.2;word-break:keep-all}
+  .qchip:active{background:#E8F3E4}
+  .qchip span{font-size:20px;line-height:1}
+  .qadd .addbtn{margin-top:10px}
+  .pill.weed{background:#E3F0D6;color:#3F6B1E}
+  .dot.weed{background:#7FA958}
+  .dot.med{background:#C8584A}
+  .dot.work{background:#8A6A3A}
+  .dot.fert{background:#4C77A8}
+  .dot.harv{background:#5E9E6E}
+  .dot.water{background:#2F6B78}
   .comp{display:grid;gap:10px;margin-top:2px}
   .comp-card{border:2px solid var(--line);border-radius:18px;background:#fff;padding:13px 14px}
   .comp-card.good{border-color:#CFE3C6;background:#F4FAEF}
@@ -1480,11 +1551,20 @@
     <h2 id="todoTitle">할 일 적기</h2>
   </div>
   <p class="hint" id="todoHint">이 날 할 일을 한 줄 적어 두면 달력에 표시돼요.</p>
+  <div class="field" id="todoTypeField">
+    <label>무슨 일이에요?</label>
+    <div class="tchips" id="todoTypeChips"></div>
+  </div>
+  <div class="field" id="todoCropField">
+    <label>어느 작물이에요? <small>(안 골라도 돼요)</small></label>
+    <select id="todoCrop"></select>
+  </div>
   <div class="field">
-    <label>할 일</label>
+    <label>할 일 내용</label>
     <input type="text" id="todoText" maxlength="40" autocomplete="off"
       placeholder="예: 배추 벌레 잡기">
   </div>
+  <p class="hint" id="todoAutoHint" hidden></p>
   <button class="bigbtn" id="saveTodo">저장</button>
   <button class="bigbtn ghost danger" id="delTodo" style="margin-top:10px" hidden>이 할 일 지우기</button>
   <button class="bigbtn ghost" id="closeTodoBottom" style="margin-top:10px">닫기</button>
@@ -1729,137 +1809,151 @@
 <script>
 const CROPS = [
   {name:'배추', emoji:'🥬', group:'잎채소', unit:'포기', harv:[60,70],
-   tasks:[{d:0,label:'뿌리혹병 약 관주',kind:'med'},{d:7,label:'배추좀나방·진딧물 방제',kind:'med'},
+   tasks:[{d:0,label:'1차 약 (뿌리혹병 관주)',kind:'med'},{d:7,label:'2차 약 (진딧물·벼룩잎벌레)',kind:'med'},
           {d:15,label:'웃거름 1차 (요소)',kind:'fert'},{d:30,label:'웃거름 2차',kind:'fert'},{d:45,label:'웃거름 3차',kind:'fert'}]},
   {name:'상추', emoji:'🥬', group:'잎채소', unit:'포기', harv:[30,45],
-   tasks:[{d:7,label:'진딧물·달팽이 방제',kind:'med'},{d:14,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:7,label:'1차 약 (진딧물·달팽이)',kind:'med'},{d:14,label:'웃거름 주기',kind:'fert'}]},
   {name:'시금치', emoji:'🌿', group:'잎채소', unit:'개', harv:[40,50],
-   tasks:[{d:10,label:'진딧물 방제',kind:'med'}]},
+   tasks:[{d:10,label:'1차 약 (진딧물)',kind:'med'}]},
   {name:'깻잎', emoji:'🌿', group:'잎채소', unit:'포기', harv:[45,60],
-   tasks:[{d:10,label:'진딧물 방제',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (진딧물·총채벌레)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'부추', emoji:'🌱', group:'잎채소', unit:'포기', harv:[60,70],
    tasks:[{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'대파', emoji:'🧅', group:'잎채소', unit:'개', harv:[120,150],
-   tasks:[{d:10,label:'파총채벌레 방제',kind:'med'},{d:40,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (파총채벌레·굴파리)',kind:'med'},{d:40,label:'웃거름 주기',kind:'fert'}]},
   {name:'열무', emoji:'🌿', group:'잎채소', unit:'개', harv:[25,35],
-   tasks:[{d:7,label:'벼룩잎벌레 방제',kind:'med'}]},
+   tasks:[{d:7,label:'1차 약 (벼룩잎벌레·진딧물)',kind:'med'}]},
   {name:'쑥갓', emoji:'🌿', group:'잎채소', unit:'개', harv:[30,40],
-   tasks:[{d:10,label:'진딧물 방제',kind:'med'}]},
+   tasks:[{d:10,label:'1차 약 (진딧물)',kind:'med'}]},
   {name:'고추', emoji:'🌶️', group:'열매채소', unit:'그루', harv:[60,90],
-   tasks:[{d:14,label:'진딧물·담배나방 방제',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'},{d:50,label:'웃거름 2차',kind:'fert'}]},
+   tasks:[{d:14,label:'1차 약 (진딧물·총채벌레)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'},{d:50,label:'웃거름 2차',kind:'fert'}]},
   {name:'토마토', emoji:'🍅', group:'열매채소', unit:'그루', harv:[60,80],
-   tasks:[{d:10,label:'역병·잎곰팡이 방제',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (역병·잎곰팡이)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'오이', emoji:'🥒', group:'열매채소', unit:'그루', harv:[40,50],
-   tasks:[{d:7,label:'노균병 방제',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:7,label:'1차 약 (노균병·진딧물)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'호박', emoji:'🎃', group:'열매채소', unit:'그루', harv:[45,60],
-   tasks:[{d:10,label:'진딧물·흰가루병 방제',kind:'med'}]},
+   tasks:[{d:10,label:'1차 약 (진딧물·흰가루병)',kind:'med'}]},
   {name:'가지', emoji:'🍆', group:'열매채소', unit:'그루', harv:[60,80],
-   tasks:[{d:14,label:'진딧물 방제',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:14,label:'1차 약 (진딧물·총채벌레)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'콩', emoji:'🫘', group:'열매채소', unit:'개', harv:[90,110],
-   tasks:[{d:20,label:'노린재 방제',kind:'med'}]},
+   tasks:[{d:20,label:'1차 약 (노린재·진딧물)',kind:'med'}]},
   {name:'옥수수', emoji:'🌽', group:'열매채소', unit:'그루', harv:[80,95],
-   tasks:[{d:20,label:'멸강나방·조명나방 방제',kind:'med'}]},
+   tasks:[{d:20,label:'1차 약 (조명나방·진딧물)',kind:'med'}]},
   {name:'감자', emoji:'🥔', group:'뿌리·기타', unit:'개', harv:[80,100],
-   tasks:[{d:15,label:'역병 방제',kind:'med'},{d:30,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:15,label:'1차 약 (역병 예방)',kind:'med'},{d:30,label:'웃거름 주기',kind:'fert'}]},
   {name:'고구마', emoji:'🍠', group:'뿌리·기타', unit:'개', harv:[120,150],
    tasks:[{d:20,label:'덩굴 유인·잡초 제거',kind:'work'}]},
   {name:'무', emoji:'🥬', group:'뿌리·기타', unit:'개', harv:[60,75],
-   tasks:[{d:10,label:'벼룩잎벌레·무름병 방제',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (벼룩잎벌레·무름병)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'당근', emoji:'🥕', group:'뿌리·기타', unit:'개', harv:[80,100],
-   tasks:[{d:14,label:'잡초 제거·뿌리파리 방제',kind:'med'}]},
+   tasks:[{d:14,label:'1차 약 (뿌리파리)·잡초 제거',kind:'med'}]},
   {name:'양파', emoji:'🧅', group:'뿌리·기타', unit:'개', harv:[200,240],
-   tasks:[{d:25,label:'노균병 방제',kind:'med'},{d:90,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:25,label:'1차 약 (노균병·고자리파리)',kind:'med'},{d:90,label:'웃거름 주기',kind:'fert'}]},
   {name:'마늘', emoji:'🧄', group:'뿌리·기타', unit:'개', harv:[200,240],
-   tasks:[{d:30,label:'흑색썩음균핵병 방제',kind:'med'},{d:120,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:30,label:'1차 약 (흑색썩음균핵병)',kind:'med'},{d:120,label:'웃거름 주기',kind:'fert'}]},
   {name:'참깨', emoji:'🌾', group:'뿌리·기타', unit:'개', harv:[90,110],
-   tasks:[{d:25,label:'잎마름병·진딧물 방제',kind:'med'}]},
+   tasks:[{d:25,label:'1차 약 (잎마름병·진딧물)',kind:'med'}]},
   {name:'들깨', emoji:'🌾', group:'뿌리·기타', unit:'개', harv:[90,110],
-   tasks:[{d:25,label:'담배나방 방제',kind:'med'}]},
+   tasks:[{d:25,label:'1차 약 (담배나방·진딧물)',kind:'med'}]},
 
   /* ---- 과수·나무: 심은 날 기준이 아니라 달 기준 연간 일정 ---- */
   {name:'감', emoji:'🟠', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정·거친껍질 벗기기',kind:'work',span:'2월'},
            {m:5,label:'적과(꽃따기)',kind:'work',span:'5월'},
-           {m:6,label:'병해충 방제',kind:'med',span:'6월'},
-           {m:7,label:'탄저병·깍지벌레 방제',kind:'med',span:'7~8월'},
-           {m:10,label:'수확',kind:'harv',span:'10~11월'}]},
+           {m:6,label:'1차 약 (깍지벌레·진딧물)',kind:'med',span:'6월'},
+           {m:7,label:'2차 약 (탄저병·깍지벌레)',kind:'med',span:'7~8월'},
+           {m:10,label:'수확',kind:'harv',span:'10~11월'},
+           {m:9,label:'3차 약 (수확 전 탄저병)',kind:'med',span:'9~10월'}]},
   {name:'대추', emoji:'🟤', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2~3월'},
            {m:5,label:'적과',kind:'work',span:'5월'},
-           {m:6,label:'응애·심식나방 방제',kind:'med',span:'6~7월'},
-           {m:9,label:'수확',kind:'harv',span:'9~10월'}]},
+           {m:6,label:'1차 약 (응애·심식나방)',kind:'med',span:'6~7월'},
+           {m:9,label:'수확',kind:'harv',span:'9~10월'},
+           {m:8,label:'2차 약 (수확 전 탄저병)',kind:'med',span:'8~9월'}]},
   {name:'사과', emoji:'🍎', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:1,label:'전정',kind:'work',span:'1~2월'},
            {m:4,label:'꽃따기·적과',kind:'work',span:'4월'},
-           {m:5,label:'병해충 방제 (격주)',kind:'med',span:'5~8월'},
-           {m:9,label:'수확',kind:'harv',span:'9~10월'}]},
+           {m:5,label:'1차 약 (검은별무늬병·진딧물)',kind:'med',span:'5~6월'},
+           {m:9,label:'수확',kind:'harv',span:'9~10월'},
+           {m:7,label:'2차 약 (응애·심식나방)',kind:'med',span:'7~8월'},
+           {m:8,label:'3차 약 (수확 전 탄저병)',kind:'med',span:'8~9월'}]},
   {name:'배', emoji:'🍐', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2월'},
            {m:4,label:'적과',kind:'work',span:'4~5월'},
-           {m:6,label:'병해충 방제',kind:'med',span:'6~8월'},
-           {m:9,label:'수확',kind:'harv',span:'9~10월'}]},
+           {m:6,label:'1차 약 (검은별무늬병·꼬마배나무이)',kind:'med',span:'6월'},
+           {m:9,label:'수확',kind:'harv',span:'9~10월'},
+           {m:7,label:'2차 약 (응애·심식나방)',kind:'med',span:'7~8월'},
+           {m:8,label:'3차 약 (수확 전 검은별무늬병)',kind:'med',span:'8~9월'}]},
   {name:'포도', emoji:'🍇', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:1,label:'전정',kind:'work',span:'1~2월'},
            {m:5,label:'솎기·봉지 씌우기',kind:'work',span:'5~6월'},
-           {m:6,label:'노균병 방제',kind:'med',span:'6~8월'},
-           {m:8,label:'수확',kind:'harv',span:'8~9월'}]},
+           {m:6,label:'1차 약 (노균병·새눈가지나방)',kind:'med',span:'6월'},
+           {m:8,label:'수확',kind:'harv',span:'8~9월'},
+           {m:7,label:'2차 약 (노균병·흰가루병)',kind:'med',span:'7~8월'}]},
   {name:'매실', emoji:'🟢', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:12,label:'전정',kind:'work',span:'12~2월'},
-           {m:4,label:'방제',kind:'med',span:'4월'},
-           {m:6,label:'수확',kind:'harv',span:'6월'}]},
+           {m:4,label:'1차 약 (깍지벌레·씨살나무)',kind:'med',span:'4월'},
+           {m:6,label:'수확',kind:'harv',span:'6월'},
+           {m:5,label:'2차 약 (수확 전 탄저병·잿빛곰팡이)',kind:'med',span:'5월'}]},
   /* ---- 2026-12-04 추가: 과수·나무 5종 (달 기준 한 해 일정) ---- */
   {name:'블루베리', emoji:'🫐', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:1,label:'전정·마른가지 정리',kind:'work',span:'1~2월'},
            {m:3,label:'산성 흙 점검·비료 주기',kind:'fert',span:'3월'},
-           {m:4,label:'잿빛곰팡이 방제·물주기 시작',kind:'med',span:'4~5월'},
-           {m:5,label:'블루베리혹파리 방제',kind:'med',span:'5~6월'},
-           {m:6,label:'수확',kind:'harv',span:'6~8월'}]},
+           {m:4,label:'1차 약 (잿빛곰팡이)·물주기 시작',kind:'med',span:'4~5월'},
+           {m:5,label:'2차 약 (블루베리혹파리)',kind:'med',span:'5~6월'},
+           {m:6,label:'수확',kind:'harv',span:'6~8월'},
+           {m:7,label:'3차 약 (수확 후 응애·깍지벌레)',kind:'med',span:'7~8월'}]},
   {name:'복숭아', emoji:'🍑', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2월'},
            {m:5,label:'적과·봉지 씌우기',kind:'work',span:'5월'},
-           {m:6,label:'탄저병·심식나방 방제',kind:'med',span:'6~7월'},
-           {m:7,label:'수확',kind:'harv',span:'7~9월'}]},
+           {m:6,label:'1차 약 (탄저병·심식나방)',kind:'med',span:'6~7월'},
+           {m:7,label:'수확',kind:'harv',span:'7~9월'},
+           {m:7,label:'2차 약 (수확 전 탄저병·응애)',kind:'med',span:'7~8월'}]},
   {name:'자두', emoji:'🟣', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2월'},
            {m:5,label:'적과',kind:'work',span:'5월'},
-           {m:6,label:'검은점무늬병·심식나방 방제',kind:'med',span:'6월'},
-           {m:7,label:'수확',kind:'harv',span:'7~8월'}]},
+           {m:6,label:'2차 약 (검은점무늬병·심식나방)',kind:'med',span:'6월'},
+           {m:7,label:'수확',kind:'harv',span:'7~8월'},
+           {m:5,label:'1차 약 (꽃 진 뒤 잿빛곰팡이)',kind:'med',span:'5월'}]},
   {name:'무화과', emoji:'🍈', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2~3월'},
            {m:5,label:'순지르기·가지 유인',kind:'work',span:'5~6월'},
            {m:6,label:'웃거름 주기',kind:'fert',span:'6월'},
-           {m:8,label:'수확',kind:'harv',span:'8~10월'}]},
+           {m:8,label:'수확',kind:'harv',span:'8~10월'},
+           {m:6,label:'1차 약 (탄저병·끝마름병)',kind:'med',span:'6월'},
+           {m:7,label:'2차 약 (수확 전 탄저병·깍지벌레)',kind:'med',span:'7~8월'}]},
   {name:'밤', emoji:'🌰', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2~3월'},
            {m:5,label:'거름·풀베기',kind:'work',span:'5~6월'},
-           {m:7,label:'밤바구미·복숭아명나방 방제',kind:'med',span:'7~8월'},
-           {m:9,label:'수확',kind:'harv',span:'9~10월'}]},
+           {m:7,label:'1차 약 (밤바구미·복숭아명나방)',kind:'med',span:'7~8월'},
+           {m:9,label:'수확',kind:'harv',span:'9~10월'},
+           {m:8,label:'2차 약 (수확 전 밤바구미)',kind:'med',span:'8~9월'}]},
 
   /* ---- 2026-12-04 추가: 열매채소 4종 ---- */
   {name:'딸기', emoji:'🍓', group:'열매채소', unit:'포기', harv:[60,90],
    tasks:[{d:20,label:'런너·묵은잎 제거',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:35,label:'잿빛곰팡이·진딧물 방제',kind:'med'}]},
+          {d:35,label:'2차 약 (잿빛곰팡이·진딧물)',kind:'med'}]},
   {name:'수박', emoji:'🍉', group:'열매채소', unit:'그루', harv:[80,100],
    tasks:[{d:15,label:'덩굴 유인·인공수정',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:30,label:'진딧물·흰가루병 방제',kind:'med'}]},
+          {d:30,label:'2차 약 (진딧물·흰가루병)',kind:'med'}]},
   {name:'참외', emoji:'🍈', group:'열매채소', unit:'그루', harv:[70,90],
    tasks:[{d:20,label:'아들줄기·손자줄기 순지르기',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:30,label:'흰가루병·진딧물 방제',kind:'med'}]},
+          {d:30,label:'2차 약 (흰가루병·진딧물)',kind:'med'}]},
   {name:'피망·파프리카', emoji:'🫑', group:'열매채소', unit:'그루', harv:[70,90],
    tasks:[{d:15,label:'지지대 세우기',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:30,label:'진딧물·담배나방·칼슘결핍 관리',kind:'med'}]},
+          {d:30,label:'1차 약 (진딧물·담배나방)',kind:'med'}]},
 
   /* ---- 2026-12-04 추가: 잎채소 5종 ---- */
   {name:'쪽파', emoji:'🧅', group:'잎채소', unit:'개', harv:[50,70],
-   tasks:[{d:10,label:'파총채벌레·노균병 방제',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (파총채벌레·노균병)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'청경채', emoji:'🥬', group:'잎채소', unit:'포기', harv:[35,45],
-   tasks:[{d:7,label:'벼룩잎벌레·배추좀나방 방제',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:7,label:'1차 약 (벼룩잎벌레·좀나방)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'케일', emoji:'🥬', group:'잎채소', unit:'포기', harv:[45,60],
-   tasks:[{d:10,label:'배추흰나비 애벌레·진딧물 방제',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (배추흰나비·진딧물)',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
   {name:'근대', emoji:'🥬', group:'잎채소', unit:'포기', harv:[40,55],
-   tasks:[{d:10,label:'진딧물 방제',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'1차 약 (진딧물)',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
   {name:'아욱', emoji:'🌿', group:'잎채소', unit:'포기', harv:[35,50],
-   tasks:[{d:10,label:'진딧물·흰가루병 방제',kind:'med'},{d:18,label:'웃거름 주기',kind:'fert'}]}
+   tasks:[{d:10,label:'1차 약 (진딧물·흰가루병)',kind:'med'},{d:18,label:'웃거름 주기',kind:'fert'}]}
 ];
 const GROUPS = ['잎채소','열매채소','뿌리·기타','과수·나무'];
 
@@ -2016,7 +2110,148 @@ const EXTRA_TASKS = {
 };
 CROPS.forEach(c => { if (EXTRA_TASKS[c.name]) c.tasks = (c.tasks || []).concat(EXTRA_TASKS[c.name]); });
 
-const KIND_LABEL = {med:'약', fert:'비료', harv:'수확', work:'손질', water:'물'};
+/* ---- 시기별 약 일정 2~3차 ------------------------------------------------
+   2026-12-04 아버님 요청: 작물마다 약을 한 번만 잡아 두니 실제로 치는
+   초기·중기·후기 방제를 따라가기 어렵다 → 대상 병해충별로 2~3차로 나눈다.
+   기존 기본 일정(그리고 EXTRA_TASKS 물주기·솎아내기) 뒤에 덧붙이기만 해서
+   저장된 완료 체크(done:<id>:t0, t1 …)와 이름 고치기(todoedit)가 꼬이지 않는다. */
+const PEST_ROUNDS = {
+  '배추': [
+    {d:28,label:'3차 약 (좀나방·파밤나방·무름병)',kind:'med'},
+    {d:50,label:'수확 전 약 금지 (7~14일)',kind:'med'}
+  ],
+  '상추': [
+    {d:20,label:'2차 약 (진딧물·잿빛곰팡이)',kind:'med'},
+    {d:26,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+  ],
+  '시금치': [
+    {d:26,label:'2차 약 (진딧물·잎굴파리)',kind:'med'},
+    {d:38,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '깻잎': [
+    {d:28,label:'2차 약 (담배나방·총채벌레)',kind:'med'},
+    {d:40,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+  ],
+  '부추': [
+    {d:18,label:'1차 약 (진딧물·잎벌레)',kind:'med'},
+    {d:45,label:'2차 약 (진딧물·잿빛곰팡이)',kind:'med'},
+    {d:58,label:'약 뿌린 뒤 7일은 베지 않기',kind:'med'}
+  ],
+  '대파': [
+    {d:45,label:'2차 약 (파밤나방·총채벌레)',kind:'med'},
+    {d:90,label:'3차 약 (노균병·녹병)',kind:'med'},
+    {d:110,label:'수확 전 약 금지 (14일)',kind:'med'}
+  ],
+  '열무': [
+    {d:18,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '쑥갓': [
+    {d:22,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '고추': [
+    {d:35,label:'2차 약 (담배나방·탄저병)',kind:'med'},
+    {d:55,label:'3차 약 (탄저병·역병)',kind:'med'}
+  ],
+  '토마토': [
+    {d:30,label:'2차 약 (역병·흰가루병)',kind:'med'},
+    {d:52,label:'3차 약 (잿빛곰팡이·담배나방)',kind:'med'}
+  ],
+  '오이': [
+    {d:22,label:'2차 약 (노균병·흰가루병)',kind:'med'},
+    {d:34,label:'3차 약 (노균병·응애)',kind:'med'}
+  ],
+  '호박': [
+    {d:30,label:'2차 약 (흰가루병·노균병)',kind:'med'},
+    {d:42,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '가지': [
+    {d:35,label:'2차 약 (담배나방·겹무늬병)',kind:'med'},
+    {d:55,label:'3차 약 (담배나방·진딧물)',kind:'med'}
+  ],
+  '콩': [
+    {d:55,label:'2차 약 (노린재·콩나방)',kind:'med'},
+    {d:85,label:'3차 약 (노린재)',kind:'med'},
+    {d:88,label:'수확 전 약 금지 (14일)',kind:'med'}
+  ],
+  '옥수수': [
+    {d:45,label:'2차 약 (조명나방·담배나방)',kind:'med'},
+    {d:70,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '감자': [
+    {d:40,label:'2차 약 (역병·겹둥근무늬병)',kind:'med'},
+    {d:65,label:'3차 약 (역병)',kind:'med'},
+    {d:78,label:'수확 전 약 금지 (7~14일)',kind:'med'}
+  ],
+  '고구마': [
+    {d:35,label:'1차 약 (땅강아지·잎벌레)',kind:'med'},
+    {d:85,label:'2차 약 (잎벌레·뿌리혹선충)',kind:'med'},
+    {d:115,label:'수확 전 약 금지 (14일)',kind:'med'}
+  ],
+  '무': [
+    {d:30,label:'2차 약 (좀나방·무름병)',kind:'med'},
+    {d:55,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '당근': [
+    {d:40,label:'2차 약 (뿌리파리·잎마름병)',kind:'med'},
+    {d:70,label:'수확 전 약 금지 (10일)',kind:'med'}
+  ],
+  '양파': [
+    {d:60,label:'2차 약 (노균병·고자리파리)',kind:'med'},
+    {d:110,label:'3차 약 (노균병·총채벌레)',kind:'med'},
+    {d:170,label:'수확 전 약 금지 (14일)',kind:'med'}
+  ],
+  '마늘': [
+    {d:120,label:'2차 약 (녹병·고자리파리)',kind:'med'},
+    {d:165,label:'3차 약 (녹병)',kind:'med'},
+    {d:195,label:'수확 전 약 금지 (14일)',kind:'med'}
+  ],
+  '참깨': [
+    {d:55,label:'2차 약 (잎마름병·담배나방)',kind:'med'},
+    {d:80,label:'수확 전 약 금지 (10일)',kind:'med'}
+  ],
+  '들깨': [
+    {d:55,label:'2차 약 (담배나방·잎마름병)',kind:'med'},
+    {d:80,label:'수확 전 약 금지 (10일)',kind:'med'}
+  ],
+  '딸기': [
+    {d:15,label:'1차 약 (진딧물·점박이응애)',kind:'med'},
+    {d:50,label:'3차 약 (잿빛곰팡이·응애)',kind:'med'}
+  ],
+  '수박': [
+    {d:12,label:'1차 약 (진딧물·총채벌레)',kind:'med'},
+    {d:60,label:'3차 약 (흰가루병·노균병)',kind:'med'}
+  ],
+  '참외': [
+    {d:12,label:'1차 약 (진딧물·총채벌레)',kind:'med'},
+    {d:55,label:'3차 약 (흰가루병·노균병)',kind:'med'}
+  ],
+  '피망·파프리카': [
+    {d:50,label:'2차 약 (담배나방·탄저병)',kind:'med'},
+    {d:65,label:'3차 약 (탄저병·응애)',kind:'med'}
+  ],
+  '쪽파': [
+    {d:30,label:'2차 약 (노균병·파밤나방)',kind:'med'},
+    {d:48,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '청경채': [
+    {d:25,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ],
+  '케일': [
+    {d:30,label:'2차 약 (좀나방·진딧물)',kind:'med'},
+    {d:42,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+  ],
+  '근대': [
+    {d:28,label:'2차 약 (진딧물·잎벌레)',kind:'med'},
+    {d:38,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+  ],
+  '아욱': [
+    {d:28,label:'수확 전 약 금지 (7일)',kind:'med'}
+  ]
+};
+CROPS.forEach(c => { if (PEST_ROUNDS[c.name]) c.tasks = (c.tasks || []).concat(PEST_ROUNDS[c.name]); });
+
+
+const KIND_LABEL = {med:'약', fert:'비료', harv:'수확', work:'손질', water:'물', weed:'김매기'};
 const DOW = ['일','월','화','수','목','금','토'];
 
 /* 받침에 따라 조사를 붙인다 — '시금치를' / '고추를' / '배추를' / '생강을' */
@@ -2490,7 +2725,7 @@ function taskCard(entry, item){
   const diff = dayDiff(TODAY, item.date);
   const rel = (item.treeNow && diff < 0) ? '지금'
       : (diff === 0 ? '오늘' : (diff > 0 ? diff+'일 뒤' : Math.abs(diff)+'일 지남'));
-  const when = item.month ? (item.span + ' · ' + rel) : (rel + ' · ' + item.date.slice(5).replace('-','/'));
+  const when = item.month ? whenHTML(rel, item.span) : whenHTML(rel, item.date.slice(5).replace('-','/'));
   const done = isDone(entry.id, item.key);
   const label = item.kind === 'harv'
       ? entry.crop + ' 수확' + (item.harvEnd
@@ -2541,6 +2776,24 @@ function computeBuckets(){
     }
   }));
 
+  /* 달력에서 직접 적은 할 일도 같은 묶음에 넣는다 — 배지·체크·고치기가 자동 일정과 똑같이 된다 */
+  allTodos().forEach(({date, t}) => {
+    if (isTodoDone(date, t.id)) return;
+    const diff = dayDiff(TODAY, date);
+    const unfiled = {id:'todo:' + date, crop:(t.crop || ''), count:'', unit:''};
+    const it = {key:'todo:' + t.id, label:t.title, kind:todoKindOf(t), date:date, todo:t, isTodo:true};
+    const row = {e:unfiled, it, diff, todo:t, tdate:date};
+    if (date < TODAY){
+      if (diff >= -7) overdue.push(row);
+    } else if (date === TODAY){
+      (inWeekend(TODAY) ? weekend : today).push(row);
+    } else if (date <= WEEKEND.sun){
+      weekend.push(row);
+    } else if (diff <= weekCut){
+      week.push(row);
+    }
+  });
+
   const byDate = (a, b) => a.it.date.localeCompare(b.it.date);
   today.sort(byDate); weekend.sort(byDate); week.sort(byDate); harvest.sort(byDate);
   overdue.sort(byDate);                            // 오래된 것부터 — 달력 순서와 같게
@@ -2561,6 +2814,7 @@ function bundleRel(it, diff){
       : (diff === 0 ? '오늘' : (diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 지남'));
 }
 function bundleLabel(e, it){
+  if (it.isTodo) return it.label;
   return it.kind === 'harv'
       ? e.crop + ' 수확' + (it.harvEnd ? ' (~' + it.harvEnd.slice(5).replace('-','/') + ')'
                                        : (it.span ? ' (' + it.span + ')' : ''))
@@ -2574,9 +2828,9 @@ function bucketRows(kind){
 function bundleSummaryHtml(kind, arr){
   const B = BUNDLES[kind], n = arr.length;
   const prev = arr.slice(0, 2).map(x =>
-    '<span class="pv-row"><span class="pv">' + esc(x.e.crop) + '</span>' +
+    '<span class="pv-row"><span class="pv">' + esc(x.todo ? (x.todo.crop || '내가 적은 일') : x.e.crop) + '</span>' +
     '<span class="pt">' + esc(bundleLabel(x.e, x.it)) + '</span>' +
-    '<span class="pd">' + esc(bundleRel(x.it, x.diff)) + '</span></span>').join('');
+    '<span class="pd">' + relBadge(bundleRel(x.it, x.diff)) + '</span></span>').join('');
   return '<button class="bsec" type="button" data-bundle="' + kind + '" aria-label="' +
       B.name + ' ' + (n ? n + '개, 눌러서 전체 보기' : '없음') + '">' +
     '<span class="bsec-top">' +
@@ -2595,11 +2849,23 @@ function bundleSummaryHtml(kind, arr){
 function bundleCard(e, it){
   const diff = dayDiff(TODAY, it.date);
   const rel = bundleRel(it, diff);
-  const when = it.month ? (it.span + ' · ' + rel) : (rel + ' · ' + it.date.slice(5).replace('-','/'));
+  const when = it.month ? whenHTML(rel, it.span) : whenHTML(rel, it.date.slice(5).replace('-','/'));
+  if (it.isTodo){
+    const t = it.todo, ti = todoTypeInfo(t.type || 'etc');
+    return '<div class="card dcard"><div class="task"><div class="emoji">' + (t.crop ? cropThumb(t.crop) : ti.emoji) + '</div>' +
+      '<div class="body"><div class="crop">' + esc(t.crop ? t.crop : '내가 적은 일') + ' · ' + esc(ti.name) + '</div>' +
+      '<div class="label">' + pill(todoKindOf(t)) + esc(todoText(t)) + '</div>' +
+      '<div class="when">' + when + '<span class="wdot">·</span><span class="wdate">내가 적은 할 일</span></div></div>' +
+      '<button class="check sm" data-chk="' + e.id + '|' + it.key + '" aria-label="완료">✓</button></div>' +
+      '<div class="dact">' +
+        '<button type="button" data-qtodoedit="' + it.date + '|' + esc(t.id) + '">✏️ 고치기</button>' +
+        '<button type="button" class="warn" data-qtododel="' + it.date + '|' + esc(t.id) + '">🗑 지우기</button></div>' +
+      '</div>';
+  }
   return '<div class="card dcard"><div class="task"><div class="emoji">' + cropThumb(e.crop) + '</div>' +
     '<div class="body"><div class="crop">' + esc(e.crop) + ' · ' + e.count + unitOf(e) + '</div>' +
     '<div class="label">' + pill(it.kind) + esc(bundleLabel(e, it)) + '</div>' +
-    '<div class="when">' + esc(when) + '</div></div>' +
+    '<div class="when">' + when + '</div></div>' +
     '<button class="check sm" data-chk="' + e.id + '|' + it.key + '" aria-label="완료">✓</button></div>' +
     (it.kind === 'harv' ? '' : '<div class="dact">' +
       '<button type="button" data-baedit="' + e.id + '|' + it.key + '">✏️ 고치기</button>' +
@@ -2724,9 +2990,9 @@ function renderGarden(){
       const diff = dayDiff(TODAY, next.date);
       const rel = diff === 0 ? '오늘 할 일이에요'
           : (next.treeNow ? '지금 하는 일이에요'
-          : (diff > 0 ? diff+'일 뒤 · '+next.date.slice(5).replace('-','/')
-          : (next.treePast ? '올해는 지났어요' : Math.abs(diff)+'일 지났어요 · '+next.date.slice(5).replace('-','/'))));
-      const when = next.month ? next.span + ' · ' + rel : rel;
+          : (diff > 0 ? diff+'일 뒤'
+          : (next.treePast ? '올해는 지났어요' : Math.abs(diff)+'일 지났어요')));
+      const when = next.month ? whenHTML(rel, next.span) : whenHTML(rel, next.date.slice(5).replace('-','/'));
       const label = next.kind==='harv' ? '수확할 때가 다가와요' : next.label;
       return '<div class="next"><div class="body"><div class="label">'+pill(next.kind)+label+'</div>'+
         '<div class="when">'+when+'</div></div>'+
@@ -2920,11 +3186,12 @@ function renderDetail(){
       const rel = it.treeNow ? (diff === 0 ? '오늘' : '지금 하는 일')
                 : (it.treePast ? (diff === 0 ? '오늘' : '올해는 지났어요')
                 : (diff === 0 ? '오늘' : diff + '일 뒤'));
-      when = it.span + ' · ' + rel;
+      when = whenHTML(rel, it.span);
     } else {
       const rel = diff === 0 ? '오늘' : (diff > 0 ? diff+'일 뒤' : Math.abs(diff)+'일 지남');
-      when = (it.offset == null ? '' : (it.offset === 0 ? '심은 날 · ' : '심은 지 ' + it.offset + '일 · ')) +
-             it.date.slice(5).replace('-','/') + ' · ' + rel;
+      when = (it.offset == null ? '' : '<span class="wpre">' +
+               esc(it.offset === 0 ? '심은 날' : '심은 지 ' + it.offset + '일') + '</span><span class="wdot">·</span>') +
+             dateBit(it.date.slice(5).replace('-','/')) + '<span class="wdot">·</span>' + relBadge(rel);
     }
     return '<div class="drow '+(done?'done':'')+(it.treePast?' past':'')+'">'+
       '<div class="body"><div class="label">'+pill(it.kind)+it.label+'</div>'+
@@ -3335,6 +3602,278 @@ const COMPANION = {
 };
 const COMPANION_KEYS = Object.keys(COMPANION);
 
+/* ---- 🐛 시기별 약·방제 안내 (43종) --------------------------------------
+   근거: 농촌진흥청 농사로 「작목별 농작업일정·병해충 방제」, 국가농작물병해충관리시스템
+   (NCPMS) 해충 생태·방제, 농촌진흥청 농약안전정보시스템 안전사용기준(수확 전 최종
+   사용시기·사용횟수)과 한국작물보호협회 「농약의 올바른 사용」.
+   특정 제품을 권하지 않고, 대상 병해충 · 성분(계통) 교호살포 · 수확 전 금지일수만 적는다. */
+const PEST_GUIDE = {
+  '배추': {stages: [
+      ['심기 전 ~ 초기(1~2주)', ['벼룩잎벌레·진딧물 — 잎 뒤 알·애벌레는 손으로 잡기', '심을 때 토양살충제 관주 또는 한랭사·방충망 덮기', '진딧물은 바이러스(모자이크병)를 옮기니 초기에 잡기']],
+      ['중기(잎 자람 ~ 결구 전)', ['배추좀나방·파밤나방 — 7~10일 간격 2~3회, 성분 바꿔서', '무름병 — 비 온 뒤 물 고인 곳 빼고 병든 포기는 뽑기', '노균병 — 아랫잎 노란 얼룩이 보이면 잎 뒷면까지 뿌리기']],
+      ['후기(수확 전)', ['수확 전 사용 금지일수(보통 7~14일) 꼭 지키기', '비 온 직후·이슬 젖은 때는 수확 피하기']]
+    ], tip: '좀나방 애벌레는 잎 속에 들어가면 약이 잘 안 닿아요. 어린 벌레일 때 잡으세요.'},
+  '상추': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 새순·잎 뒤를 살피고 비누물로 씻기', '달팽이·민달팽이 — 저녁에 재·상추 잎으로 유인해 잡기']],
+      ['중기(잎이 겹칠 때)', ['진딧물이 많아지면 성분 다른 약으로 1~2회만', '잿빛곰팡이 — 잎끼리 닿지 않게 솎고 바람 통하게']],
+      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기 (연속 수확 채소)', '낙엽·잡초를 치워 달팽이 알 없애기']]
+    ], tip: '상추는 잎을 바로 먹으니 약보다 잎 뒤 벌레 잡기와 통풍이 먼저예요.'},
+  '시금치': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 잎 뒤를 살피고 초기에 잡기', '뿌리마디벌레(선충) — 심기 전 돌려짓기로 막기']],
+      ['중기(잎 4~5장)', ['잎굴파리 — 잎에 흰 줄이 보이면 그 잎 따서 버리기', '노균병 — 잎 노란 얼룩, 비 온 뒤 통풍과 물 빠짐']],
+      ['수확 전', ['수확 전 사용 금지일수(7일 안팎) 지키기', '비 온 뒤 흙 묻은 잎은 수확 전에 털어내기']]
+    ], tip: '진딧물은 바이러스를 옮겨요. 한 포기라도 잎이 오그라들면 바로 뽑아 버리세요.'},
+  '깻잎': {stages: [
+      ['심기 전 ~ 초기', ['진딧물·총채벌레 — 새순과 잎 뒤 살피기', '한랭사·방충망을 덮어 초기 해충 막기']],
+      ['중기(잎을 따기 시작할 때)', ['담배나방·잎벌레 — 7~10일 간격, 성분 바꿔서', '잿빛곰팡이 — 잎이 촘촘하면 솎아서 바람 통하게']],
+      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기', '따 먹는 잎은 약 뿌린 날짜를 적어 두고 피하기']]
+    ], tip: '잎을 따 먹는 작물이라 뿌린 뒤 7일은 따지 말고, 잎 뒤 위주로 뿌리세요.'},
+  '부추': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 새 잎에 붙으면 물을 세게 뿌리거나 비누물', '심을 때 밑거름·퇴비 위주로 (질소는 적게)']],
+      ['중기(여름 장마 뒤)', ['잿빛곰팡이·무름 — 물 고인 곳 빼고 베어 낸 뒤 통풍', '뿌리응애 — 잎이 누렇게 시들면 뿌리를 캐서 보기']],
+      ['수확 전', ['뿌린 뒤 7일은 베지 않기', '베어 낸 뒤 웃거름과 물로 다음 잎 키우기']]
+    ], tip: '부추는 약을 거의 안 써도 돼요. 베어 낸 뒤 웃거름과 물이 더 중요해요.'},
+  '대파': {stages: [
+      ['심기 전 ~ 초기(2~3주)', ['파총채벌레 — 잎에 흰 점이 보이면 파랑 끈끈이트랩', '파굴파리 — 잎 속 흰 줄, 그 잎은 따서 버리기']],
+      ['중기(잎이 길게 자랄 때)', ['파밤나방 — 잎 속으로 들어가기 전 7~10일 간격 2~3회', '노균병·녹병 — 비 온 뒤 잎 끝부터 살피기']],
+      ['수확 전', ['수확 전 사용 금지일수(14일 안팎) 지키기', '수확 전 물 주기 줄여 저장성 높이기']]
+    ], tip: '파밤나방은 잎 속으로 들어가면 약이 안 닿아요. 잎 끝이 하얗게 마르면 바로 보세요.'},
+  '열무': {stages: [
+      ['심기 전 ~ 초기(1주)', ['벼룩잎벌레 — 잎에 잔 구멍, 한랭사·방충망 덮기', '진딧물 — 초기에 잡아 바이러스 막기']],
+      ['중기(잎이 펴질 때)', ['좀나방·청벌레 — 잎 뒤 알과 애벌레 손으로 잡기', '무름병 — 비 온 뒤 물 빠짐 확인, 병든 포기 뽑기']],
+      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '비 온 직후 뽑으면 무름병이 퍼지니 맑은 날 수확']]
+    ], tip: '25~30일이면 다 자라요. 약을 한 번만 뿌려도 되니 수확 전 7일은 꼭 비우세요.'},
+  '쑥갓': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 잎 뒤를 살짝 씻기, 적으면 그냥 두기', '심을 때 밑거름만으로 충분 (웃거름 거의 필요 없음)']],
+      ['중기(잎이 무성할 때)', ['통풍이 안 되면 잿빛곰팡이 — 솎아서 바람 통하게', '잎이 겹치면 물을 잎 위에 주지 않기']],
+      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '씨앗 떨어지기 전 30~40일에 수확']]
+    ], tip: '진딧물이 적으면 그냥 두세요. 쑥갓은 자라는 속도가 빨라 약이 필요할 일이 적어요.'},
+  '고추': {stages: [
+      ['초기(심은 뒤 ~ 6월)', ['진딧물·총채벌레 — 바이러스(칼라병)를 옮기니 아주 초기에 잡기', '한랭사·끈끈이트랩으로 초기 벌레 수를 낮추기']],
+      ['중기(6월 ~ 8월)', ['담배나방 — 6월 중순·7월 하순·9월 초 발생, 알·어린 벌레 때', '비 온 뒤 탄저병 — 열매 검은 반점, 7~10일 간격 성분 바꿔서']],
+      ['후기(8월 ~ 수확 끝)', ['역병 — 포기째 축 시들면 뽑아 밭 밖에 버리기', '뿌린 뒤 7~10일은 따지 않기 (수확 전 금지일수 확인)']]
+    ], tip: '총채벌레가 옮기는 칼라병은 약이 없어요. 초기에 벌레를 잡는 게 유일한 방법이에요.'},
+  '토마토': {stages: [
+      ['초기(심은 뒤 ~ 꽃 피기 전)', ['진딧물·총채벌레 — 바이러스 매개, 초기에 잡기', '잎곰팡이 — 아랫잎 따고 통풍, 잎에는 물 주지 않기']],
+      ['중기(첫 열매 ~ 수확)', ['역병·잿빛곰팡이 — 비 온 뒤 성분 바꿔 7~10일 간격', '담배나방 — 열매에 구멍이 뚫리면 이미 늦어요']],
+      ['후기(수확 중)', ['뿌린 뒤 7일은 따지 않기', '비 온 뒤 수확 미루고 열매 물기 말리기']]
+    ], tip: '잎에 물이 오래 젖으면 잎곰팡이가 와요. 저녁 물 주기를 피하고 아랫잎을 따 주세요.'},
+  '오이': {stages: [
+      ['초기(심은 뒤 ~ 덩굴 오르기 전)', ['진딧물·총채벌레 — 새순과 잎 뒤 살피기', '덩굴쪼김병 — 접목 묘를 쓰고 박과 연작 피하기']],
+      ['중기(열매가 달릴 때)', ['노균병 — 잎에 노란 얼룩이 다각형으로, 7~10일 간격', '흰가루병 — 잎이 하얗게, 아랫잎 따고 통풍']],
+      ['후기(수확 중)', ['뿌린 뒤 2~3일은 따지 않기 (오이는 금지일수가 짧아요)', '수확은 이슬 마른 뒤 오전에']]
+    ], tip: '노균병은 비 온 뒤 하루 이틀 사이에 퍼져요. 비 그친 다음 날 잎 뒷면부터 보세요.'},
+  '호박': {stages: [
+      ['초기(심은 뒤 ~ 덩굴 뻗기 전)', ['진딧물 — 바이러스를 옮기니 초기에 잡기', '한랭사·끈끈이트랩으로 초기 벌레 수 줄이기']],
+      ['중기(열매가 맺을 때)', ['흰가루병 — 잎이 하얗게, 아랫잎 따고 통풍', '노균병 — 비 온 뒤 잎 뒷면까지 골고루 뿌리기']],
+      ['수확 전', ['수확 전 사용 금지일수 지키기', '애호박은 자주 따 주면 계속 달려요']]
+    ], tip: '흰가루병은 잎이 하얗게 덮이면 늦어요. 아랫잎을 따 통풍을 먼저 만들어 주세요.'},
+  '가지': {stages: [
+      ['초기(심은 뒤 ~ 첫 열매)', ['진딧물·총채벌레 — 잎 뒤·새순, 바이러스 매개', '지지대를 세우고 아랫잎을 정리해 통풍']],
+      ['중기(열매가 달릴 때)', ['담배나방 — 7~10일 간격, 성분 바꿔서', '겹무늬병 — 잎에 마른 반점, 비 온 뒤 살피기']],
+      ['후기(수확 중)', ['뿌린 뒤 7일은 따지 않기', '늙은 열매·낙엽 치워 병원 줄이기']]
+    ], tip: '가지과는 이어 심으면 역병·풋마름병이 쌓여요. 3년은 자리를 바꿔 주세요.'},
+  '콩': {stages: [
+      ['심기 전 ~ 초기', ['종자 소독하고 새싹 때 진딧물·잎벌레 보기', '콩과는 2년 넘게 이어 심지 않기']],
+      ['중기(꽃 ~ 꼬투리)', ['노린재 — 콩알을 쏘기 전에 잡기 (가장 중요)', '콩나방 — 꽃 핀 뒤 7~10일 간격, 성분 바꿔서']],
+      ['수확 전', ['수확 전 사용 금지일수 지키기', '꼬투리가 마르면 늦지 않게 수확']]
+    ], tip: '콩은 노린재가 콩알을 쏘면 쭈그러져요. 꼬투리가 찰 때가 가장 중요해요.'},
+  '옥수수': {stages: [
+      ['초기(싹 ~ 키 1m)', ['조명나방 — 잎 속 붉은 톱밥이 보이면 그 포기만 벌려 잡기', '진딧물 — 초기에 잡기']],
+      ['중기(이삭 나오기 전 ~ 수염)', ['멸강나방·담배나방 — 이삭 나오기 전 7~10일 간격', '수염이 나올 때 한 번이 가장 효과적']],
+      ['수확 전', ['수확 전 사용 금지일수 지키기', '수염 마르고 알이 차면 수확']]
+    ], tip: '조명나방은 잎 속에 붉은 톱밥을 남겨요. 그 포기만 잎을 벌려 벌레를 잡아도 돼요.'},
+  '감자': {stages: [
+      ['심기 전 ~ 초기', ['고자리파리 — 심기 전 토양 살충제', '진딧물 — 바이러스를 옮기니 싹 틀 때 잡기']],
+      ['중기(꽃 필 때 ~ 장마)', ['역병 — 장마 뒤 잎이 검게, 예방 위주 7일 간격', '겹둥근무늬병 — 잎 반점, 비 온 뒤 살피기']],
+      ['수확 전', ['캐기 7~14일 전 약 끊기', '잎이 마르면 빨리 캐서 썩지 않게']]
+    ], tip: '역병은 장마 뒤 잎이 검게 마르며 하루 만에 번져요. 비 보기 전 예방이 가장 중요해요.'},
+  '고구마': {stages: [
+      ['심기 전 ~ 초기', ['뿌리혹선충·땅강아지 — 돌려짓기로 먼저 막기', '심은 직후만 물 주고 그 뒤엔 거의 필요 없음']],
+      ['중기(덩굴이 뻗을 때)', ['잎벌레·굼벵이 — 잎이 먹혔을 때만 잡기', '덩굴이 뿌리 내리지 않게 들춰 주기']],
+      ['수확 전', ['캐기 전에는 약을 뿌리지 않기', '서리 오기 전에 캐서 10~15도에 저장']]
+    ], tip: '고구마는 약을 거의 안 써요. 돌려짓기와 물 빠짐만 잘 봐 주세요.'},
+  '무': {stages: [
+      ['심기 전 ~ 초기(1~2주)', ['벼룩잎벌레 — 잔 구멍, 한랭사·방충망 덮기', '진딧물 — 초기에 잡기']],
+      ['중기(뿌리가 굵어질 때)', ['좀나방·청벌레 — 잎 속 애벌레 손으로 잡기', '무름병·검은썩음병 — 물 빠짐, 병든 포기 뽑기']],
+      ['수확 전', ['수확 전 7~14일은 약 끊기', '비 온 직후 뽑으면 무르니 맑은 날 수확']]
+    ], tip: '무름병은 비 온 뒤 뽑으면 더 퍼져요. 맑은 날 오전에 수확하세요.'},
+  '당근': {stages: [
+      ['심기 전 ~ 초기', ['뿌리혹선충 — 돌려짓기, 마리골드를 사이에 심기', '진딧물 — 초기에 잡기']],
+      ['중기(뿌리가 뻗을 때)', ['잎마름병 — 잎이 검게 마르면 7~10일 간격 성분 바꿔', '솎아내기로 포기 사이를 띄워 통풍']],
+      ['수확 전', ['수확 전 10일 안팎은 약 끊기', '뿌리 굵기가 2cm 넘으면 늦지 않게 수확']]
+    ], tip: '당근은 뿌리혹선충이 무서워요. 마리골드를 사이에 심으면 줄어요.'},
+  '양파': {stages: [
+      ['심기 전 ~ 초기', ['고자리파리 — 심기 전 토양 살충제', '진딧물·총채벌레 — 초기에 잡기']],
+      ['중기(3~4월 잎이 클 때)', ['노균병 — 비 많고 서늘할 때 흰 얼룩, 7~10일 간격', '파총채벌레 — 잎 흰 점, 끈끈이트랩']],
+      ['후기(5월 ~ 수확)', ['수확 전 14일 안팎은 약 끊기', '잎이 쓰러지면 비 맞히지 말고 말려서 저장']]
+    ], tip: '노균병은 서늘하고 비 잦은 3~4월에 와요. 잎에 흰 얼룩이 보이면 바로 뿌리세요.'},
+  '마늘': {stages: [
+      ['심기 전 ~ 초기', ['흑색썩음균핵병 — 물 고이는 자리 피하고 관주로 예방', '종구는 한 번 소독하고 심기']],
+      ['중기(3~4월 잎이 클 때)', ['녹병 — 잎 노란 반점, 성분 바꿔 7~10일 간격', '고자리파리 — 뿌리가 검게 썩으면 그 포기 뽑기']],
+      ['후기(5월 ~ 수확)', ['수확 전 14일 안팎은 약 끊기', '비 맞으면 벌레집이 생기니 비 피해 말리기']]
+    ], tip: '흑색썩음균핵병은 물이 고이는 자리에서 시작해요. 두둑을 높이고 돌려짓기하세요.'},
+  '참깨': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 초기에 잡기 (바이러스 매개)', '참깨는 이어 심으면 역병이 커서 2년 이상 돌려짓기']],
+      ['중기(꽃 ~ 꼬투리)', ['잎마름병·역병 — 포기째 시들면 뽑아 버리기', '담배나방 — 꽃과 꼬투리 살피기']],
+      ['수확 전', ['수확 전 10일 안팎은 약 끊기', '아랫 꼬투리부터 익으면 베어 말리기']]
+    ], tip: '참깨는 이어 심으면 역병이 크게 와요. 2년 이상 다른 작물을 심어 주세요.'},
+  '들깨': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 새순·잎 뒤 살피기', '옮겨 심을 때 뿌리를 다치지 않게']],
+      ['중기(꽃 필 때)', ['담배나방 — 잎 구멍·꽃 속 벌레, 7~10일 간격', '잎마름병 — 잎 반점, 통풍과 물 빠짐']],
+      ['수확 전', ['수확 전 10일 안팎은 약 끊기', '잎을 따 먹을 때는 뿌린 날짜 피하기']]
+    ], tip: '담배나방은 꽃 속에 숨어요. 꽃 필 때 잎 구멍을 보면 그때가 방제 적기예요.'},
+  '감': {stages: [
+      ['5~6월 (새순·꽃)', ['깍지벌레·감꼭지나방 — 꽃 피기 전후에 한 번', '진딧물 — 새순 끝 살피기']],
+      ['7~8월 (장마 뒤)', ['탄저병 — 비 잦은 장마 뒤 열매 검은 반점, 성분 바꿔', '감꼭지나방 — 열매 꼭지 먹은 자리 떨어진 것 줍기']],
+      ['9~10월 (수확 전)', ['수확 전 사용 금지일수 지키기 (과수는 깁니다)', '떨어진 과일은 밭 밖으로 치우기']]
+    ], tip: '깍지벌레는 가지에 하얀 껍질로 붙어요. 겨울 전정 때 거친 껍질을 벗겨 주세요.'},
+  '대추': {stages: [
+      ['5~6월 (새순·꽃)', ['응애 — 잎에 흰 점, 성분 다른 약으로 번갈아', '빗자루병 — 마름무늬매미충 잡기, 이상 가지 잘라 버리기']],
+      ['7월 (열매가 달릴 때)', ['심식나방 — 열매 속으로 들어가기 전에 방제', '탄저병 — 비 온 뒤 열매 반점 살피기']],
+      ['8~9월 (수확 전)', ['수확 전 사용 금지일수 지키기', '떨어진 대추는 모아 태우기']]
+    ], tip: '빗자루병은 약이 없어요. 빗자루처럼 자란 가지는 잘라 태우세요.'},
+  '사과': {stages: [
+      ['4월 (꽃 피기 전·적과)', ['병든 잎·가지 정리하고 적과하며 열매 솎기', '석회유황 예방은 라벨의 사용 시기·횟수 확인']],
+      ['5~6월 (새잎·열매)', ['검은별무늬병·진딧물 — 비 잦으면 격주로', '응애 — 잎 흰 점, 성분 바꿔서']],
+      ['7~8월 (열매가 커질 때)', ['복숭아심식나방·탄저병 — 열매 살피기', '수확 전 금지일수 지키기 (과수는 14일 이상 많아요)']]
+    ], tip: '검은별무늬병은 비 많고 서늘한 봄에 크게 와요. 새잎이 나올 때부터 격주로 보세요.'},
+  '배': {stages: [
+      ['2월 (전정 뒤)', ['꼬마배나무이 — 껍질 밑에서 겨울을 나니 전정 뒤 한 번', '거친 껍질 벗겨 태우기']],
+      ['5~6월 (새잎·열매)', ['검은별무늬병 — 비 온 뒤 새잎·열매 살피기', '응애 — 잎 흰 점, 성분 바꿔서']],
+      ['7~8월 (열매가 커질 때)', ['심식나방·탄저병 — 열매 살피기', '수확 전 금지일수 지키기']]
+    ], tip: '꼬마배나무이는 겨울에 껍질 밑에서 겨울을 나요. 2월 전정 뒤 한 번이 가장 효과적이에요.'},
+  '포도': {stages: [
+      ['5~6월 (새순·꽃)', ['노균병 — 비 온 뒤 잎 앞 노란 점·뒤 하얀 곰팡이', '새눈가지나방 — 새순 갉는 벌레, 손으로 잡기']],
+      ['7~8월 (열매가 익을 때)', ['흰가루병·갈색무늬병 — 성분 바꿔 7~10일 간격', '봉지를 씌운 뒤엔 자주 열지 않기']],
+      ['수확 전', ['수확 전 금지일수 지키기', '비 온 뒤 열매 물기 마르면 수확']]
+    ], tip: '노균병은 잎 앞면 노란 점·뒷면 하얀 곰팡이예요. 비 온 뒤 앞뒷면 골고루 뿌리세요.'},
+  '매실': {stages: [
+      ['3~4월 (꽃 피기 전·진 뒤)', ['깍지벌레·씨살나무 — 꽃 진 뒤 한 번', '잿빛곰팡이 — 꽃 필 때 비 오면 살피기']],
+      ['5월 (열매가 커질 때)', ['탄저병·잿빛곰팡이 — 성분 바꿔서', '수확 전 금지일수 지키기']],
+      ['6월 (수확 뒤)', ['수확 뒤 나무 세력 회복 비료 주기', '병든 열매·가지 치워 두기']]
+    ], tip: '매실은 꽃 필 때와 수확 전 두 번이 핵심이에요. 열매가 커지면 약을 끊으세요.'},
+  '블루베리': {stages: [
+      ['4~5월 (꽃 필 때)', ['잿빛곰팡이 — 꽃 필 때 비 오면 통풍부터', '산성 흙(pH 4.5~5.2)이 마르지 않게 물 주기']],
+      ['5~6월 (새순·열매)', ['블루베리혹파리 — 꽃 진 뒤 새순 꺾이면 이미 늦어요', '응애·깍지벌레 — 잎 뒤·가지 살피기']],
+      ['7~8월 (수확 뒤)', ['수확 끝난 뒤 응애·깍지벌레 한 번', '수확 중에는 뿌린 뒤 7일은 따지 않기']]
+    ], tip: '블루베리혹파리는 꽃 진 뒤 새순이 꺾이면 이미 늦어요. 그 전에 한 번 뿌리세요.'},
+  '복숭아': {stages: [
+      ['4~5월 (꽃·적과)', ['잿빛곰팡이 — 꽃 필 때 비 오면', '적과하며 병든 열매·가지 정리']],
+      ['6~7월 (열매가 커질 때)', ['탄저병 — 비 잦을 때 열매 검은 반점, 7~10일 간격', '심식나방 — 열매 구멍, 떨어진 열매 치우기']],
+      ['수확 전', ['수확 전 금지일수 지키기 (약마다 3~14일로 달라요)', '봉지 씌운 열매는 약이 덜 닿으니 상태 확인']]
+    ], tip: '탄저병은 비 잦은 6~7월에 열매를 검게 해요. 떨어진 열매는 꼭 치우세요.'},
+  '자두': {stages: [
+      ['5월 (꽃 진 뒤)', ['잿빛곰팡이 — 꽃 진 뒤 비 오면', '진딧물 — 새순 끝 살피기']],
+      ['6월 (열매가 익을 때)', ['검은점무늬병·심식나방 — 7~10일 간격 성분 바꿔', '떨어진 열매는 모아 버리기']],
+      ['수확 전', ['수확 전 금지일수 지키기', '비 온 뒤 열매 터짐 확인']]
+    ], tip: '검은점무늬병은 잎에 검은 점이 생기고 열매에 옮아요. 비 온 뒤 바로 보세요.'},
+  '무화과': {stages: [
+      ['5~6월 (새순이 자랄 때)', ['끝마름병 — 신초 끝이 물러지면 그 가지 잘라 버리기', '깍지벌레 — 가지에 붙으면 솔로 긁어 떼기']],
+      ['7~8월 (열매가 달릴 때)', ['탄저병 — 열매 반점, 비 온 뒤 성분 바꿔서', '수확 중에는 뿌린 뒤 7일은 따지 않기']],
+      ['10월 (수확 뒤)', ['잎·열매 떨어진 것 치우기', '겨울 전정은 2~3월에']]
+    ], tip: '끝마름병은 가지 끝이 물러지는 병이에요. 그 가지는 잘라 버리는 게 가장 확실해요.'},
+  '밤': {stages: [
+      ['6~7월 (새순·꽃)', ['밤나무혹벌 — 혹이 생긴 가지는 잘라 태우기', '진딧물 — 새순 살피기']],
+      ['7~8월 (알 밤이 클 때)', ['밤바구미 — 알 밤 세는 때가 방제 적기 (가장 중요)', '복숭아명나방 — 근처 참나무도 함께 보기']],
+      ['9~10월 (수확 전)', ['수확 전 금지일수 지키기', '떨어진 밤은 모아 태워 바구미 줄이기']]
+    ], tip: '밤바구미는 알 밤을 세는 7월 하순~8월이 방제 적기예요. 떨어진 밤은 모아 태우세요.'},
+  '딸기': {stages: [
+      ['초기(심은 뒤 ~ 한 달)', ['진딧물·점박이응애 — 새 잎·잎 뒤 살피기', '런너와 묵은잎을 제거해 통풍']],
+      ['중기(꽃 ~ 열매)', ['잿빛곰팡이 — 습할 때, 잎 정리하고 물은 흙에만', '응애 — 성분 다른 약으로 번갈아 (견디는 힘이 세요)']],
+      ['수확 전', ['뿌린 뒤 7일은 딸기를 따지 않기', '비닐 멀칭으로 흙이 열매에 안 튀게']]
+    ], tip: '점박이응애는 약을 견디는 힘이 세요. 성분을 바꿔 뿌리고 잎 뒤를 자주 보세요.'},
+  '수박': {stages: [
+      ['초기(유인 전)', ['진딧물·총채벌레 — 새순, 바이러스 매개', '덩굴쪼김병 — 접목 묘로 예방, 박과 연작 피하기']],
+      ['중기(열매가 달릴 때)', ['흰가루병·노균병 — 7~10일 간격, 성분 바꿔서', '잎 뒤 응애·진딧물 확인']],
+      ['수확 전', ['수확 전 사용 금지일수 지키기', '수확 전 물을 줄여 당도를 높이기']]
+    ], tip: '덩굴쪼김병은 약이 없어요. 접목 묘를 쓰고 박과를 이어 심지 마세요.'},
+  '참외': {stages: [
+      ['초기(유인 전)', ['진딧물·총채벌레 — 바이러스를 옮기니 초기에', '덩굴쪼김병 — 3년 돌려짓기']],
+      ['중기(열매가 굵을 때)', ['흰가루병·노균병 — 성분 바꿔 7~10일 간격', '잎 마름이 심하면 물 주기부터 확인']],
+      ['수확 전', ['수확 전 사용 금지일수 지키기', '수확 전 물 줄여 당도 올리기']]
+    ], tip: '흰가루병은 잎이 하얗게 덮이면 늦어요. 이른 아침 잎 뒤를 보세요.'},
+  '피망·파프리카': {stages: [
+      ['초기(심은 뒤 ~ 첫 꽃)', ['진딧물·총채벌레 — 바이러스 매개, 초기에 잡기', '지지대를 세우고 곁순을 정리해 통풍']],
+      ['중기(열매가 달릴 때)', ['담배나방·탄저병 — 7~10일 간격, 성분 바꿔서', '칼슘결핍 — 열매 끝이 무르면 석회 엽면시비·물 일정하게']],
+      ['후기(수확 중)', ['뿌린 뒤 7일은 따지 않기', '한 포기에서 너무 많이 달리면 솎아 주기']]
+    ], tip: '칼슘결핍은 열매 끝이 무르는 병이에요. 물을 일정하게 주고 석회를 잎에 뿌려 주세요.'},
+  '쪽파': {stages: [
+      ['심기 전 ~ 초기', ['씨쪽파 소독하고 파총채벌레 끈끈이트랩 달기', '심은 뒤 붙을 때까지 물을 자주 주기']],
+      ['중기(잎이 클 때)', ['노균병 — 서늘하고 습할 때 잎에 흰 얼룩, 7~10일 간격', '파밤나방 — 잎 속으로 들어가기 전에 방제']],
+      ['수확 전', ['수확 전 7~14일은 약 끊기', '비 온 뒤 뽑으면 무르니 맑은 날 뽑기']]
+    ], tip: '파총채벌레는 잎에 흰 점을 남겨요. 파랑 끈끈이를 세워 두면 훨씬 줄어요.'},
+  '청경채': {stages: [
+      ['심기 전 ~ 초기(1주)', ['벼룩잎벌레 — 한랭사·방충망 덮기', '진딧물 — 초기에 잡기']],
+      ['중기(잎이 겹칠 때)', ['좀나방·청벌레 — 잎 뒤 애벌레 손으로 잡기', '무름병 — 비 온 뒤 물 빠짐, 병든 포기 뽑기']],
+      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '35~45일이면 다 자라니 늦지 않게 수확']]
+    ], tip: '35~45일이면 다 자라요. 한 번만 뿌려도 되니 수확 전 7일을 비우세요.'},
+  '케일': {stages: [
+      ['심기 전 ~ 초기', ['배추흰나비 알·청벌레 — 잎 뒤 알을 손으로 으깨기', '한랭사·방충망을 덮어 나비가 못 오게']],
+      ['중기(잎이 커질 때)', ['좀나방·진딧물 — 7~10일 간격, 성분 바꿔서', '겉잎부터 따면 통풍이 좋아져 병이 줄어요']],
+      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기', '따 먹을 잎은 약 뿌린 날짜를 피해 고르기']]
+    ], tip: '배추흰나비 알은 잎 뒤 노란 알이에요. 손으로 으깨면 청벌레를 미리 막아요.'},
+  '근대': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 잎 뒤·새순 살피기', '잎벌레 — 잔 구멍, 손으로 잡아 떼기']],
+      ['중기(잎을 따기 시작할 때)', ['진딧물이 많아지면 성분 다른 약 1~2회', '잿빛곰팡이 — 잎 반점, 통풍과 겉잎 정리']],
+      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기', '베어 낸 뒤 웃거름 주면 다시 잎이 올라와요']]
+    ], tip: '잎을 계속 따 먹는 작물이라 약은 잎 뒤 벌레 잡기로 대신하세요.'},
+  '아욱': {stages: [
+      ['심기 전 ~ 초기', ['진딧물 — 새순·잎 뒤 살피기', '밑거름이면 충분, 질소는 적게']],
+      ['중기(잎 15~20cm)', ['흰가루병 — 잎이 하얗게 덮이면 통풍부터', '잎벌레 — 잎 구멍, 손으로 잡기']],
+      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '겉잎부터 베어 먹으면 늦가을까지 계속 나요']]
+    ], tip: '아욱은 아주 빨라요. 잎 15~20cm면 베어 먹고, 약은 거의 필요 없어요.'}
+};
+
+/* 날짜를 어르신도 바로 읽게 — 오늘·지남은 빨강, 1~3일 뒤는 진초록으로 배지처럼 */
+function relCls(rel){
+  const s0 = String(rel == null ? '' : rel);
+  if (/지남|지났/.test(s0)) return 'late';
+  if (/^오늘/.test(s0) || /^지금/.test(s0)) return 'today';
+  const m = s0.match(/^(\d+)일\s*뒤/);
+  if (m && Number(m[1]) <= 3) return 'soon';
+  return 'far';
+}
+function relBadge(rel){
+  const t = String(rel == null ? '' : rel);
+  return '<span class="wrel ' + relCls(t) + '">' + esc(t) + '</span>';
+}
+function dateBit(t){ return '<span class="wdate">' + esc(String(t == null ? '' : t)) + '</span>'; }
+function whenHTML(rel, dateText){
+  return relBadge(rel) + (dateText ? '<span class="wdot">·</span>' + dateBit(dateText) : '');
+}
+/* 달력에 잡힌 약 일정 — 도감 안내 카드 아래에 같은 이름으로 보여 준다 */
+function pestRoundsOf(name){
+  const info = cropInfo(name);
+  if (!info) return [];
+  if (info.months)
+    return info.months.filter(m => m.kind === 'med')
+      .map(m => ({when: m.span || (m.m + '월'), label: m.label}));
+  return (info.tasks || []).filter(t => t.kind === 'med')
+    .map(t => ({when: '심은 날 +' + t.d + '일', label: t.label}));
+}
+function pestGuideHTML(name){
+  const g = PEST_GUIDE[name];
+  if (!g) return '';
+  let h = '<div class="gsec"><div class="glabel">🐛 시기별 약·방제 안내</div><div class="pg">';
+  g.stages.forEach((st, i) => {
+    h += '<div class="pg-step"><div class="pg-h"><span class="pg-no">' + (i + 1) + '</span>' + esc(st[0]) + '</div>' +
+      '<ul class="pg-list">' + st[1].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+  });
+  h += '</div>';
+  const rounds = pestRoundsOf(name);
+  if (rounds.length){
+    h += '<div class="pg-when"><b>🗓 달력에 잡힌 약 일정</b>' +
+      rounds.map(r => '<span class="pg-chip">' + esc(r.label) + '<i>' + esc(r.when) + '</i></span>').join('') + '</div>';
+  }
+  if (g.tip) h += '<div class="pg-tip">💡 ' + esc(g.tip) + '</div>';
+  h += '<div class="pg-src">같은 성분 약만 계속 쓰면 벌레가 견뎌요. 계통(성분)을 바꿔 뿌리고, ' +
+    '약마다 정한 수확 전 사용 금지일수와 사용 횟수를 꼭 지켜 주세요. (농촌진흥청 농사로·NCPMS·농약안전정보시스템)</div>';
+  h += '</div>';
+  return h;
+}
+
+
 /* 도감 상세 — 🌱 함께 심으면 좋아요 / ⚠️ 피해야 할 작물·연작 주의 카드 */
 function compCardsHTML(name){
   const c = COMPANION[name];
@@ -3590,8 +4129,9 @@ function renderGuideBody(name){
     '<div class="gsec"><div class="glabel">🌾 비료 주기</div><div class="gtext">' + esc(g.fert || '-') + '</div></div>' +
     '<div class="gsec"><div class="glabel">🐛 병충해 예방</div><div class="gtext">' + esc(g.pest || '-') + '</div></div>' +
     '<div class="gsec"><div class="glabel">⚠️ 주의점</div><div class="gtext">' + esc(g.caution || '-') + '</div></div>' +
+    pestGuideHTML(name) +
     compCardsHTML(name) +
-    '<p class="footnote">지역·품종·그해 날씨에 따라 달라질 수 있어요. 동반·연작 안내는 농촌진흥청 농사로 자료를 따랐어요.</p>';
+    '<p class="footnote">지역·품종·그해 날씨에 따라 달라질 수 있어요. 동반·연작·약·방제 안내는 농촌진흥청 농사로와 국가농작물병해충관리시스템 자료를 따랐어요.</p>';
 }
 function openGuide(name){
   if (!CROPS.some(x => x.name === name)) return;
@@ -6031,13 +6571,13 @@ function hiddenCard(e, it){
   const rel = it.month
       ? (it.treeNow ? '지금 하는 일' : (it.treePast ? '올해는 지났어요' : diff + '일 뒤'))
       : (diff === 0 ? '오늘' : (diff > 0 ? diff + '일 뒤' : Math.abs(diff) + '일 지남'));
-  const when = it.month ? (it.span + ' · ' + rel) : (it.date.replace(/-/g,'.') + ' · ' + rel);
+  const when = it.month ? whenHTML(rel, it.span) : whenHTML(rel, it.date.replace(/-/g,'.'));
   const label = it.kind === 'harv' ? e.crop + ' 수확' : it.label;
   return '<div class="card hrow">' +
     '<div class="task"><div class="emoji">' + cropThumb(e.crop) + '</div>' +
     '<div class="body"><div class="crop">' + esc(e.crop) + ' · ' + e.count + unitOf(e) + '</div>' +
     '<div class="label">' + pill(it.kind) + esc(label) + '</div>' +
-    '<div class="when">' + esc(when) + '</div></div></div>' +
+    '<div class="when">' + when + '</div></div></div>' +
     '<button type="button" class="revive" data-revive="' + e.id + '|' + it.key + '">↩ 되살리기</button>' +
   '</div>';
 }
@@ -6068,6 +6608,78 @@ function renderHiddenBox(){
     : '';
 }
 function isTodoDone(date, id){ return localStorage.getItem('done:todo:' + date + ':' + id) === '1'; }
+
+/* ---- 달력에서 직접 적는 할 일의 종류 --------------------------------------
+   어르신이 타자 없이 버튼만 눌러 적을 수 있게 종류를 정해 둔다.
+   저장값 todo:<날짜>:<id> {id, title, at, type, crop?} — type 이 없던 예전 값은 'etc' 로 본다.
+   type 은 앱의 kind(약·물·비료·손질·수확)로 옮겨 같은 배지 색을 쓴다. */
+const TODO_TYPES = [
+  {id:'water', name:'물주기',   emoji:'💧'},
+  {id:'weed',  name:'김매기',   emoji:'🌿'},
+  {id:'spray', name:'약 치기',  emoji:'🧴'},
+  {id:'fert',  name:'비료주기', emoji:'🌱'},
+  {id:'trim',  name:'손질·솎기', emoji:'✂️'},
+  {id:'harv',  name:'수확',     emoji:'🧺'},
+  {id:'etc',   name:'기타',     emoji:'📝'}
+];
+const TODO_KIND = {water:'water', weed:'weed', spray:'med', fert:'fert', trim:'work', harv:'harv', etc:'work'};
+function todoTypeInfo(id){
+  return TODO_TYPES.find(x => x.id === id) || TODO_TYPES[TODO_TYPES.length - 1];
+}
+function todoKindOf(t){ return TODO_KIND[(t && t.type) || 'etc'] || 'work'; }
+function todoTypeName(t){ return todoTypeInfo((t && t.type) || 'etc').name; }
+function todoText(t){
+  /* 배지는 종류를 이미 보여 주므로, 내용이 종류 이름과 같으면 두 번 적지 않는다 */
+  const tn = todoTypeName(t);
+  const title = (t && t.title) ? String(t.title) : '';
+  const crop = (t && t.crop) ? String(t.crop) : '';
+  const body = (title && title !== tn) ? title : '';
+  if (crop && body && body.indexOf(crop) === 0) return body;
+  return [crop, body].filter(Boolean).join(' ');
+}
+function relTextOf(date){
+  const d = dayDiff(TODAY, date);
+  return d === 0 ? '오늘' : (d > 0 ? d + '일 뒤' : Math.abs(d) + '일 지남');
+}
+/* 저장된 할 일 전부 — 오늘 탭·달력·.ics 가 함께 쓴다 */
+function allTodos(){
+  const out = [];
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (!k || k.indexOf('todo:') !== 0) continue;
+    const parts = k.split(':');
+    if (parts.length !== 3) continue;
+    const date = parts[1], id = parts[2];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch(e){}
+    if (!v || !v.id) continue;
+    out.push({date:date, t:v});
+  }
+  return out.sort((a,b)=> a.date.localeCompare(b.date) || ((Number(a.t.at)||0) - (Number(b.t.at)||0)));
+}
+/* 종류를 고르면 내용칸에 넣을 기본 이름 — 손대지 않았을 때만 바꾼다 */
+function todoDefaultTitle(typeId, crop){
+  const t = todoTypeInfo(typeId);
+  return (crop ? crop + ' ' : '') + t.name;
+}
+function renderTodoTypeChips(){
+  const box = $('#todoTypeChips');
+  if (!box) return;
+  box.innerHTML = TODO_TYPES.map(t =>
+    '<button type="button" class="tchip' + (t.id === todoDraft.type ? ' on' : '') +
+    '" data-ttype="' + t.id + '" aria-pressed="' + (t.id === todoDraft.type ? 'true' : 'false') + '">' +
+    '<span aria-hidden="true">' + t.emoji + '</span>' + t.name + '</button>').join('');
+}
+function renderTodoCropOptions(){
+  const sel = $('#todoCrop');
+  if (!sel) return;
+  const names = [];
+  activeEntries().forEach(e => { if (names.indexOf(e.crop) < 0) names.push(e.crop); });
+  names.sort((a,b)=> a.localeCompare(b, 'ko'));
+  sel.innerHTML = '<option value="">(작물 없이)</option>' +
+    names.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
+  sel.value = names.indexOf(todoDraft.crop) >= 0 ? todoDraft.crop : '';
+}
 function journalsInMonth(y, m){
   const pre = 'journal:' + y + '-' + pad(m + 1) + '-';
   const out = {};
@@ -6115,13 +6727,15 @@ function renderCal(){
   for (let d=1; d<=days; d++){
     const key = y+'-'+pad(m+1)+'-'+pad(d);
     const kinds = marks[key] || [];
-    const hasTodo = todosOf(key).some(t => !isTodoDone(key, t.id));
+    const dayTodos = todosOf(key).filter(t => !isTodoDone(key, t.id));
+    const hasTodo = dayTodos.length > 0;
     const hasJrn = !!jrn[key];
     const cls = 'day'+(key===TODAY?' today':'')+(key===selectedDay?' sel':'');
     html += '<div class="'+cls+'" data-day="'+key+'" role="button" tabindex="0" aria-label="'+
       (m+1)+'월 '+d+'일'+(kinds.length || hasTodo ? ' · 할 일 있음' : '')+(hasJrn ? ' · 한 일 기록 있음' : '')+'">'+
       '<span>'+d+'</span>'+
-      (kinds.length || hasTodo ? '<i class="dot '+((kinds[0]) || '')+'"></i>' : '')+
+      (kinds.length ? '<i class="dot '+kinds[0]+'"></i>' : '')+
+      (hasTodo ? '<i class="dot '+todoKindOf(dayTodos[0])+'"></i>' : '')+
       (hasJrn ? '<i class="dot jrn"></i>' : '')+
       '</div>';
   }
@@ -6159,9 +6773,12 @@ function dayAutoCard(e, it){
     '</div>';
 }
 function dayOwnCard(t){
-  return '<div class="card dcard"><div class="task"><div class="emoji">📝</div>'+
-    '<div class="body"><div class="label">'+esc(t.title)+'</div>'+
-    '<div class="when">내가 적은 할 일</div></div>'+
+  const ti = todoTypeInfo(t.type || 'etc');
+  return '<div class="card dcard"><div class="task"><div class="emoji">' +
+    (t.crop ? cropThumb(t.crop) : ti.emoji) + '</div>'+
+    '<div class="body"><div class="label">'+pill(todoKindOf(t)) + esc(todoText(t))+'</div>'+
+    '<div class="when">' + relBadge(relTextOf(selectedDay)) + '<span class="wdot">·</span>' +
+      '<span class="wdate">내가 적은 할 일</span></div></div>'+
     '<button class="check sm" data-chk="todo:'+selectedDay+'|'+esc(t.id)+'" aria-label="완료">✓</button></div>'+
     '<div class="dact">'+
       '<button data-todoedit="'+esc(t.id)+'">✏️ 고치기</button>'+
@@ -6180,7 +6797,12 @@ function dayTodoHtml(){
   if (!rows.length && !mine.length && !planted.length){
     h += '<div class="empty">이 날은 일정이 없어요.<br>아래에서 할 일을 적어 보세요.</div>';
   }
-  h += '<button class="addbtn" data-todoadd="1">＋ 이 날 할 일 적기</button>';
+  /* 종류 칩을 누르면 그 자리에서 바로 저장 — 타자 없이 적을 수 있다 */
+  h += '<div class="qadd"><div class="qadd-h">＋ 이 날 할 일 — 눌러서 바로 적기</div>' +
+    '<div class="qchips">' + TODO_TYPES.map(t =>
+      '<button type="button" class="qchip" data-quicktodo="' + t.id + '">' +
+      '<span aria-hidden="true">' + t.emoji + '</span>' + t.name + '</button>').join('') + '</div>' +
+    '<button class="addbtn ghost" data-todoadd="1">✏️ 작물·메모 넣어 적기</button></div>';
   return h;
 }
 /* 달력 날짜 아래 「심은 날」 카드 — 내 텃밭에 가지 않고 여기서 바로 날짜·수량을 고친다 */
@@ -6363,10 +6985,10 @@ function growDetailHtml(entry, s, isTree){
     const head = t.title.indexOf(kl) === 0 ? esc(t.title) : kl + ' — ' + esc(t.title);
     const cls = 'gdet-r' + (done ? ' done' : '') + (it.treeNow ? ' now' : '');
     let badge = '';
-    if (it.kind === 'harv') badge = '<span class="gd-b">' + ddayText(it, isTree) + '</span>';
-    else if (it.treeNow) badge = '<span class="gd-b">지금</span>';
+    if (it.kind === 'harv'){ const dt = ddayText(it, isTree); badge = '<span class="gd-b ' + relCls(dt) + '">' + dt + '</span>'; }
+    else if (it.treeNow) badge = '<span class="gd-b today">지금</span>';
     else if (!isTree && !done && it.date < TODAY && dayDiff(it.date, TODAY) <= 30)
-      badge = '<span class="gd-b">' + dayDiff(it.date, TODAY) + '일 지남</span>';
+      badge = '<span class="gd-b late">' + dayDiff(it.date, TODAY) + '일 지남</span>';
     rows.push('<div class="' + cls + '"><span class="gd-d">' + esc(when) + '</span>' +
       '<span class="gd-t">' + head +
         (it.kind === 'harv' && it.harvEnd ? ' <i>(~' + mdShort(it.harvEnd) + ')</i>' : '') +
@@ -6389,8 +7011,9 @@ function growBadge(info, sch){
   const h = harvestOf(sch);
   if (!h) return '';
   if (h.end < TODAY) return '<div class="gdd past"><b>수확 끝</b><small>' + mdShort(h.end) + '</small></div>';
-  if (h.start <= TODAY) return '<div class="gdd ready"><b>지금 수확</b><small>~' + mdShort(h.end) + '</small></div>';
-  return '<div class="gdd"><b>' + dayDiff(TODAY, h.start) + '일 뒤</b><small>수확</small></div>';
+  if (h.start <= TODAY) return '<div class="gdd ready today"><b>지금 수확</b><small>~' + mdShort(h.end) + '</small></div>';
+  const dd = dayDiff(TODAY, h.start);
+  return '<div class="gdd ' + (dd <= 3 ? 'soon' : 'far') + '"><b>' + dd + '일 뒤</b><small>수확</small></div>';
 }
 
 function growDone(h){
@@ -6791,6 +7414,7 @@ function renderJournal(){
 
 /* ---- 달력 할 일 적기·고치기 ---- */
 let todoTarget = null;      /* {date, id?} 내가 적은 할 일 / {date, entryId, key, orig?} 자동 일정 이름 고치기 */
+let todoDraft = {type:'etc', crop:'', title:''};   /* 적는 중인 종류·작물·내용 */
 function todoTitleOf(t){
   if (t.id){
     const x = todosOf(t.date).find(z => z.id === t.id);
@@ -6810,7 +7434,15 @@ function openTodoEditor(t){
     ? '이름을 고쳐서 저장하면 달력·오늘 목록에 같이 반영돼요.'
     : (editing ? '고쳐서 저장하면 달력에도 바로 반영돼요.'
                : dayLabel(t.date) + '에 할 일을 적어 두면 달력에 표시돼요.');
+  const keep = t.id ? todosOf(t.date).find(z => z.id === t.id) : null;
+  todoDraft = {type:(keep && keep.type) || 'etc', crop:(keep && keep.crop) || '', title:''};
   $('#todoText').value = todoTitleOf(t);
+  const auto = !!t.entryId;                       /* 자동 일정 이름 고치기일 때는 종류·작물을 숨긴다 */
+  $('#todoTypeField').hidden = auto;
+  $('#todoCropField').hidden = auto;
+  const ah = $('#todoAutoHint');
+  if (ah) ah.hidden = true;
+  if (!auto){ renderTodoTypeChips(); renderTodoCropOptions(); }
   $('#delTodo').hidden = !editing;
   $('#delTodo').textContent = t.entryId ? '이 일정 빼기' : '이 할 일 지우기';
   $('#delTodo').dataset.ask = '';
@@ -6826,10 +7458,12 @@ function saveTodoNow(){
   } else if (t.id){
     const old = todosOf(t.date).find(z => z.id === t.id);
     localStorage.setItem(todoKeyOf(t.date, t.id),
-      JSON.stringify({id: t.id, title: txt, at: old ? (Number(old.at) || 0) : Date.now()}));
+      JSON.stringify({id: t.id, title: txt, at: old ? (Number(old.at) || 0) : Date.now(),
+                      type: todoDraft.type, crop: todoDraft.crop || undefined}));
   } else {
     const id = String(Date.now());
-    localStorage.setItem(todoKeyOf(t.date, id), JSON.stringify({id, title: txt, at: Date.now()}));
+    localStorage.setItem(todoKeyOf(t.date, id),
+      JSON.stringify({id, title: txt, at: Date.now(), type: todoDraft.type, crop: todoDraft.crop || undefined}));
   }
   closeSheet();
   renderAll();
@@ -7420,8 +8054,35 @@ document.addEventListener('click', ev => {
   /* 달력 날짜 아래: 할 일·한 일 추가/수정/지우기 */
   const tdAdd = ev.target.closest('[data-todoadd]');
   if (tdAdd){ openTodoEditor({date:selectedDay}); return; }
+  const qTodo = ev.target.closest('[data-quicktodo]');
+  if (qTodo){
+    const typeId = qTodo.dataset.quicktodo;
+    const id = String(Date.now());
+    localStorage.setItem(todoKeyOf(selectedDay, id),
+      JSON.stringify({id, title:todoTypeInfo(typeId).name, at:Date.now(), type:typeId}));
+    renderCal(); renderAll();
+    toastAction(todoTypeInfo(typeId).name + ' 넣었어요', '고치기',
+      () => openTodoEditor({date:selectedDay, id:id}));
+    return;
+  }
   const tdEdit = ev.target.closest('[data-todoedit]');
   if (tdEdit){ openTodoEditor({date:selectedDay, id:tdEdit.dataset.todoedit}); return; }
+  const qEdit = ev.target.closest('[data-qtodoedit]');
+  if (qEdit){
+    const parts = qEdit.dataset.qtodoedit.split('|');
+    openTodoEditor({date:parts[0], id:parts[1]});
+    return;
+  }
+  const qDel = ev.target.closest('[data-qtododel]');
+  if (qDel){
+    askTwice(qDel, () => {
+      const parts = qDel.dataset.qtododel.split('|');
+      localStorage.removeItem(todoKeyOf(parts[0], parts[1]));
+      localStorage.removeItem('done:todo:' + parts[0] + ':' + parts[1]);
+      renderAll(); toast('할 일을 지웠어요');
+    });
+    return;
+  }
   const tdDel = ev.target.closest('[data-tododel]');
   if (tdDel){
     askTwice(tdDel, () => {
@@ -7876,6 +8537,27 @@ $('#delJournal').addEventListener('click', () => {
 $('#saveTodo').addEventListener('click', saveTodoNow);
 $('#delTodo').addEventListener('click', () => { askTwice($('#delTodo'), deleteTodoNow); });
 $('#closeTodo').addEventListener('click', closeSheet);
+/* 할 일 적기 — 종류 칩·작물 고르기·내용칸 */
+document.addEventListener('click', ev => {
+  const tp = ev.target.closest('[data-ttype]');
+  if (!tp) return;
+  const before = todoDefaultTitle(todoDraft.type, todoDraft.crop);
+  todoDraft.type = tp.dataset.ttype;
+  const input = $('#todoText');
+  if (input && (!input.value.trim() || input.value.trim() === before)){
+    input.value = todoDefaultTitle(todoDraft.type, todoDraft.crop);
+  }
+  renderTodoTypeChips();
+});
+document.addEventListener('change', ev => {
+  if (!ev.target || ev.target.id !== 'todoCrop') return;
+  const before = todoDefaultTitle(todoDraft.type, todoDraft.crop);
+  todoDraft.crop = ev.target.value || '';
+  const input = $('#todoText');
+  if (input && (!input.value.trim() || input.value.trim() === before)){
+    input.value = todoDefaultTitle(todoDraft.type, todoDraft.crop);
+  }
+});
 $('#closeTodoBottom').addEventListener('click', closeSheet);
 $('#todoText').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); saveTodoNow(); } });
 $('#bundleBack').addEventListener('click', bundleBack);
@@ -9012,6 +9694,17 @@ function icsPlan(){
         desc:regionNameOr() + ' · ' + e.crop + ' ' + (e.count || '') + unitOf(e) +
              ' · 심은 날 ' + String(e.date).replace(/-/g, '.')});
     });
+  });
+  /* 달력에서 직접 적은 할 일도 캘린더에 넣는다 — 알림 시각·며칠 전 설정을 그대로 쓴다 */
+  allTodos().forEach(({date, t}) => {
+    const dd = dayDiff(TODAY, date);
+    if (dd < 0 || dd > 60) return;
+    if (isTodoDone(date, t.id)) return;
+    evs.push({id:'my', key:'todo' + t.id, date:date, kind:todoKindOf(t), todo:t,
+      title:'📝 ' + (t.crop ? t.crop + ' — ' : '') + todoTypeName(t) +
+             (t.title && t.title !== todoTypeName(t) && String(t.title).indexOf(t.crop || '') !== 0
+               ? ' (' + t.title + ')' : ''),
+      desc:'내가 적은 할 일 · ' + regionNameOr()});
   });
   evs.sort((a, b) => String(a.date).localeCompare(String(b.date)));
   return {evs:evs, hour:hour, lead:lead, kinds:kinds};
