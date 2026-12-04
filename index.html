@@ -1191,6 +1191,70 @@
   .tabview #growSum,.tabview #growZone{font-size:12.5px}
   #todayTasks .more{border:1px solid transparent !important;background:none !important;box-shadow:none}
 
+
+  /* ==== 텃밭 일지 전용 화면 (사진 · 월별/작물별 필터 · 작업 배지 카드) ==== */
+  #journalPage .jfl{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px;max-width:100%}
+  .jfchip{flex:none;border:1.5px solid var(--v8-line);background:#fff;border-radius:999px;
+    padding:8px 13px;font-family:Pretendard,system-ui;font-size:13px;font-weight:700;color:#7E8C79;line-height:1.2}
+  .jfchip.on{border-color:var(--v8-green);background:var(--v8-mint);color:var(--v8-green-d);font-weight:800}
+  .jaddbtn{margin:2px 0 2px}
+  .jcount{font-size:12px;color:#93A08E;margin:9px 2px 8px}
+  .jcount:empty{display:none}
+  .jdcard{background:#fff;border:1px solid var(--v8-line);border-radius:18px;padding:13px 14px 10px;
+    margin-bottom:10px;box-shadow:0 1px 2px rgba(35,50,30,.04)}
+  .jdtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .jdd{flex:1;min-width:0;font-family:Jua,system-ui;font-size:15px;font-weight:400;color:#25361F;
+    letter-spacing:-.2px;line-height:1.3;word-break:keep-all}
+  .jbadge{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:5px 9px;line-height:1.15;
+    white-space:nowrap;font-family:Pretendard,system-ui}
+  .jbadge.water{background:#E3F1E4;color:#2F6B44}
+  .jbadge.fert{background:#FCEBDC;color:#A9622C}
+  .jbadge.work{background:#FBF2D2;color:#8A6D1E}
+  .jbadge.med{background:#FBE5E1;color:#B2453A}
+  .jbadge.harv{background:#E7EEF7;color:#3F6390}
+  .jbadge.memo{background:#F0EDE3;color:#6E6A5C}
+  .jdmid{display:flex;gap:11px;align-items:flex-start}
+  .jthumb{flex:none;width:88px;height:88px;border-radius:14px;object-fit:cover;background:var(--v8-mint);display:block}
+  .jdcol{flex:1;min-width:0}
+  .jdcrop{font-family:Jua,system-ui;font-size:15px;color:#25361F;line-height:1.25;word-break:keep-all}
+  .jdtime{font-size:11.5px;color:#93A08E;margin-top:2px}
+  .jdmemo{font-size:13px;color:#3A4A36;line-height:1.5;margin-top:5px;word-break:keep-all;overflow-wrap:anywhere}
+  .jdmeta{font-size:11px;color:#A0AB9A;margin-top:6px}
+  .jdact{display:flex;gap:7px;justify-content:flex-end;margin-top:9px;padding-top:8px;border-top:1px solid var(--v8-line2)}
+  .jdact button{border:1px solid #E4EBDD;background:#FBFCF8;border-radius:10px;padding:6px 10px;
+    font-size:11.5px;font-weight:800;color:#5E7458;font-family:Pretendard,system-ui}
+  .jdact button.warn{color:#A6604F}
+  .jdact button.confirm{background:#FBE9E5;border-color:#E6CFC9;color:#B2453A}
+  /* 달력 ‘이 날 한 일’에 함께 보이는 일지 줄 */
+  .jlr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 0}
+  .jlr + .jlr{border-top:1px dashed var(--v8-line2)}
+  .jlrt{font-size:12.5px;color:#3A4A36}
+  .jlrm{flex:1 1 100%;font-size:12.5px;color:#5C6B57;line-height:1.45;word-break:keep-all}
+  /* 일지 쓰기·고치기 */
+  .j2col{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+  .j2col input{width:100%;min-width:0;box-sizing:border-box;font-size:15px;min-height:54px;
+    border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;color:var(--ink);
+    font-family:Pretendard,system-ui}
+  .field select{display:block;width:100%;box-sizing:border-box;font-size:15px;min-height:54px;
+    border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink);
+    font-family:Pretendard,system-ui}
+  #jMemo{display:block;width:100%;box-sizing:border-box;min-height:96px;border:2px solid var(--line);
+    border-radius:14px;padding:12px;font-size:15px;line-height:1.5;background:#fff;color:var(--ink);
+    font-family:Pretendard,system-ui;resize:vertical}
+  .jkinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .jkinds button{min-height:50px;border:2px solid var(--line);background:#fff;border-radius:14px;
+    font-size:12.5px;font-weight:700;color:var(--muted);font-family:Pretendard,system-ui;line-height:1.25;
+    word-break:keep-all;padding:4px 2px}
+  .jkinds button.on{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+  .jphoto{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;
+    border:2px dashed var(--green);border-radius:14px;background:#fff;color:var(--green-dark);
+    font-size:14px;font-weight:800;font-family:Pretendard,system-ui;padding:8px 10px;word-break:keep-all}
+  .jthumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .jthumbs:empty{display:none}
+  .jthumb-edit{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .jthumb-edit img{width:100%;height:100%;object-fit:cover;display:block}
+  .jthumb-edit button{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:50%;
+    background:rgba(34,48,31,.7);color:#fff;font-size:12px;line-height:1;padding:0}
 </style>
 </head>
 <body>
@@ -1270,7 +1334,8 @@
       <div id="gardenDone"></div>
       <div id="hiddenBox"></div>
 
-      <button class="v8btn lime" id="gardenPhotoBtn2" type="button" style="margin-top:6px">📷 텃밭 사진 등록하기</button>
+      <button class="v8btn lime" id="openJournalPage" type="button" style="margin-top:6px">📔 텃밭 일지</button>
+      <button class="v8btn soft" id="gardenPhotoBtn2" type="button">📷 텃밭 사진 등록하기</button>
       <button class="v8btn soft" id="openHarvestLog2" type="button">🧺 수확 기록 보기</button>
       <p class="footnote">일정은 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
     </div>
@@ -1693,6 +1758,63 @@
   <button class="bigbtn" id="saveJournal">저장</button>
   <button class="bigbtn ghost danger" id="delJournal" style="margin-top:10px" hidden>이 날 일지 지우기</button>
   <button class="bigbtn ghost" id="closeJournalBottom" style="margin-top:10px">닫기</button>
+ </div>
+</div>
+
+
+<!-- 텃밭 일지 (전용 화면 · 월별·작물별 필터 + 사진·메모 카드) -->
+<div class="page" id="journalPage" role="dialog" aria-modal="true" aria-label="텃밭 일지">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="closeJournalPage" type="button">← 뒤로</button>
+    <h2>텃밭 일지</h2>
+  </div>
+  <p class="hint" id="jPageHint">사진 한 장과 한 줄 메모로 텃밭의 하루를 남겨 보세요. 달력의 ‘한 일’과 함께 쌓여요.</p>
+  <div class="jfl" id="jMonths"></div>
+  <div class="jfl" id="jCrops"></div>
+  <button class="v8btn lime jaddbtn" id="jAddBtn" type="button">＋ 일지 남기기 · 사진도 함께</button>
+  <p class="jcount" id="jCount"></p>
+  <div id="jList"></div>
+  <p class="footnote">사진은 휴대폰(이 브라우저) 안에만 저장돼요. 한 일지에 3장까지 넣을 수 있어요.</p>
+ </div>
+</div>
+
+<!-- 일지 남기기·고치기 -->
+<div class="page" id="jEditPage" role="dialog" aria-modal="true" aria-label="일지 남기기">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="jEditBack" type="button">← 뒤로</button>
+    <h2 id="jEditTitle">일지 남기기</h2>
+  </div>
+  <p class="hint" id="jEditHint">오늘 텃밭에서 한 일을 남겨 보세요.</p>
+  <div class="field">
+    <label>작업 종류</label>
+    <div class="jkinds" id="jKinds"></div>
+  </div>
+  <div class="field">
+    <label>언제 했어요?</label>
+    <div class="j2col">
+      <input type="date" id="jDate">
+      <input type="time" id="jTime">
+    </div>
+  </div>
+  <div class="field">
+    <label>작물</label>
+    <select id="jCropSel"></select>
+  </div>
+  <div class="field">
+    <label>사진 (3장까지)</label>
+    <button class="jphoto" id="jPhotoPick" type="button">📷 사진 찍기 · 앨범에서 고르기</button>
+    <input type="file" id="jPhotoInput" accept="image/*" multiple hidden>
+    <div class="jthumbs" id="jThumbs"></div>
+  </div>
+  <div class="field">
+    <label>한 줄 메모</label>
+    <textarea id="jMemo" maxlength="200" placeholder="예: 물을 충분히 줬어요."></textarea>
+  </div>
+  <p class="hint" id="jEditMsg" hidden></p>
+  <button class="bigbtn" id="jSave" type="button">저장</button>
+  <button class="bigbtn ghost danger" id="jDelete" type="button" style="margin-top:10px" hidden>이 일지 지우기</button>
  </div>
 </div>
 
@@ -6045,7 +6167,8 @@ let calCursor = new Date();
 let selectedDay = TODAY;
 
 /* 달력 저장 키
-   journal:<날짜>       텃밭 일지 {checks:[], memo}            — ‘한 일’
+   journal:<날짜>       텃밭 일지 {checks:[], memo, logs:[]}   — ‘한 일’
+                        logs = 텃밭 일지 화면 기록 {id,time,crop,kind,memo,photos}
    todo:<날짜>:<id>     달력에서 직접 적은 ‘할 일’ {id,title,at}
    todoedit:<id>:<key>  자동 일정 이름 바꾸기 {title}
    todohide:<id>:<key>  자동 일정 빼기 '1'                     — scheduleOf가 걸러 낸다 */
@@ -6139,7 +6262,8 @@ function journalsInMonth(y, m){
     let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch(e){}
     const checks = v && Array.isArray(v.checks) ? v.checks : [];
     const memo = v && v.memo ? String(v.memo).trim() : '';
-    if (checks.length || memo) out[k.slice(8)] = true;
+    const logs = v && Array.isArray(v.logs) ? v.logs : [];
+    if (checks.length || memo || logs.length) out[k.slice(8)] = true;
   }
   return out;
 }
@@ -6249,9 +6373,22 @@ function dayDoneHtml(){
   const j = journalOf(selectedDay);
   const checks = j && Array.isArray(j.checks) ? j.checks : [];
   const memo = j && j.memo ? String(j.memo).trim() : '';
-  const has = !!(checks.length || memo);
+  const logs = j && Array.isArray(j.logs) ? j.logs.slice() : [];
+  const has = !!(checks.length || memo || logs.length);
   let h = '';
-  if (has){
+  /* 텃밭 일지 화면에서 사진·메모로 남긴 기록 — 종류 배지 + 작물 + 시간 + 메모 */
+  if (logs.length){
+    h += '<div class="card jcard">' +
+      logs.sort((a, b) => String(b.time || '').localeCompare(String(a.time || ''))).map(l =>
+        '<div class="jlr"><span class="jbadge ' + (J_KIND_LABEL[l.kind] ? l.kind : 'memo') + '">' +
+          (J_KIND_LABEL[l.kind] || '메모') + '</span>' +
+        '<span class="jlrt"><b>' + esc(l.crop || '텃밭') + '</b>' +
+          (jTimeText(l.time) ? ' · ' + jTimeText(l.time) : '') + '</span>' +
+        (l.memo ? '<span class="jlrm">' + esc(l.memo) + '</span>' : '') +
+        '</div>').join('') +
+      '<div class="dact"><button data-jopen="' + selectedDay + '">📔 텃밭 일지에서 보기</button></div></div>';
+  }
+  if (checks.length || memo){
     h += '<div class="card jcard">'+
       (checks.length ? '<div class="jc">'+checks.map(c=>'<span class="jtag">'+esc(c)+'</span>').join('')+'</div>' : '')+
       (memo ? '<div class="jm">'+esc(memo)+'</div>' : '')+
@@ -6259,7 +6396,7 @@ function dayDoneHtml(){
         '<button data-jedit="1">✏️ 고치기</button>'+
         '<button class="warn" data-jdel="1">🗑 지우기</button>'+
       '</div></div>';
-  } else {
+  } else if (!logs.length) {
     h += '<div class="empty">아직 남긴 일지가 없어요.<br>이 날 한 일을 적어 두면 일지에 쌓여요.</div>';
   }
   if (!has) h += '<button class="addbtn" data-jadd="1">✏️ 이 날 한 일 적기</button>';
@@ -6857,6 +6994,329 @@ function renderJournal(){
   if (btn) btn.textContent = journalOf(TODAY) ? '오늘 일지 고치기' : '오늘 일지 남기기';
 }
 
+
+/* ---- 텃밭 일지 (전용 화면) ------------------------------------------------
+   달력의 ‘한 일’과 같은 저장 키를 함께 쓴다.
+   journal:<날짜> = {checks:[], memo, logs:[{id,time,crop,kind,memo,photos}]}
+   - logs   : 이 화면에서 남긴 기록(사진·시간·작물·작업)
+   - checks : 예전부터 달력에서 눌러 남기던 ‘한 일’ — 그대로 카드로 보여 주고,
+              고칠 때는 달력 일지 화면(#journalSheet)을 연다. */
+const J_KIND_LABEL = {water:'물 주기', fert:'비료 주기', work:'손질', med:'약 치기', harv:'수확', memo:'메모'};
+const J_KIND_EMOJI = {water:'💧', fert:'🌾', work:'🌿', med:'🧴', harv:'🧺', memo:'📝'};
+const J_CHECK_KIND = {'물주기':'water','웃거름':'fert','김매기':'work','약치기':'med','수확':'harv','기타':'memo'};
+let jpMonth = 'all';
+let jpCrop = 'all';
+let jDraft = null;
+
+function jTimeText(t){
+  const m = String(t || '').match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return '';
+  const h = Number(m[1]);
+  let hh = h % 12; if (hh === 0) hh = 12;
+  return (h < 12 ? '오전 ' : '오후 ') + hh + ':' + m[2];
+}
+function nowTime(){ const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function jDateText(d){
+  const dd = parse(d);
+  return (dd.getMonth()+1) + '월 ' + dd.getDate() + '일 ' + DOW[dd.getDay()] + '요일' + (d === TODAY ? ' · 오늘' : '');
+}
+function monthText(ym){ return ym.slice(0,4) + '년 ' + Number(ym.slice(5,7)) + '월'; }
+function journalDates(){
+  const out = [];
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.indexOf('journal:') === 0){
+      const d = k.slice(8);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.push(d);
+    }
+  }
+  return out.sort().reverse();
+}
+/* 화면에 그릴 카드 전부 — 새 기록(logs) + 예전 ‘한 일’(checks)·메모 */
+function journalCards(){
+  const out = [];
+  journalDates().forEach(d => {
+    const j = journalOf(d); if (!j) return;
+    const logs = Array.isArray(j.logs) ? j.logs : [];
+    logs.forEach(l => {
+      if (!l || !l.id) return;
+      out.push({date:d, id:String(l.id), time:String(l.time || ''), crop:String(l.crop || '텃밭'),
+        kind:J_KIND_LABEL[l.kind] ? l.kind : 'memo', memo:String(l.memo || ''),
+        photos:Array.isArray(l.photos) ? l.photos : [], legacy:false});
+    });
+    const checks = Array.isArray(j.checks) ? j.checks : [];
+    const memo = String(j.memo || '').trim();
+    checks.forEach((c, i) => out.push({date:d, id:'', time:'', crop:'텃밭',
+      kind:J_CHECK_KIND[c] || 'memo', memo:i === 0 ? memo : '', photos:[], legacy:true}));
+    if (!checks.length && memo) out.push({date:d, id:'', time:'', crop:'텃밭',
+      kind:'memo', memo, photos:[], legacy:true});
+  });
+  return out.sort((a, b) => {
+    if (a.date !== b.date) return String(b.date).localeCompare(String(a.date));
+    const t = String(b.time || '').localeCompare(String(a.time || ''));
+    if (t) return t;
+    return (a.legacy ? 1 : 0) - (b.legacy ? 1 : 0);
+  });
+}
+/* 작물 필터 목록 — 심은 작물 → 일지에만 나온 작물 → 텃밭(예전 기록) */
+function jCropList(){
+  const out = [], seen = {};
+  const push = n => {
+    n = String(n || '').trim();
+    if (!n || seen[n]) return;
+    seen[n] = 1; out.push(n);
+  };
+  loadEntries().forEach(e => push(e.crop));
+  const cards = journalCards();
+  cards.forEach(c => { if (!c.legacy) push(c.crop); });
+  if (cards.some(c => c.legacy)) push('텃밭');
+  return out;
+}
+function jThumbOf(it){
+  if (it.photos && it.photos.length) return it.photos[0];
+  if (it.crop && CROP_PHOTO[it.crop]) return cropPhoto(it.crop);
+  return './assets/my-garden-banner.webp';
+}
+function jCardHtml(it){
+  const label = J_KIND_LABEL[it.kind] || '메모';
+  const time = jTimeText(it.time);
+  const meta = [];
+  meta.push(it.photos.length ? '사진 ' + it.photos.length + '장' : '사진 없음');
+  meta.push(it.memo ? '메모 있음' : '메모 없음');
+  const act = it.legacy
+    ? '<button type="button" data-jlegacy="' + it.date + '">✏️ 고치기</button>'
+    : '<button type="button" data-jlogedit="' + it.date + '|' + esc(it.id) + '">✏️ 고치기</button>' +
+      '<button type="button" class="warn" data-jlogdel="' + it.date + '|' + esc(it.id) + '">🗑 지우기</button>';
+  return '<div class="jdcard">' +
+    '<div class="jdtop"><b class="jdd">' + esc(jDateText(it.date)) + '</b>' +
+      '<span class="jbadge ' + it.kind + '">' + label + '</span></div>' +
+    '<div class="jdmid">' +
+      '<img class="jthumb" src="' + jThumbOf(it) + '" alt="' + esc((it.crop === '텃밭' ? '텃밭' : it.crop) + ' 사진') + '" loading="lazy">' +
+      '<div class="jdcol">' +
+        '<div class="jdcrop">' + esc(it.crop || '텃밭') + '</div>' +
+        (time ? '<div class="jdtime">' + time + '</div>' : '') +
+        (it.memo ? '<div class="jdmemo">' + esc(it.memo) + '</div>' : '') +
+        '<div class="jdmeta">' + (it.legacy ? '달력에 남긴 ‘' + label + '’ 기록' : meta.join(' · ')) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="jdact">' + act + '</div>' +
+  '</div>';
+}
+function renderJournalPage(){
+  const box = $('#jList');
+  if (!box) return;
+  const cards = journalCards();
+  const months = [];
+  cards.forEach(c => { const m = c.date.slice(0, 7); if (months.indexOf(m) === -1) months.push(m); });
+  months.sort().reverse();
+  const crops = jCropList();
+  if (jpMonth !== 'all' && months.indexOf(jpMonth) === -1) jpMonth = 'all';
+  if (jpCrop !== 'all' && crops.indexOf(jpCrop) === -1) jpCrop = 'all';
+  $('#jMonths').innerHTML = ['all'].concat(months).map(m =>
+    '<button type="button" class="jfchip' + (jpMonth === m ? ' on' : '') + '" data-jmonth="' + m + '">' +
+    (m === 'all' ? '전체' : monthText(m)) + '</button>').join('');
+  $('#jCrops').innerHTML = ['all'].concat(crops).map(c =>
+    '<button type="button" class="jfchip' + (jpCrop === c ? ' on' : '') + '" data-jcrop="' + esc(c) + '">' +
+    (c === 'all' ? '전체 작물' : esc(c)) + '</button>').join('');
+  const list = cards.filter(c => (jpMonth === 'all' || c.date.slice(0, 7) === jpMonth) &&
+                                 (jpCrop === 'all' || c.crop === jpCrop));
+  const cnt = $('#jCount');
+  if (cnt) cnt.textContent = list.length
+    ? (jpMonth === 'all' && jpCrop === 'all' ? '모두 ' : '고른 조건 ') + list.length + '개의 기록'
+    : '';
+  box.innerHTML = list.length ? list.map(jCardHtml).join('')
+    : '<div class="empty">' + (cards.length
+        ? '고른 조건에 맞는 일지가 없어요.<br>위의 월·작물을 ‘전체’로 바꿔 보세요.'
+        : '아직 텃밭 일지가 없어요.<br>사진 한 장과 한 줄 메모로 오늘을 남겨 보세요.') + '</div>';
+}
+function openJournalPage(month, crop){
+  if (typeof month === 'string' && month) jpMonth = month;
+  if (typeof crop === 'string' && crop) jpCrop = crop;
+  renderJournalPage();
+  showSheet('#journalPage');
+}
+function backToJournal(){ renderJournalPage(); showSheet('#journalPage'); }
+function jDefaultCrop(){
+  const crops = jCropList().filter(c => c !== '텃밭');
+  return crops.length ? crops[0] : '텃밭';
+}
+function jCropOptions(sel){
+  const list = jCropList();
+  const crops = list.length ? list.slice() : ['텃밭'];
+  if (sel && crops.indexOf(sel) === -1) crops.unshift(sel);
+  $('#jCropSel').innerHTML = crops.map(c =>
+    '<option value="' + esc(c) + '"' + (c === sel ? ' selected' : '') + '>' +
+    esc(c === '텃밭' ? '텃밭 전체' : c) + '</option>').join('');
+}
+function renderJKindChips(){
+  const box = $('#jKinds');
+  if (!box) return;
+  box.innerHTML = Object.keys(J_KIND_LABEL).map(k =>
+    '<button type="button" class="' + (jDraft && jDraft.kind === k ? 'on' : '') + '" data-jkind="' + k + '">' +
+    J_KIND_EMOJI[k] + ' ' + J_KIND_LABEL[k] + '</button>').join('');
+}
+function renderJPhotoThumbs(){
+  const box = $('#jThumbs');
+  if (!box) return;
+  const photos = jDraft && jDraft.photos ? jDraft.photos : [];
+  box.innerHTML = photos.map((src, i) =>
+    '<div class="jthumb-edit"><img src="' + src + '" alt="일지 사진 ' + (i + 1) + '">' +
+    '<button type="button" data-jrmphoto="' + i + '" aria-label="사진 빼기">✕</button></div>').join('');
+  const pick = $('#jPhotoPick');
+  if (pick) pick.textContent = photos.length
+    ? '📷 사진 더 넣기 (' + photos.length + '/3)'
+    : '📷 사진 찍기 · 앨범에서 고르기';
+}
+function openJEdit(date, id){
+  const d = date || TODAY;
+  jDraft = {id:'', origDate:'', date:d, time:nowTime(), crop:'', kind:'water', memo:'', photos:[]};
+  if (id){
+    const j = journalOf(d);
+    const rec = j && Array.isArray(j.logs) ? j.logs.find(l => l && String(l.id) === String(id)) : null;
+    if (rec){
+      jDraft = {id:String(rec.id), origDate:d, date:d, time:rec.time || nowTime(),
+        crop:rec.crop || '', kind:J_KIND_LABEL[rec.kind] ? rec.kind : 'memo',
+        memo:String(rec.memo || ''), photos:Array.isArray(rec.photos) ? rec.photos.slice() : []};
+    }
+  }
+  if (!jDraft.crop) jDraft.crop = jDefaultCrop();
+  const title = $('#jEditTitle'); if (title) title.textContent = id ? '일지 고치기' : '일지 남기기';
+  const hint = $('#jEditHint'); if (hint) hint.textContent = id
+    ? '남긴 일지를 고치거나 사진을 바꿀 수 있어요.'
+    : '오늘 텃밭에서 한 일을 남겨 보세요. 사진과 메모 중 하나는 있어야 해요.';
+  const msg = $('#jEditMsg'); if (msg){ msg.hidden = true; msg.textContent = ''; }
+  $('#jDate').value = jDraft.date;
+  $('#jTime').value = jDraft.time;
+  $('#jMemo').value = jDraft.memo;
+  jCropOptions(jDraft.crop);
+  $('#jDelete').hidden = !(jDraft.id && jDraft.origDate);
+  renderJKindChips();
+  renderJPhotoThumbs();
+  showSheet('#jEditPage');
+}
+/* 사진은 휴대폰 안에서 줄여(긴 변 720px · JPEG) DataURL로 저장한다 */
+function jAddPhotos(files){
+  if (!jDraft) return;
+  const list = Array.prototype.slice.call(files || []);
+  if (!list.length) return;
+  const room = 3 - jDraft.photos.length;
+  if (room <= 0){ toast('사진은 한 일지에 3장까지 넣을 수 있어요'); return; }
+  const take = list.slice(0, room);
+  if (list.length > room) toast('사진은 3장까지만 넣을 수 있어요');
+  const msg = $('#jEditMsg');
+  let left = take.length;
+  const done = () => { left--; if (left <= 0) renderJPhotoThumbs(); };
+  take.forEach(f => {
+    if (!/^image\//i.test(f.type || '')){ if (msg){ msg.hidden = false; msg.textContent = '사진 파일만 넣을 수 있어요.'; } done(); return; }
+    if (f.size > 12 * 1024 * 1024){ if (msg){ msg.hidden = false; msg.textContent = '사진이 너무 커요(12MB 넘음). 조금 작은 사진으로 해 주세요.'; } done(); return; }
+    const fr = new FileReader();
+    fr.onerror = done;
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = done;
+      im.onload = () => {
+        const max = 720;
+        const sc = Math.min(1, max / Math.max(im.width || 1, im.height || 1));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round((im.width || max) * sc));
+        cv.height = Math.max(1, Math.round((im.height || max) * sc));
+        let data = '';
+        try { cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+              data = cv.toDataURL('image/jpeg', 0.7); } catch (e) { data = ''; }
+        if (data && jDraft && jDraft.photos.length < 3) jDraft.photos.push(data);
+        done();
+      };
+      im.src = String(fr.result);
+    };
+    fr.readAsDataURL(f);
+  });
+}
+function removeJLog(date, id){
+  const j = journalOf(date); if (!j) return;
+  const logs = (Array.isArray(j.logs) ? j.logs : []).filter(l => l && String(l.id) !== String(id));
+  const checks = Array.isArray(j.checks) ? j.checks : [];
+  if (!logs.length && !checks.length && !String(j.memo || '').trim()) localStorage.removeItem('journal:' + date);
+  else localStorage.setItem('journal:' + date, JSON.stringify(Object.assign({}, j,
+    {checks, memo:String(j.memo || ''), logs})));
+}
+function deleteJLog(date, id){
+  removeJLog(date, id);
+  jDraft = null;
+  toast('일지를 지웠어요');
+  renderAll();
+  backToJournal();
+}
+function saveJLog(){
+  if (!jDraft) return;
+  const msg = $('#jEditMsg');
+  const showMsg = t => { if (msg){ msg.hidden = false; msg.textContent = t; } };
+  const date = $('#jDate').value || TODAY;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ showMsg('날짜를 골라 주세요.'); return; }
+  const time = $('#jTime').value || nowTime();
+  const crop = $('#jCropSel').value || '텃밭';
+  const memo = ($('#jMemo').value || '').trim();
+  if (!memo && !jDraft.photos.length){ showMsg('한 줄 메모나 사진 중 하나는 남겨 주세요.'); return; }
+  const rec = {id:jDraft.id || String(Date.now()), time, crop, kind:jDraft.kind, memo,
+    photos:jDraft.photos.slice()};
+  try {
+    if (jDraft.origDate && jDraft.origDate !== date) removeJLog(jDraft.origDate, rec.id);
+    const j = journalOf(date) || {};
+    const logs = Array.isArray(j.logs) ? j.logs.slice() : [];
+    const i = logs.findIndex(l => l && String(l.id) === String(rec.id));
+    if (i >= 0) logs[i] = rec; else logs.push(rec);
+    localStorage.setItem('journal:' + date, JSON.stringify(Object.assign({}, j,
+      {checks:Array.isArray(j.checks) ? j.checks : [], memo:String(j.memo || ''), logs})));
+  } catch (err) {
+    showMsg('저장 공간이 부족해 사진을 저장하지 못했어요. 사진을 줄이거나 지난 일지를 정리해 주세요.');
+    return;
+  }
+  jDraft = null;
+  toast(dayLabel(date) + ' 일지를 저장했어요');
+  renderAll();
+  backToJournal();
+}
+
+document.addEventListener('click', ev => {
+  const jm = ev.target.closest('[data-jmonth]');
+  if (jm){ jpMonth = jm.dataset.jmonth; renderJournalPage(); return; }
+  const jc = ev.target.closest('[data-jcrop]');
+  if (jc){ jpCrop = jc.dataset.jcrop; renderJournalPage(); return; }
+  const jo = ev.target.closest('[data-jopen]');
+  if (jo){ openJournalPage(jo.dataset.jopen.slice(0, 7), 'all'); return; }
+  const je = ev.target.closest('[data-jlogedit]');
+  if (je){ const p = je.dataset.jlogedit.split('|'); openJEdit(p[0], p[1]); return; }
+  const jl = ev.target.closest('[data-jlegacy]');
+  if (jl){ openJournal(jl.dataset.jlegacy); return; }
+  const jd = ev.target.closest('[data-jlogdel]');
+  if (jd){
+    const p = jd.dataset.jlogdel.split('|');
+    if (jd.dataset.ask !== '1'){
+      jd.dataset.ask = '1'; jd.classList.add('confirm'); jd.textContent = '정말 지울까요?';
+      setTimeout(() => { if (jd.isConnected){ jd.dataset.ask = ''; jd.classList.remove('confirm'); jd.textContent = '🗑 지우기'; } }, 4000);
+      return;
+    }
+    deleteJLog(p[0], p[1]); return;
+  }
+  const jk = ev.target.closest('[data-jkind]');
+  if (jk && jDraft){ jDraft.kind = jk.dataset.jkind; renderJKindChips(); return; }
+  const jr = ev.target.closest('[data-jrmphoto]');
+  if (jr && jDraft){ jDraft.photos.splice(Number(jr.dataset.jrmphoto), 1); renderJPhotoThumbs(); return; }
+});
+if ($('#openJournalPage')) $('#openJournalPage').addEventListener('click', () => openJournalPage('all', 'all'));
+if ($('#closeJournalPage')) $('#closeJournalPage').addEventListener('click', closeSheet);
+if ($('#jAddBtn')) $('#jAddBtn').addEventListener('click', () => openJEdit(TODAY, ''));
+if ($('#jEditBack')) $('#jEditBack').addEventListener('click', backToJournal);
+if ($('#jPhotoPick')) $('#jPhotoPick').addEventListener('click', () => $('#jPhotoInput').click());
+if ($('#jPhotoInput')) $('#jPhotoInput').addEventListener('change', ev => { jAddPhotos(ev.target.files); ev.target.value = ''; });
+if ($('#jSave')) $('#jSave').addEventListener('click', saveJLog);
+if ($('#jDelete')) $('#jDelete').addEventListener('click', () => {
+  if (!jDraft || !jDraft.id || !jDraft.origDate) return;
+  askTwice($('#jDelete'), () => {
+    const d = jDraft.origDate, id = jDraft.id;
+    deleteJLog(d, id);
+  });
+});
+
 /* ---- 달력 할 일 적기·고치기 ---- */
 let todoTarget = null;      /* {date, id?} 내가 적은 할 일 / {date, entryId, key, orig?} 자동 일정 이름 고치기 */
 function todoTitleOf(t){
@@ -6970,10 +7430,10 @@ function saveFinishNow(){
   toast(withJosa(e.crop, '을', '를') + ' 수확 끝냄으로 정리했어요');
 }
 
-function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJournal(); renderBundleList(); }
+function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJournal(); renderBundleList(); renderJournalPage(); }
 
 /* ---- 시트 열고 닫기 ---- */
-const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#backupSheet','#photoSheet','#harvestLogPage','#hlSheet'];
+const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#backupSheet','#photoSheet','#harvestLogPage','#hlSheet','#journalPage','#jEditPage'];
 function closeSheet(){
   SHEETS.forEach(s => { const el = $(s); if (el) el.classList.remove('show'); });
   document.body.classList.remove('locked');
@@ -7499,16 +7959,23 @@ $('#saveHarvest').addEventListener('click', () => {
 $('#saveJournal').addEventListener('click', () => {
   const memo = $('#jmemo').value.trim();
   if (!jChecks.length && !memo){ $('#jhint').textContent = '한 가지는 골라 주세요 (아니면 메모를 적어 주세요).'; return; }
-  localStorage.setItem('journal:'+jDate, JSON.stringify({checks:jChecks, memo}));
+  /* 텃밭 일지 화면에서 남긴 기록(logs)은 그대로 두고 ‘한 일’만 고친다 */
+  const cur = journalOf(jDate) || {};
+  localStorage.setItem('journal:'+jDate, JSON.stringify({checks:jChecks, memo,
+    logs: Array.isArray(cur.logs) ? cur.logs : []}));
   closeSheet();
-  renderJournal(); renderCal();
+  renderJournal(); renderCal(); renderJournalPage();
   toast(dayLabel(jDate) + ' 일지를 저장했어요');
 });
 $('#delJournal').addEventListener('click', () => {
   askTwice($('#delJournal'), () => {
-    localStorage.removeItem('journal:'+jDate);
+    /* 사진 일지가 남아 있으면 그것은 지우지 않고 ‘한 일’만 비운다 */
+    const cur = journalOf(jDate) || {};
+    const logs = Array.isArray(cur.logs) ? cur.logs : [];
+    if (logs.length) localStorage.setItem('journal:'+jDate, JSON.stringify({checks:[], memo:'', logs}));
+    else localStorage.removeItem('journal:'+jDate);
     closeSheet();
-    renderJournal(); renderCal();
+    renderJournal(); renderCal(); renderJournalPage();
     toast(dayLabel(jDate) + ' 일지를 지웠어요');
   });
 });
