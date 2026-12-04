@@ -8191,16 +8191,30 @@ function isIosDevice(){
   if (/iPhone|iPad|iPod/.test(ua)) return true;
   return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;   /* 아이패드 사파리 */
 }
+/* 안드로이드 앱(웹뷰)도 브라우저 알림을 쓸 수 없다 — 앱에서는 캘린더(.ics) 안내만 남긴다. */
+function isAppShell(){
+  try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+  catch (e) { return false; }
+}
 function renderAlarmPlatform(){
+  const app = isAppShell();
   const ios = isIosDevice();
+  const limited = ios || app;
   const block = $('#notifBlock');
-  if (block) block.hidden = ios;
+  if (block) block.hidden = limited;
   const iosNote = $('#notifIos');
-  if (iosNote) iosNote.hidden = !ios;
+  if (iosNote){
+    iosNote.hidden = !limited;
+    iosNote.textContent = app
+      ? '앱에서는 브라우저 알림을 쓰지 않아요 — 위의 「📅 폰 캘린더에 일정 넣기」로 캘린더에 넣어 주세요.'
+      : '아이폰 사파리는 브라우저 알림을 지원하지 않아요 — 위의 「📅 폰 캘린더에 일정 넣기」로 캘린더에 넣어 주세요.';
+  }
   const hint = $('#alarmTopHint');
-  if (hint) hint.textContent = ios
-    ? '필요한 날에만 알려드려요. 아래 「폰 캘린더에 일정 넣기」로 아이폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
-    : '필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.';
+  if (hint) hint.textContent = app
+    ? '필요한 날에만 알려드려요. 아래 「폰 캘린더에 일정 넣기」로 폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
+    : (ios
+      ? '필요한 날에만 알려드려요. 아래 「폰 캘린더에 일정 넣기」로 아이폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
+      : '필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.');
 }
 function openAlarm(){
   alarmDraft = {enabled:alarm.enabled, kinds:alarm.kinds.slice(),
