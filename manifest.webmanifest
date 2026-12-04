@@ -1,0 +1,16 @@
+{
+  "name": "내모종 — 텃밭 달력",
+  "short_name": "내모종",
+  "description": "심은 작물의 물·약·수확 일정을 챙겨 주는 텃밭 달력",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#2F7A46",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F7A46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>내모종</title>
 <style>
   :root{
@@ -653,6 +656,41 @@
     word-break:keep-all}
   .sechead2{margin:18px 0 8px;font-family:Jua,system-ui;font-size:20px;color:#8A7E63;line-height:1.3}
   .custom-open{margin-top:12px}
+
+  /* ---- 내 기록 백업·복구 ---- */
+  .bkcount{margin:2px 0 12px;padding:12px 14px;border-radius:16px;background:#EDF4EA;color:#2F5A3E;
+    font-size:19px;font-weight:700;line-height:1.45;word-break:keep-all}
+  .bkpick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;
+    margin:10px 0;border:2px dashed #CBE2CE;border-radius:18px;background:#fff;color:#2F5A3E;
+    font-family:Pretendard,system-ui;font-size:20px;font-weight:800;cursor:pointer;text-align:center;
+    padding:10px 16px;word-break:keep-all}
+  .bkpick:active{background:var(--green-soft)}
+  .bkfile{margin:8px 0 12px;padding:10px 14px;border-radius:14px;background:#F7F3E8;color:#5C6B57;
+    font-size:17px;line-height:1.45;word-break:keep-all}
+
+  /* ---- 사진으로 병해충 진단 ---- */
+  .phbox{margin:12px 0 4px;border:2px solid #D9E4D2;border-radius:18px;overflow:hidden;background:#101A12}
+  .phbox img{display:block;width:100%;max-height:46vh;object-fit:contain}
+  .phnone{margin:12px 0;padding:14px 16px;border-radius:16px;background:#F7F3E8;color:#6B7F6E;
+    font-size:17px;line-height:1.5;word-break:keep-all}
+  .phchips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .phchip{display:flex;align-items:center;gap:8px;min-height:64px;padding:10px 12px;border:2px solid #E4DCC8;
+    border-radius:16px;background:#fff;font-family:Pretendard,system-ui;font-size:18px;font-weight:700;
+    color:#5C6B57;text-align:left;line-height:1.3;word-break:keep-all}
+  .phchip.on{border-color:#2F7A46;background:#EDF4EA;color:#1F6B3C}
+  .phchip .pe{flex:none;font-size:24px;line-height:1}
+  .phfile{font-size:15px;color:#93A08E;margin-top:6px;word-break:break-all}
+  /* ---- 처음 화면 안내 ---- */
+  .onboard{margin:0 0 16px;padding:18px 18px 16px;border-radius:24px;background:#fff;border:2px solid #D7E7D2;
+    text-align:center;box-shadow:0 4px 16px rgba(60,70,50,.06)}
+  .onboard[hidden]{display:none}
+  .onboard .ob-emoji{font-size:44px;line-height:1}
+  .onboard .ob-h{font-family:Jua,system-ui;font-size:24px;color:var(--green-dark);margin-top:8px;line-height:1.3}
+  .onboard .ob-s{font-size:18px;color:#5C6B57;line-height:1.5;margin:6px 0 14px;word-break:keep-all}
+  .onboard .ob-loc{display:block;width:100%;min-height:56px;margin-top:10px;padding:10px 14px;
+    border:2px dashed #CBE2CE;border-radius:16px;background:#fff;color:#2F5A3E;
+    font-family:Pretendard,system-ui;font-size:18px;font-weight:800;word-break:keep-all}
+  .onboard .ob-loc:active{background:var(--green-soft)}
 </style>
 </head>
 <body>
@@ -680,6 +718,15 @@
       <div class="wx-sub" id="wxSub"></div>
       <div class="wx-attr" id="wxAttr"></div>
       <button class="wx-retry" id="wxRetry" type="button" hidden>다시 시도</button>
+    </div>
+
+    <!-- 처음 온 사람·심은 작물이 없을 때 -->
+    <div class="onboard" id="onboard" hidden>
+      <div class="ob-emoji" aria-hidden="true">🌱</div>
+      <div class="ob-h">심은 작물이 아직 없어요</div>
+      <div class="ob-s">키우는 작물을 고르면 물·약·수확 일정을 챙겨드려요. 아래 버튼으로 첫 작물을 심어 보세요.</div>
+      <button class="bigbtn" id="onboardPlant" type="button">🌱 첫 작물 심기</button>
+      <button class="ob-loc" id="onboardLoc" type="button">📍 현재 위치로 지역 맞추기</button>
     </div>
 
     <button class="alarm-entry" id="openAlarm" type="button" aria-label="알림 설정 열기">
@@ -718,6 +765,7 @@
       <div style="font-family:Jua,system-ui;font-size:22px;color:var(--green-dark)">🩺 잎이 이상하거나 벌레가 보여요?</div>
       <div style="font-size:18px;color:#5C6B57;line-height:1.45;margin-top:4px;word-break:keep-all">증상을 누르면 원인과 대처법을 바로 알려 드려요.</div>
       <button class="bigbtn ghost" id="goPest" style="margin-top:12px">병해충 도움 받기</button>
+      <button class="bigbtn ghost" id="openPhoto" type="button" style="margin-top:10px">📷 사진으로 병해충 진단</button>
     </div>
 
     <h2 class="sec-title">📔 텃밭 일지</h2>
@@ -735,7 +783,8 @@
     <div id="listGarden"></div>
     <div id="gardenDone"></div>
     <div id="hiddenBox"></div>
-    <p class="footnote">일정은 농촌진흥청 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
+    <button class="bigbtn ghost" id="openBackup" type="button" style="margin:18px 0 4px">💾 내 기록 백업·복구</button>
+    <p class="footnote">일정은 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이에요. 품종과 날씨·지역에 따라 달라질 수 있어요.</p>
   </section>
 
   <!-- 도감 · 병해충 -->
@@ -759,7 +808,7 @@
       <div class="chips" id="guideChips"></div>
       <p class="footnote" style="margin:0 0 10px">작물을 누르면 난이도·심는 시기·물 주기·주의점이 자세히 나와요.</p>
       <div id="guideList"></div>
-      <p class="footnote">난이도와 재배 기간은 주말농장 초보 기준이에요. 심는 시기는 농촌진흥청 자료의 평균값이고, 그해 날씨에 따라 달라질 수 있어요.</p>
+      <p class="footnote">난이도와 재배 기간은 주말농장 초보 기준이에요. 심는 시기는 농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료의 평균값이고, 그해 날씨에 따라 달라질 수 있어요.</p>
     </div>
 
     <!-- 병해충 -->
@@ -782,7 +831,7 @@
       <div id="pestCropWrap">
         <p class="footnote" style="margin:0 0 12px">작물을 누르면 병해충 목록이 열려요. 병 이름을 누르면 증상과 지금 할 일이 크게 나와요.</p>
         <div id="pestGroups"></div>
-        <p class="footnote">농촌진흥청·농사로 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>
+        <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>
       </div>
 
       <div id="pestSymWrap" hidden>
@@ -795,7 +844,8 @@
         <div id="pestResults"></div>
       </div>
 
-      <a class="voice" href="prompt:텃밭 작물에 문제가 생겼어요. 사진이랑 같이 봐 주세요 — ">📷 사진으로 물어보기</a>
+      <button class="bigbtn" id="openPhoto2" type="button">📷 사진 올려서 바로 진단하기</button>
+      <a class="voice" href="prompt:텃밭 작물에 문제가 생겼어요. 사진이랑 같이 봐 주세요 — ">💬 피클 앱에서 사진으로 물어보기</a>
       <p class="footnote">사진을 같이 보내면 동동이 잎·열매 상태를 보고 더 정확하게 알려 드려요.<br>약을 칠 때는 그 작물에 등록된 약만, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요.</p>
     </div>
   </section>
@@ -849,6 +899,8 @@
     <h2>지역 고르기</h2>
   </div>
   <p class="hint">전국 어디든 찾아서 고르면, 그 지역 날씨를 바로 보여 드려요.</p>
+  <button class="bigbtn ghost" id="locateBtn" type="button" style="margin:0 0 14px">📍 현재 위치로 지역 찾기</button>
+  <div class="warnbox" id="regionLocMsg" hidden></div>
   <div class="searchwrap">
     <div class="srch">
       <span class="srch-ic" aria-hidden="true">🔍</span>
@@ -1132,7 +1184,7 @@
   <div id="gdBody"></div>
   <div class="gd-foot">
     <a class="voice" id="gdPhoto" href="prompt:내모종 도감에서 본 작물 사진과 메모를 남기고 싶어요 — ">📷 사진·메모 남기기</a>
-    <div class="gd-src" id="gdSrc">농촌진흥청 농사로 자료를 참고했어요</div>
+    <div class="gd-src" id="gdSrc">출처: 농촌진흥청 농사로 (https://www.nongsaro.go.kr)</div>
     <button class="bigbtn ghost" id="gdCloseBottom">닫기</button>
   </div>
  </div>
@@ -1153,9 +1205,57 @@
     </div>
   </div>
   <div id="psBody"></div>
-  <a class="voice" href="prompt:텃밭 작물에 병해충이 생긴 것 같아요. 사진이랑 같이 봐 주세요 — ">📷 사진으로 물어보기</a>
+  <button class="bigbtn" id="openPhoto3" type="button">📷 사진 올려서 바로 진단하기</button>
+  <a class="voice" href="prompt:텃밭 작물에 병해충이 생긴 것 같아요. 사진이랑 같이 봐 주세요 — ">💬 피클 앱에서 사진으로 물어보기</a>
   <div class="det-foot">
     <button class="bigbtn ghost" id="psCloseBottom">닫기</button>
+  </div>
+ </div>
+</div>
+
+<!-- 내 기록 백업·복구 (전체 화면 페이지) -->
+<div class="page" id="backupSheet" role="dialog" aria-modal="true" aria-label="내 기록 백업·복구">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="closeBackup" type="button">← 뒤로</button>
+    <h2>💾 내 기록 백업·복구</h2>
+  </div>
+  <p class="hint">휴대폰을 바꾸거나 기록을 지우기 전에 백업 파일을 내려받아 두세요. 새 휴대폰에서 같은 주소를 열고 아래에서 백업 파일을 고르면 텃밭·일지·설정이 그대로 돌아와요.</p>
+  <div class="bkcount" id="backupCount"></div>
+  <button class="bigbtn" id="doBackup" type="button">📥 백업 파일 내려받기 (.json)</button>
+  <p class="hint" id="backupHint" style="margin-top:8px">파일 이름은 naemojong-backup-YYYY-MM-DD.json 이에요. 기록·일정·설정만 담기고 사진은 들어가지 않아요.</p>
+
+  <h3 class="set-sec">백업 파일로 되살리기</h3>
+  <label class="bkpick" for="restoreFile">📂 백업 파일 고르기 (.json)</label>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+  <div class="bkfile" id="restorePicked" hidden></div>
+  <button class="bigbtn ghost danger" id="doRestore" type="button" hidden>이 백업으로 되살리기</button>
+  <div class="warnbox" id="backupMsg" hidden></div>
+  <p class="footnote">되살리면 지금 이 휴대폰에 있는 기록 위에 덮어써요. 먼저 현재 기록을 백업해 두면 안전해요.</p>
+ </div>
+</div>
+
+<!-- 사진으로 병해충 진단 (전체 화면 페이지) -->
+<div class="page" id="photoSheet" role="dialog" aria-modal="true" aria-label="사진으로 병해충 진단">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="phClose" type="button">← 뒤로</button>
+    <h2>📷 사진으로 병해충 진단</h2>
+  </div>
+  <p class="hint">잎이나 열매를 찍어 올리고, 사진에서 보이는 증상을 눌러 주세요. 사진은 휴대폰 밖으로 올라가지 않고 이 화면에서만 보여요.</p>
+  <input type="file" id="phFile" accept="image/*" hidden>
+  <button class="bigbtn" id="phPick" type="button">📷 사진 찍기 / 앨범에서 고르기</button>
+  <div class="phbox" id="phBox" hidden><img id="phImg" alt="올린 사진 미리보기"></div>
+  <div class="phfile" id="phName" hidden></div>
+  <div class="phnone" id="phNoPhoto">사진을 올리면 위에 크게 보여 드려요. 사진 없이 증상만 골라도 돼요.</div>
+
+  <h3 class="set-sec">사진에서 보이는 건요?</h3>
+  <p class="hint" style="margin-top:0">여러 개를 눌러도 돼요. 고른 증상으로 22가지 병해충 중 후보를 찾아 드려요.</p>
+  <div class="phchips" id="phChips"></div>
+  <div id="phResult"></div>
+
+  <div class="det-foot" style="border-top:0;padding-top:0">
+    <a class="voice" id="phAsk" href="prompt:텃밭 작물에 병해충이 생긴 것 같아요. 사진이랑 같이 봐 주세요 — ">💬 피클 앱에서 사진으로 더 자세히 물어보기</a>
   </div>
  </div>
 </div>
@@ -1207,9 +1307,20 @@
     <button class="optbtn" type="button" data-alarm-hour="19">저녁 7시</button>
   </div>
 
+  <h3 class="set-sec">휴대폰 알림 (웹사이트에서도)</h3>
+  <p class="hint" style="margin-top:0">위에서 고른 시각·종류 그대로 휴대폰 자체 알람을 받을 수 있어요. 둘 중 편한 것을 쓰세요.</p>
+  <button class="setrow" type="button" id="icsBtn" aria-label="폰 캘린더에 일정 넣기">
+    <span class="se">📅</span><span class="sb">폰 캘린더에 일정 넣기<span class="ss">앞으로 60일 할 일을 .ics 파일로 받아 내 캘린더에 등록 — 등록하면 휴대폰 알람이 울려요</span></span><span class="ac">⬇</span>
+  </button>
+  <button class="setrow" type="button" id="notifBtn" aria-label="브라우저 알림 켜기">
+    <span class="se">🔔</span><span class="sb">브라우저 알림<span class="ss" id="notifState">눌러서 알림 권한을 허용해 주세요</span></span><span class="ac">›</span>
+  </button>
+  <button class="bigbtn ghost" id="notifTest" type="button" hidden style="margin-top:10px">오늘 할 일 알림 미리 받기</button>
+  <div class="warnbox" id="icsMsg" hidden></div>
+
   <div class="warnbox" id="alarmMsg" hidden></div>
   <button class="bigbtn" id="saveAlarm" style="margin-top:18px">저장</button>
-  <p class="footnote">알림은 채팅으로 와요. 앱을 열어 두지 않아도 괜찮아요.</p>
+  <p class="footnote">피클 앱에서는 위 설정대로 채팅 알림이 와요. 브라우저로 열었을 때는 위의 휴대폰 알림을 써 주세요.</p>
  </div>
 </div>
 
@@ -1967,6 +2078,9 @@ window.addEventListener('popstate', () => {
 function renderToday(){
   const {entries, weekend, week, harvest, overdue} = computeBuckets();
 
+  /* 처음 온 사람·심은 작물이 없을 때만 안내와 큰 심기 버튼을 보여 준다 */
+  const ob = $('#onboard');
+  if (ob) ob.hidden = entries.length > 0;
   $('#wkNum').textContent = weekend.length;
   const kinds = weekend.reduce((acc,x)=>{ acc[x.it.kind] = (acc[x.it.kind]||0)+1; return acc; }, {});
   const ktxt = ['water','med','work','fert','harv'].filter(k=>kinds[k]).map(k=>KIND_LABEL[k]+' '+kinds[k]).join(' · ');
@@ -3355,7 +3469,7 @@ function renderGuideDetail(name){
       h += '<div class="gd-est">≈ 추정값: ' + esc(d.est.join(' · ')) +
         ' — 공식 자료에 숫자가 없어 어림한 값이에요.</div>';
     }
-    $('#gdSrc').textContent = '농촌진흥청 농사로 자료를 참고했어요';
+    $('#gdSrc').textContent = '출처: 농촌진흥청 농사로 (https://www.nongsaro.go.kr)';
     $('#gdSrc').title = d.src.join(' / ');
   } else {
     h += '<div class="gd-sec"><h3>심는 시기</h3><div class="gd-zonebar">📍 ' + esc(gdZoneLabel()) + '</div>' +
@@ -3894,7 +4008,7 @@ function openPest(id){
     sec('✋ 지금 당장 할 일', p.now) +
     sec('🌱 내년에는 이렇게', p.prevent) +
     '<div class="pnote">약은 그 작물에 등록된 것만 쓰고, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요. 같은 약만 계속 쓰지 말고 번갈아 쓰면 약이 듣지 않는 벌레가 덜 생겨요.</div>' +
-    '<p class="footnote">농촌진흥청·농사로 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>';
+    '<p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>';
   showSheet('#pestSheet');
 }
 
@@ -4794,7 +4908,7 @@ function saveFinishNow(){
 function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJournal(); renderBundleList(); }
 
 /* ---- 시트 열고 닫기 ---- */
-const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet'];
+const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#backupSheet','#photoSheet'];
 function closeSheet(){
   SHEETS.forEach(s => { const el = $(s); if (el) el.classList.remove('show'); });
   document.body.classList.remove('locked');
@@ -5630,15 +5744,114 @@ function renderWeekendWx(w){
   note.textContent = w.note || '';
   note.className = 'wk-note' + (w.note_kind ? ' ' + w.note_kind : '');
 }
+/* ---- 서버 없이도 날씨: Open-Meteo 폴백 ------------------------------------
+   GitHub Pages 같이 api/weather 서버가 없는 곳에서는 브라우저가 Open-Meteo
+   무료 공개 API(키 없음·CORS 허용)를 직접 부른다. 돌려주는 모양은 api/weather 와
+   같게 맞춰 화면 코드·applyWxAdj() 는 그대로 움직인다. */
+const WMO = {
+  0:['clear','맑음','☀️'],           1:['mostly clear','대체로 맑음','🌤️'],
+  2:['partly cloudy','구름 조금','⛅'], 3:['overcast','흐림','☁️'],
+  45:['fog','안개','🌫️'],         48:['fog','안개','🌫️'],
+  51:['drizzle','약한 이슬비','🌦️'], 53:['drizzle','이슬비','🌦️'], 55:['drizzle','굵은 이슬비','🌦️'],
+  56:['drizzle','언 이슬비','🌧️'],   57:['drizzle','언 이슬비','🌧️'],
+  61:['rain','약한 비','🌧️'],       63:['rain','비','🌧️'],         65:['heavy rain','강한 비','🌧️'],
+  66:['rain','언 비','🌧️'],         67:['heavy rain','강한 언 비','🌧️'],
+  71:['snow','약한 눈','🌨️'],       73:['snow','눈','🌨️'],         75:['heavy snow','많은 눈','❄️'],
+  77:['snow','싸락눈','🌨️'],
+  80:['showers','약한 소나기','🌦️'], 81:['showers','소나기','🌧️'], 82:['heavy rain','강한 소나기','🌧️'],
+  85:['snow','소나기 눈','🌨️'],      86:['heavy snow','많은 소나기 눈','❄️'],
+  95:['thunderstorms','천둥번개','⛈️'], 96:['thunderstorms','천둥번개·우박','⛈️'],
+  99:['thunderstorms','천둥번개·우박','⛈️']
+};
+const WET_COND = ['rain','drizzle','showers','heavy rain','snow','heavy snow','thunderstorms'];
+function wmoOf(code){
+  const w = WMO[Math.round(Number(code))];
+  return w ? {condition:w[0], condition_ko:w[1], emoji:w[2]}
+           : {condition:'', condition_ko:'', emoji:'🌤️'};
+}
+function round1(n){ const v = Number(n); return isFinite(v) ? Math.round(v * 10) / 10 : null; }
+function wxDayBlock(date, code, hi, lo, precip, wind){
+  const w = wmoOf(code);
+  const p = (precip == null || precip === '' || isNaN(Number(precip))) ? null : Math.round(Number(precip));
+  return {date:date, high_c:round1(hi), low_c:round1(lo), precip:p,
+          condition:w.condition, condition_ko:w.condition_ko, emoji:w.emoji,
+          wind_kmh:round1(wind), day_precip:p};
+}
+function openMeteoWeekend(days){
+  const by = {};
+  days.forEach(d => { if (d && d.date) by[d.date] = d; });
+  const satd = by[WEEKEND.sat] || null, sund = by[WEEKEND.sun] || null;
+  const precips = [satd, sund].filter(Boolean).map(d => d.precip).filter(v => v != null);
+  const winds = [satd, sund].filter(Boolean).map(d => d.wind_kmh).filter(v => v != null);
+  let note, kind;
+  if (Math.max.apply(null, precips.length ? precips : [0]) >= 60){
+    note = '주말에 비 소식 · 약 치기는 비 그친 뒤에'; kind = 'rain';
+  } else if (Math.max.apply(null, winds.length ? winds : [0]) >= 14.4){
+    note = '주말에 바람이 세요 · 약 치기는 미루세요'; kind = 'wind';
+  } else {
+    note = '약 치기·수확 하기 좋은 주말이에요'; kind = 'good';
+  }
+  return {sat_date:WEEKEND.sat, sun_date:WEEKEND.sun, sat:satd, sun:sund, note:note, note_kind:kind};
+}
+function openMeteoPayload(r, j){
+  const cur = j.current || {}, dl = j.daily || {};
+  const times = Array.isArray(dl.time) ? dl.time : [];
+  const days = times.map((d, i) => wxDayBlock(d, (dl.weather_code || [])[i],
+      (dl.temperature_2m_max || [])[i], (dl.temperature_2m_min || [])[i],
+      (dl.precipitation_probability_max || [])[i], (dl.wind_speed_10m_max || [])[i]))
+    .filter(d => d.date);
+  const now = wmoOf(cur.weather_code);
+  const today = days[0] || {}, tomorrow = days[1] || {};
+  const rain = (today.precip == null ? 0 : today.precip);
+  const wind = (cur.wind_speed_10m == null ? (today.wind_kmh || 0) : Number(cur.wind_speed_10m));
+  let note, kind;
+  if (WET_COND.indexOf(now.condition) !== -1){ note = '지금 비가 와요 · 물주기는 쉬어요'; kind = 'rain'; }
+  else if (rain >= 60){ note = '오늘 비 예보 · 물주기 쉬어요'; kind = 'rain'; }
+  else if (wind >= 14.4){ note = '바람이 세요 · 약 치기는 미루세요'; kind = 'wind'; }
+  else { note = '물주기 좋은 날이에요'; kind = 'good'; }
+  return {
+    ok:true, region:'', place:'Open-Meteo ' + r.lat + ', ' + r.lon, updated:cur.time,
+    now:{temp_c:round1(cur.temperature_2m), feels_c:null, condition:now.condition,
+         condition_ko:now.condition_ko, emoji:now.emoji,
+         wind_kmh:round1(cur.wind_speed_10m), humidity:null},
+    today:today, tomorrow:tomorrow, note:note, note_kind:kind,
+    weekend:openMeteoWeekend(days),
+    /* applyWxAdj() 가 앞으로 8일을 평년값과 견줄 수 있게 날짜별 최고·최저만 넘긴다 */
+    days:days.map(d => ({date:d.date, high_c:d.high_c, low_c:d.low_c})),
+    attribution:'날씨 [Open-Meteo](https://open-meteo.com/) · CC BY 4.0',
+    source:'open-meteo'
+  };
+}
+async function fetchOpenMeteo(r){
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + r.lat + '&longitude=' + r.lon +
+    '&current=temperature_2m,weather_code,wind_speed_10m' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max' +
+    '&timezone=Asia%2FSeoul&forecast_days=9';
+  const res = await fetch(url, { cache:'no-store' });
+  if (!res.ok) throw new Error('open-meteo ' + res.status);
+  const j = await res.json();
+  if (!j || !j.current || !j.daily || !j.daily.time) throw new Error('open-meteo payload');
+  return openMeteoPayload(r, j);
+}
+
 async function loadWeather(showLoading){
   const seq = ++wxSeq;
   const r = region;
   if (showLoading) setWxNote('날씨를 불러오는 중이에요', '');
+  let j = null;
   try {
     /* 한글을 주소에 싣지 않는다 — 좌표(숫자)만 보낸다 */
     const res = await fetch('api/weather?lat=' + r.lat + '&lon=' + r.lon, { cache: 'no-store' });
-    const j = await res.json();
-    if (seq !== wxSeq) return;
+    if (res.ok){
+      try { const t = await res.json(); if (t && t.ok && t.now) j = t; } catch (e0) { j = null; }
+    }
+  } catch (e) { j = null; }
+  /* 서버(api/weather)가 없는 곳 — GitHub Pages — 에서는 브라우저가 Open-Meteo 를 직접 부른다 */
+  if (!j && seq === wxSeq){
+    try { j = await fetchOpenMeteo(r); } catch (e1) { j = null; }
+  }
+  if (seq !== wxSeq) return;
+  try {
     if (!j || !j.ok || !j.now) throw new Error('weather');
     wxDays = Array.isArray(j.days) ? j.days : [];
     applyWxAdj();            /* 새 날씨로 그해 보정을 다시 계산 */
@@ -5939,6 +6152,7 @@ function openAlarm(){
   alarmDraft = {enabled:alarm.enabled, kinds:alarm.kinds.slice(),
                 leadDays:alarm.leadDays, hour:alarm.hour};
   renderAlarmSettings();
+  renderNotifState();
   showSheet('#alarmSheet');
 }
 
@@ -5979,6 +6193,489 @@ $('#saveAlarm').addEventListener('click', () => {
   toast('알림 설정을 저장했어요');
 });
 
+/* ==== 내 기록 백업·복구 =====================================================
+   휴대폰을 바꾸거나 기록을 지울 때를 위해, 이 사이트가 localStorage 에 두는
+   내모종 데이터만 JSON 한 파일로 내려받고 다시 올려 되살린다.
+   사진·다른 사이트 데이터는 담기지 않는다. */
+const BACKUP_PREFIXES = ['entry:','done:','todohide:','todoedit:','journal:','customcrop:','harvest:','todo:'];
+const BACKUP_KEYS = ['지역','region','alarm:settings','season:settings','gardenSort'];
+let pendingRestore = null;
+
+function isBackupKey(k){
+  if (!k) return false;
+  if (BACKUP_KEYS.indexOf(k) !== -1) return true;
+  return BACKUP_PREFIXES.some(p => k.indexOf(p) === 0);
+}
+function collectBackup(){
+  const keys = {};
+  for (let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if (isBackupKey(k)) keys[k] = localStorage.getItem(k);
+  }
+  return keys;
+}
+function downloadFile(name, text, mime){
+  const blob = new Blob([text], {type: mime || 'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 4000);
+}
+function backupMsg(msg, kind){
+  const box = $('#backupMsg');
+  if (!box) return;
+  box.hidden = !msg;
+  box.textContent = msg || '';
+  box.style.background = kind === 'ok' ? '#EDF4EA' : '';
+  box.style.borderColor = kind === 'ok' ? '#8FB98F' : '';
+}
+function backupStats(){
+  const keys = collectBackup();
+  const names = Object.keys(keys);
+  return {keys:keys, total:names.length,
+          entries:names.filter(k => k.indexOf('entry:') === 0).length,
+          journals:names.filter(k => k.indexOf('journal:') === 0).length};
+}
+function renderBackupSheet(){
+  const st = backupStats();
+  $('#backupCount').textContent = st.entries
+    ? '지금 기록: 심은 작물 ' + st.entries + '가지 · 일지 ' + st.journals + '일 · 저장 항목 ' + st.total + '개'
+    : (st.total ? '지금 기록: 저장 항목 ' + st.total + '개 (아직 심은 작물은 없어요)'
+                : '지금은 백업할 기록이 없어요. 작물을 심고 일지를 남기면 함께 담겨요.');
+  $('#backupHint').textContent = '파일 이름: naemojong-backup-' + TODAY + '.json · 기록·일정·설정만 담기고 사진은 들어가지 않아요.';
+  pendingRestore = null;
+  $('#restorePicked').hidden = true;
+  const btn = $('#doRestore');
+  btn.hidden = true;
+  btn.classList.remove('confirm');
+  btn.textContent = '이 백업으로 되살리기';
+  $('#restoreFile').value = '';
+  backupMsg('');
+}
+function openBackup(){ renderBackupSheet(); showSheet('#backupSheet'); }
+function doBackup(){
+  const keys = collectBackup();
+  const payload = {app:'내모종', kind:'naemojong-backup', version:1,
+                   exportedAt:new Date().toISOString(), keys:keys};
+  downloadFile('naemojong-backup-' + TODAY + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  backupMsg('백업 파일을 내려받았어요 · ' + TODAY + ' · 항목 ' + Object.keys(keys).length + '개', 'ok');
+}
+function parseBackup(text){
+  let v = null;
+  try { v = JSON.parse(text); } catch (e) { throw new Error('json'); }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('shape');
+  const raw = (v.keys && typeof v.keys === 'object' && !Array.isArray(v.keys)) ? v.keys : v;
+  const out = {};
+  Object.keys(raw).forEach(k => {
+    const val = raw[k];
+    if (!isBackupKey(k)) return;
+    if (typeof val === 'string') out[k] = val;
+    else if (val && typeof val === 'object') out[k] = JSON.stringify(val);
+  });
+  if (!Object.keys(out).length) throw new Error('empty');
+  return out;
+}
+function backupErrorText(e){
+  const m = e && e.message;
+  if (m === 'json') return '이 파일은 JSON 이 아니라 열 수 없어요. 내모종에서 내려받은 naemojong-backup-....json 파일을 골라 주세요.';
+  if (m === 'empty') return '이 파일에는 내모종 기록이 없어요. 내모종에서 내려받은 백업 파일인지 확인해 주세요.';
+  return '백업 파일 모양이 달라서 읽지 못했어요. 내모종에서 내려받은 naemojong-backup-....json 파일을 골라 주세요.';
+}
+function applyBackupText(text){
+  let keys = null;
+  try { keys = parseBackup(text); } catch (e) { backupMsg(backupErrorText(e)); return; }
+  pendingRestore = keys;
+  const names = Object.keys(keys);
+  const ent = names.filter(k => k.indexOf('entry:') === 0).length;
+  $('#restorePicked').hidden = false;
+  $('#restorePicked').textContent = '고른 파일: 내모종 기록 ' + names.length + '항목 · 심은 작물 ' + ent + '가지';
+  const btn = $('#doRestore');
+  btn.hidden = false;
+  btn.classList.remove('confirm');
+  btn.textContent = '이 백업으로 되살리기';
+  backupMsg('아래 버튼을 누르면 지금 기록 위에 이 파일을 덮어써요.');
+}
+function readBackupFile(file){
+  const fr = new FileReader();
+  fr.onload = () => applyBackupText(String(fr.result || ''));
+  fr.onerror = () => backupMsg('파일을 읽지 못했어요. 다른 파일로 다시 해 보세요.');
+  fr.readAsText(file);
+}
+function doRestoreNow(){
+  const btn = $('#doRestore');
+  if (!pendingRestore){ backupMsg('먼저 백업 파일을 골라 주세요.'); return; }
+  if (!btn.classList.contains('confirm')){
+    btn.classList.add('confirm');
+    btn.textContent = '정말 되살릴까요? (한 번 더 누르세요)';
+    setTimeout(() => { if (btn.isConnected){ btn.classList.remove('confirm'); btn.textContent = '이 백업으로 되살리기'; } }, 4000);
+    return;
+  }
+  const kill = [];
+  for (let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if (isBackupKey(k)) kill.push(k);
+  }
+  kill.forEach(k => localStorage.removeItem(k));
+  Object.keys(pendingRestore).forEach(k => localStorage.setItem(k, pendingRestore[k]));
+  pendingRestore = null;
+  /* 저장값을 다시 읽어 화면 전체를 새로 그린다 */
+  region = toRegion(savedRegionText());
+  alarm = loadAlarm();
+  seasonCfg = loadSeason();
+  const gs = localStorage.getItem(GSORT_KEY);
+  if (gs) gardenSort = gs;
+  renderRegionName();
+  renderAlarmEntry();
+  renderSeasonEntry();
+  renderAll();
+  closeSheet();
+  loadWeather(false);
+  toast('백업 기록을 되살렸어요');
+}
+
+/* ==== 폰 캘린더 (.ics) =====================================================
+   서버 없이 휴대폰 자체 알람을 울리는 길. 심은 작물의 앞으로 60일 할 일을
+   표준 iCalendar(RFC 5545) 파일로 만들어 내려받는다. 알림 설정에서 고른
+   종류·시각·며칠 전을 그대로 쓴다. */
+function icsUtf8Len(ch){ try { return new TextEncoder().encode(ch).length; } catch (e) { return ch.length; } }
+function icsFold(line){
+  const out = [];
+  let cur = '', len = 0;
+  Array.from(String(line)).forEach(ch => {
+    const n = icsUtf8Len(ch);
+    if (len + n > 74){ out.push(cur); cur = ' '; len = 1; }
+    cur += ch; len += n;
+  });
+  out.push(cur);
+  return out.join('\r\n');
+}
+function icsEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+function icsStamp(iso, minutesKst){
+  const p = String(iso).split('-').map(Number);
+  const t = Date.UTC(p[0], p[1] - 1, p[2], 0, 0, 0) + (minutesKst - 540) * 60000;
+  const d = new Date(t);
+  return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' +
+         pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+}
+function icsNowUtc(){
+  const d = new Date();
+  return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' +
+         pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+}
+function hourText(h){ return Number(h) === 19 ? '저녁 7시' : '오전 ' + h + '시'; }
+function icsPlan(){
+  const cfg = alarmDraft || alarm;
+  const kinds = (cfg && cfg.kinds && cfg.kinds.length) ? cfg.kinds : ALARM_KINDS.slice();
+  const hour = Number(cfg && cfg.hour) || 7;
+  const lead = Number(cfg && cfg.leadDays) || 0;
+  const evs = [];
+  activeEntries().forEach(e => {
+    scheduleOf(e).forEach(it => {
+      if (isDone(e.id, it.key)) return;
+      const dd = dayDiff(TODAY, it.date);
+      if (dd < 0 || dd > 60) return;
+      if (kinds.indexOf(it.kind) === -1) return;
+      evs.push({id:e.id, key:it.key, date:it.date, kind:it.kind,
+        title:'🌱 ' + e.crop + ' — ' + it.label,
+        desc:regionDisplay(region) + ' · ' + e.crop + ' ' + (e.count || '') + unitOf(e) +
+             ' · 심은 날 ' + String(e.date).replace(/-/g, '.')});
+    });
+  });
+  evs.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  return {evs:evs, hour:hour, lead:lead, kinds:kinds};
+}
+function buildIcs(){
+  const plan = icsPlan();
+  if (!plan.evs.length) return {text:'', count:0, plan:plan};
+  const stamp = icsNowUtc();
+  const startMin = plan.hour * 60;
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//내모종//namejong//KO',
+             'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:내모종 텃밭',
+             'X-WR-TIMEZONE:Asia/Seoul'];
+  plan.evs.forEach(ev => {
+    L.push('BEGIN:VEVENT');
+    L.push('UID:naemojong-' + ev.id + '-' + ev.key + '-' + String(ev.date).replace(/-/g, '') + '@namejong');
+    L.push('DTSTAMP:' + stamp);
+    L.push('DTSTART:' + icsStamp(ev.date, startMin));
+    L.push('DTEND:' + icsStamp(ev.date, startMin + 30));
+    L.push('SUMMARY:' + icsEsc(ev.title));
+    L.push('DESCRIPTION:' + icsEsc(ev.desc));
+    L.push('TRANSP:TRANSPARENT');
+    L.push('STATUS:CONFIRMED');
+    if (plan.lead > 0){
+      L.push('BEGIN:VALARM');
+      L.push('ACTION:DISPLAY');
+      L.push('DESCRIPTION:' + icsEsc(ev.title + ' (' + plan.lead + '일 전)'));
+      L.push('TRIGGER;VALUE=DATE-TIME:' + icsStamp(addDays(ev.date, -plan.lead), startMin));
+      L.push('END:VALARM');
+    }
+    L.push('BEGIN:VALARM');
+    L.push('ACTION:DISPLAY');
+    L.push('DESCRIPTION:' + icsEsc(ev.title));
+    L.push('TRIGGER:-PT0M');
+    L.push('END:VALARM');
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return {text:L.map(icsFold).join('\r\n') + '\r\n', count:plan.evs.length, plan:plan};
+}
+function icsNote(msg, kind){
+  const box = $('#icsMsg');
+  if (!box) return;
+  box.hidden = !msg;
+  box.textContent = msg || '';
+  box.style.background = kind === 'ok' ? '#EDF4EA' : '';
+  box.style.borderColor = kind === 'ok' ? '#8FB98F' : '';
+}
+function downloadIcs(){
+  const built = buildIcs();
+  if (!built.count){
+    icsNote('지금은 넣을 일정이 없어요. 「내 텃밭」에 작물을 심고, 위에서 받을 종류(약·수확·웃거름·물주기)를 하나 이상 골라 주세요.');
+    return;
+  }
+  downloadFile('naemojong-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
+  icsNote('앞으로 60일 일정 ' + built.count + '개를 담았어요 · 알림 ' + hourText(built.plan.hour) +
+    (built.plan.lead > 0 ? ' · ' + built.plan.lead + '일 전에도' : '') +
+    ' — 내려받은 파일을 눌러 캘린더에 추가하세요.', 'ok');
+}
+
+/* ==== 브라우저 알림 (Notification API) ======================================
+   서버 없이 쓸 수 있는 두 번째 알림. 권한을 허용하면 지금 이 화면에서 오늘 할 일을
+   띄운다. 브라우저를 닫으면 오지 않으므로 매일 받으려면 캘린더 등록을 권한다. */
+function notifSupported(){ return (typeof window !== 'undefined') && ('Notification' in window); }
+function notifStateText(){
+  if (!notifSupported()) return '이 브라우저는 웹 알림을 지원하지 않아요 · 캘린더 등록을 써 주세요';
+  if (Notification.permission === 'granted') return '알림 켜짐 · 오늘 할 일을 알려드려요';
+  if (Notification.permission === 'denied') return '알림이 막혀 있어요 · 브라우저 설정에서 허용해 주세요';
+  return '눌러서 알림 권한을 허용해 주세요';
+}
+function renderNotifState(){
+  const el = $('#notifState');
+  if (el) el.textContent = notifStateText();
+  const t = $('#notifTest');
+  if (t) t.hidden = !(notifSupported() && Notification.permission === 'granted');
+}
+function todayHomework(){
+  const out = [];
+  activeEntries().forEach(e => scheduleOf(e).forEach(it => {
+    if (it.date === TODAY && !isDone(e.id, it.key)) out.push(e.crop + ' — ' + it.label);
+  }));
+  return out;
+}
+function showTodayNotif(){
+  if (!notifSupported() || Notification.permission !== 'granted'){ askNotifPermission(); return; }
+  const t = todayHomework();
+  const body = t.length ? t.slice(0, 4).join('\n') + (t.length > 4 ? '\n외 ' + (t.length - 4) + '개' : '')
+                        : '오늘 할 일은 없어요. 텃밭 한 번 둘러보세요.';
+  try { new Notification('🌱 내모종 오늘 할 일', {body: body, tag: 'naemojong-today'}); }
+  catch (e) { icsNote('알림을 띄우지 못했어요. 캘린더 등록을 써 주세요.'); return; }
+  icsNote('오늘 할 일 알림을 띄웠어요. 브라우저를 닫으면 오지 않으니, 매일 받으려면 캘린더에 등록해 두세요.', 'ok');
+}
+function askNotifPermission(){
+  if (!notifSupported()){
+    icsNote('이 브라우저(아이폰 사파리 등)는 웹 알림을 지원하지 않아요. 위의 「폰 캘린더에 일정 넣기」로 캘린더에 등록하면 휴대폰 알람이 울려요.');
+    return;
+  }
+  if (Notification.permission === 'granted'){ showTodayNotif(); return; }
+  if (Notification.permission === 'denied'){
+    icsNote('알림이 막혀 있어요. 주소창 옆 자물쇠(사이트 설정) → 알림 → 허용으로 바꾸면 받을 수 있어요. 캘린더 등록을 쓰셔도 돼요.');
+    return;
+  }
+  let p = null;
+  try { p = Notification.requestPermission(); } catch (e) { p = null; }
+  if (p && typeof p.then === 'function'){
+    p.then(() => {
+      renderNotifState();
+      if (Notification.permission === 'granted') icsNote('알림을 허용했어요. 아래 「오늘 할 일 알림 미리 받기」로 확인해 보세요.', 'ok');
+      else icsNote('알림 권한을 허용하지 않았어요. 캘린더 등록을 쓰셔도 돼요.');
+    }).catch(() => renderNotifState());
+  } else {
+    setTimeout(renderNotifState, 400);
+  }
+}
+
+/* ==== 사진으로 병해충 진단 (독립 웹) =======================================
+   prompt: 링크는 피클 앱 안에서만 열린다. 일반 브라우저에서는 사진을 직접 골라
+   크게 보고, 사진에서 보이는 증상을 눌러 22종 병해충으로 이어 준다.
+   사진은 어디로도 올리지 않는다(브라우저 안 미리보기만). */
+let phSigns = [];
+let phUrl = null;
+const PH_SIGNS = [
+  {id:'hole',   emoji:'🕳', label:'구멍·갉아 먹음', tip:'잎이 뚫렸거나 가장자리가 갉였어요',
+   pests:['flea-beetle','cabbage-white','snail','corn-borer'], sym:'hole'},
+  {id:'yellow', emoji:'🍃', label:'노란 잎', tip:'잎이 누렇게 변했어요',
+   pests:['aphid','whitefly','tylcv','nematode','tomato-leafmold','thrips','cabbage-downy'], sym:'yellow'},
+  {id:'powder', emoji:'⚪', label:'흰 가루', tip:'잎에 하얀 가루가 앉았어요',
+   pests:['powdery','cabbage-downy','cucur-downy'], sym:'white'},
+  {id:'bugs',   emoji:'🐜', label:'진딧물·벌레', tip:'잎·새순에 벌레가 붙었어요',
+   pests:['aphid','whitefly','thrips','spidermite'], sym:null},
+  {id:'wilt',   emoji:'🥀', label:'시들어요', tip:'물을 줘도 축 늘어져요',
+   pests:['pepper-blight','cabbage-softrot','nematode'], sym:null},
+  {id:'spot',   emoji:'🟤', label:'반점·검은 점', tip:'잎·열매에 점이 생겼어요',
+   pests:['pepper-anthracnose','persimmon-anthracnose','apple-scab','potato-blight','potato-scab','tomato-leafmold','soybean-stinkbug'], sym:null}
+];
+function renderPhChips(){
+  $('#phChips').innerHTML = PH_SIGNS.map(s => {
+    const on = phSigns.indexOf(s.id) !== -1;
+    return '<button type="button" class="phchip' + (on ? ' on' : '') + '" data-phsign="' + s.id +
+      '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + s.label + ' — ' + s.tip + '">' +
+      '<span class="pe" aria-hidden="true">' + s.emoji + '</span><span>' + s.label + '</span></button>';
+  }).join('');
+}
+function renderPhResult(){
+  const box = $('#phResult');
+  const picked = PH_SIGNS.filter(s => phSigns.indexOf(s.id) !== -1);
+  if (!picked.length){
+    box.innerHTML = '<p class="footnote" style="margin-top:16px">증상을 하나 이상 누르면 사진과 함께 볼 병해충 후보를 골라 드려요.</p>';
+    return;
+  }
+  const myCrops = activeEntries().map(e => String(e.crop));
+  const cropHit = p => myCrops.some(c => c && (String(p.crop).indexOf(c) !== -1)) ? 1 : 0;
+  const score = {};
+  picked.forEach(s => s.pests.forEach((id, i) => {
+    score[id] = (score[id] || 0) + (s.pests.length - i) / s.pests.length;
+  }));
+  const ranked = Object.keys(score).sort((a, b) => {
+    const pa = pestOf(a) || {}, pb = pestOf(b) || {};
+    const ha = cropHit(pa), hb = cropHit(pb);
+    if (ha !== hb) return hb - ha;              /* 내 텃밭 작물에 맞는 병해충을 먼저 */
+    return score[b] - score[a];
+  }).map(id => pestOf(id)).filter(Boolean).slice(0, 8);
+  const syms = picked.map(s => s.sym).filter(Boolean);
+  const symHtml = syms.length ? (
+    '<div class="gsec"><div class="glabel">✋ 증상별로 먼저 해 볼 일</div><div class="gtext">' +
+    SYMPTOMS.filter(x => syms.indexOf(x.id) !== -1).map(x =>
+      '<b>' + x.emoji + ' ' + esc(x.q) + '</b><br>' + x.fix.slice(0, 3).map(l => '· ' + esc(l)).join('<br>')).join('<br><br>') +
+    '</div></div>') : '';
+  const cropNote = myCrops.length
+    ? '내 텃밭 작물(' + myCrops.slice(0, 3).join('·') + ')에 맞는 병해충을 먼저 보여 드려요. '
+    : '';
+  box.innerHTML = '<h3 class="set-sec">사진에서 본 증상으로는</h3>' +
+    '<p class="hint" style="margin-top:0">' + picked.map(s => s.label).join(' · ') +
+    ' — 가능성이 높은 순서예요. ' + cropNote + '이름을 누르면 지금 할 일이 크게 나와요.</p>' +
+    '<div class="pgroup"><div class="pitems" style="border-top:0">' +
+    ranked.map(p => pestItemHTML(p, false)).join('') + '</div></div>' + symHtml +
+    '<p class="footnote">사진만으로 확정하지는 못해요. 잎 뒤·줄기·뿌리를 한 번 더 보고 골라 주세요. 약은 그 작물에 등록된 것만, 라벨의 사용량과 수확 전 사용 금지 일수를 지켜 주세요.</p>';
+}
+function openPhotoSheet(){
+  phSigns = [];
+  renderPhChips();
+  renderPhResult();
+  showSheet('#photoSheet');
+}
+
+$('#openBackup').addEventListener('click', openBackup);
+$('#closeBackup').addEventListener('click', closeSheet);
+$('#doBackup').addEventListener('click', doBackup);
+$('#doRestore').addEventListener('click', doRestoreNow);
+$('#restoreFile').addEventListener('change', ev => {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024){ backupMsg('파일이 너무 커요(5MB 넘음). 내모종 백업 파일을 골라 주세요.'); return; }
+  readBackupFile(f);
+});
+$('#icsBtn').addEventListener('click', downloadIcs);
+$('#notifBtn').addEventListener('click', askNotifPermission);
+$('#notifTest').addEventListener('click', showTodayNotif);
+['#openPhoto', '#openPhoto2', '#openPhoto3'].forEach(sel => {
+  const el = $(sel);
+  if (el) el.addEventListener('click', openPhotoSheet);
+});
+$('#phClose').addEventListener('click', closeSheet);
+$('#phPick').addEventListener('click', () => $('#phFile').click());
+$('#phFile').addEventListener('change', ev => {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  if (!/^image\//i.test(f.type || '')){ toast('사진 파일만 올릴 수 있어요'); return; }
+  if (f.size > 12 * 1024 * 1024){ toast('사진이 너무 커요 · 12MB 아래로 줄여 주세요'); return; }
+  if (phUrl){ try { URL.revokeObjectURL(phUrl); } catch (e) {} }
+  phUrl = URL.createObjectURL(f);
+  $('#phImg').src = phUrl;
+  $('#phBox').hidden = false;
+  $('#phNoPhoto').hidden = true;
+  const nm = $('#phName');
+  nm.hidden = false;
+  nm.textContent = (f.name || '사진') + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB · 이 사진은 휴대폰 밖으로 나가지 않아요';
+  toast('사진을 올렸어요 · 보이는 증상을 눌러 주세요');
+});
+document.addEventListener('click', ev => {
+  const ps = ev.target.closest('[data-phsign]');
+  if (!ps) return;
+  const id = ps.dataset.phsign;
+  phSigns = phSigns.indexOf(id) !== -1 ? phSigns.filter(x => x !== id) : phSigns.concat([id]);
+  renderPhChips();
+  renderPhResult();
+});
+
+/* ==== 현재 위치로 지역 찾기 ==============================================
+   기본값(경남 산청군)은 그대로 두고, 처음 연 사람이 자기 지역으로 쉽게 바꾸게
+   휴대폰 위치(위·경도)를 받아 가까운 시·군·구를 고른다. 거부·실패하면 직접
+   고를 수 있게 안내한다. 위치는 저장하지 않고 한 번만 계산에 쓴다. */
+function regionLocNote(msg, kind){
+  const box = $('#regionLocMsg');
+  if (box){
+    box.hidden = !msg;
+    box.textContent = msg || '';
+    box.style.background = kind === 'ok' ? '#EDF4EA' : '';
+    box.style.borderColor = kind === 'ok' ? '#8FB98F' : '';
+  }
+  if (msg) toast(msg);
+}
+function distanceKm(lat1, lon1, lat2, lon2){
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function nearestRegion(lat, lon){
+  if (!(lat >= 33 && lat <= 39 && lon >= 124 && lon <= 132)) return null;   /* 대한민국 밖 */
+  let best = null, bestD = Infinity;
+  REGIONS.forEach(r => {
+    const d = distanceKm(lat, lon, r.lat, r.lon);
+    if (d < bestD){ bestD = d; best = r; }
+  });
+  return best;
+}
+function locateRegion(){
+  if (!navigator.geolocation){
+    regionLocNote('이 브라우저는 위치를 알려 주지 못해요. 아래 목록에서 지역을 직접 골라 주세요.');
+    return;
+  }
+  regionLocNote('현재 위치를 확인하는 중이에요…');
+  const btn = $('#locateBtn');
+  if (btn){ btn.disabled = true; btn.textContent = '📍 위치 확인 중…'; }
+  const done = () => { if (btn){ btn.disabled = false; btn.textContent = '📍 현재 위치로 지역 찾기'; } };
+  navigator.geolocation.getCurrentPosition(pos => {
+    done();
+    const r = nearestRegion(pos.coords.latitude, pos.coords.longitude);
+    if (!r){
+      regionLocNote('현재 위치가 대한민국 밖으로 보여요. 아래 목록에서 지역을 직접 골라 주세요.');
+      return;
+    }
+    chooseRegion(r);
+    regionLocNote('현재 위치에서 가장 가까운 ' + regionDisplay(r) + ' ' + josaRo(regionDisplay(r)) + ' 맞췄어요.', 'ok');
+  }, err => {
+    done();
+    const denied = err && (err.code === 1 || /denied/i.test(String(err.message || '')));
+    regionLocNote(denied
+      ? '위치 사용을 허용하지 않으셨어요. 아래 목록에서 지역을 직접 골라 주세요.'
+      : '위치를 받지 못했어요(신호가 약하거나 시간이 오래 걸렸어요). 아래 목록에서 직접 골라 주세요.');
+  }, {enableHighAccuracy: true, timeout: 12000, maximumAge: 300000});
+}
+$('#locateBtn').addEventListener('click', locateRegion);
+$('#onboardLoc').addEventListener('click', () => { openRegionSheet(); locateRegion(); });
+$('#onboardPlant').addEventListener('click', () => { openSheet(); });
+
 /* ---- 시작 ---- */
 (function init(){
   const now = new Date();
@@ -5991,6 +6688,19 @@ $('#saveAlarm').addEventListener('click', () => {
   renderSeasonEntry();
   loadWeather(true);
 })();
+</script>
+
+<!-- 오프라인 지원 (PWA): sw.js 등록 ---------------------------------------------------- -->
+<script>
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').then(function () {
+        window.__swRegistered = true;
+      }).catch(function () {
+        window.__swRegistered = false;   /* file:// 등록 불가 환경에서는 그냥 넘어간다 */
+      });
+    });
+  }
 </script>
 </body>
 </html>
