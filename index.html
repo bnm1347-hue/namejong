@@ -1128,9 +1128,85 @@
   .cropbtn .ce img.cimg{margin:0 auto}
   .hidx .he img.cimg{margin:0 auto}
   .grow-head .gemo img.cimg,.gend .ge img.cimg{width:100%;height:100%}
+
+  /* ===== 시작 화면(스플래시) — 앱을 새로 열 때 한 번만 ===== */
+  #splash{position:fixed;inset:0;z-index:9999;                 /* 탭바·말하기 버튼·시트·토스트보다 위 */
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    background:var(--cream);color:var(--ink);text-align:center;
+    padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    opacity:1;pointer-events:auto;transition:opacity 300ms ease}
+  #splash.out{opacity:0;pointer-events:none}   /* 지는 동안에는 바로 아래 화면을 누를 수 있다 */
+  #splash .sp-ico{display:block;width:104px;height:104px;border-radius:26px;
+    box-shadow:0 10px 26px rgba(47,90,62,.22);
+    transform:scale(.9);opacity:0;animation:sp-in 340ms cubic-bezier(.2,.8,.3,1) 30ms both}
+  #splash .sp-name{font-family:Jua,system-ui,sans-serif;font-size:31px;line-height:1.2;letter-spacing:-.4px;
+    color:#2F5A3E;opacity:0;animation:sp-fade 320ms ease 150ms both}
+  #splash .sp-sub{font-size:16px;line-height:1.4;color:var(--muted);letter-spacing:.1px;
+    opacity:0;animation:sp-fade 320ms ease 230ms both}
+  @keyframes sp-in{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes sp-fade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    #splash{transition:none}
+    #splash .sp-ico,#splash .sp-name,#splash .sp-sub{animation:none;opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<!-- 시작 화면(스플래시) — 오늘 탭 첫 화면에서만, 앱을 새로 열 때 한 번 잠깐 떴다가 사라진다.
+     아래쪽 초기화(지역·날씨·저장값)는 이 화면과 상관없이 그대로 진행된다. -->
+<div id="splash" aria-hidden="true">
+  <img class="sp-ico" src="./icon-512.png" width="104" height="104" alt="" decoding="async">
+  <div class="sp-name">초록하루</div>
+  <div class="sp-sub">텃밭 달력 · 병해충 도감</div>
+</div>
+<noscript><style>#splash{display:none!important}</style></noscript>
+<script>
+(function () {
+  var el = document.getElementById('splash');
+  if (!el) return;
+
+  var KEY = 'splashShown';                     /* 이번에 앱을 연 뒤 스플래시를 이미 띄웠는지 */
+  var reduced = false;
+  try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var HOLD = reduced ? 500 : 1100;             /* 머무는 시간 — 애니메이션을 줄이면 0.5초 */
+  var FADE = reduced ? 0 : 300;                /* 사라지는 시간 (총 1.4초, 1.6초를 넘기지 않는다) */
+
+  var removed = false, holdTimer = 0;
+  function remove() {
+    if (removed) return;
+    removed = true;
+    window.clearTimeout(holdTimer);
+    window.clearTimeout(safety);
+    if (el && el.parentNode) el.parentNode.removeChild(el);   /* 사라진 뒤 DOM에서 제거 */
+    el = null;
+  }
+  /* 안전장치 — 초기화 스크립트가 어디서 멈춰도 1.6초 뒤에는 화면을 가리지 않는다 */
+  var safety = window.setTimeout(remove, 1600);
+
+  function hide() {
+    if (removed) return;
+    window.clearTimeout(holdTimer);
+    if (!FADE) { remove(); return; }           /* 움직임을 줄이는 설정이면 바로 사라진다 */
+    if (el) el.classList.add('out');           /* .out = opacity 0 + pointer-events none */
+    window.setTimeout(remove, FADE + 40);
+  }
+  /* 화면 어디를 눌러도 바로 사라진다 */
+  el.addEventListener('click', hide, true);
+  el.addEventListener('touchstart', hide, { capture: true, passive: true });
+
+  var already = false;
+  try { already = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (already) { remove(); return; }           /* 이미 이번에 띄운 탭 — 탭 이동·뒤로가기에는 안 뜬다 */
+
+  try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  /* 이 탭/앱을 떠나면 표시를 지워, 다음에 새로 열 때(새로고침 포함)는 다시 뜨게 한다 */
+  window.addEventListener('pagehide', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+
+  holdTimer = window.setTimeout(hide, HOLD);
+})();
+</script>
 <div class="wrap">
   <div class="top">
     <h1>초록하루</h1>
