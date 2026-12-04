@@ -130,6 +130,24 @@
   .del{background:none;border:0;color:#A9A296;font-size:16px;text-decoration:underline;padding:6px}
   .del.confirm{color:var(--red);font-weight:700}
 
+  /* 내 텃밭 카드: '전체 일정 보기'와 나란히 두는 ’날짜 수정’ 버튼 */
+  .linkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chevbtn{background:none;border:0;padding:2px 0;margin:0;font-family:Pretendard,system-ui;font-size:16px;
+    font-weight:700;color:var(--green-dark);white-space:nowrap}
+  .dateedit{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;
+    border:1.5px solid #BFDCC5;background:#fff;color:var(--green-dark);border-radius:999px;
+    padding:0 16px;font-family:Pretendard,system-ui;font-size:15px;font-weight:800;white-space:nowrap;
+    letter-spacing:-.2px}
+  .dateedit:active{background:var(--green-soft)}
+  /* 심은 날짜 고치기 — 저장 전 미리보기 */
+  .eeprev{background:#fff;border:1px solid #EDE6D5;border-radius:18px;padding:14px 16px;margin:14px 0 18px}
+  .eeprev[hidden]{display:none !important}
+  .eeprev-h{font-size:17px;font-weight:800;color:var(--green-dark);margin-bottom:6px}
+  .eeprev-row{display:flex;gap:10px;align-items:baseline;font-size:17px;line-height:1.5;margin-top:4px}
+  .eeprev-row .k{flex:none;width:78px;color:var(--muted)}
+  .eeprev-row .v{flex:1;min-width:0;font-weight:700;word-break:keep-all}
+  .eeprev .eeprev-note{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.45;word-break:keep-all}
+
   /* 일지 */
   .voice{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;margin-top:10px;
     border:2px dashed var(--green);border-radius:999px;background:#fff;color:var(--green-dark);
@@ -1216,6 +1234,33 @@
   </div>
   <button class="bigbtn" id="saveFinish">🧺 수확 끝냄으로 정리</button>
   <button class="bigbtn ghost" id="closeFinishBottom" style="margin-top:10px">닫기</button>
+ </div>
+</div>
+
+<!-- 심은 날짜·개수 고치기 (전체 화면 페이지) — 내 텃밭 카드의 「📅 날짜 수정」을 누르면 열린다 -->
+<div class="page" id="entryEditSheet" role="dialog" aria-modal="true" aria-label="심은 날짜 고치기">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="eeClose" type="button">← 뒤로</button>
+    <h2 id="eeTitle">심은 날짜 고치기</h2>
+  </div>
+  <p class="hint" id="eeHint">심은 날을 바꾸면 물 주기·거름 주기·수확 일정이 새 날짜로 다시 맞춰지고, 성장 달력·달력·오늘 할 일에도 바로 반영돼요.</p>
+  <div class="field">
+    <label for="eeDate">언제 심으셨어요?</label>
+    <input type="date" id="eeDate">
+  </div>
+  <div class="field">
+    <label id="eeCountLabel" for="eeCount">몇 포기 심으셨어요?</label>
+    <div class="stepper">
+      <button type="button" id="eeMinus" aria-label="하나 줄이기">−</button>
+      <div class="val"><input id="eeCount" class="countnum" type="text" inputmode="numeric"
+        pattern="[0-9]*" maxlength="3" autocomplete="off" value="1" aria-label="몇 개인지 직접 입력"><span class="unit" id="eeUnit">포기</span></div>
+      <button type="button" id="eePlus" aria-label="하나 늘리기">+</button>
+    </div>
+  </div>
+  <div class="eeprev" id="eePreview" aria-live="polite"></div>
+  <button class="bigbtn" id="eeSave" type="button">저장</button>
+  <button class="bigbtn ghost" id="eeCancel" type="button" style="margin-top:10px">취소</button>
  </div>
 </div>
 
@@ -2413,10 +2458,13 @@ function renderGarden(){
       '<div class="entry-head" data-open="'+e.id+'" role="button" aria-label="전체 일정 보기">'+
         '<div class="emoji">'+cropThumb(e.crop)+'</div>'+
         '<div class="body" style="flex:1;min-width:0"><div class="name">'+e.crop+'</div>'+
-        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw">'+e.count+unitOf(e)+'</span></div>'+
-        '<div class="chev">전체 일정 보기 ›</div></div>'+
+        '<div class="meta"><span class="nw">'+e.date.replace(/-/g,'.')+' 심음</span> · <span class="nw">'+e.count+unitOf(e)+'</span></div></div>'+
         '<div class="dday">'+dday+'</div>'+
       '</div>'+
+      /* 심은 날짜·개수는 이 카드에서 바로 고친다 — 고치면 내 텃밭·성장 달력·월간 달력·오늘
+         일정이 모두 새 날짜로 다시 계산된다(일정 날짜는 언제나 entry.date에서 나온다). */
+      '<div class="linkrow"><button type="button" class="chevbtn" data-open="'+e.id+'">전체 일정 보기 ›</button>'+
+        '<button type="button" class="dateedit" data-editdate="'+e.id+'" aria-label="'+esc(e.crop)+' 심은 날짜와 개수 수정">날짜 수정</button></div>'+
       nextHtml +
       harvLine +
       (sum ? '<div class="hsum">🧺 '+sum+'</div>' : '') +
@@ -6388,10 +6436,127 @@ function saveFinishNow(){
   toast(withJosa(e.crop, '을', '를') + ' 수확 끝냄으로 정리했어요');
 }
 
+/* ---- 심은 날짜·개수 고치기 -------------------------------------------------
+   내 텃밭 카드의 「📅 날짜 수정」을 누르면 이 시트가 열린다.
+   저장하면 entry 하나의 date·count만 바꾼다. 일정 날짜(물 주기·거름·수확)는
+   언제나 entry.date에서 계산하므로 다른 열쇠를 옮길 필요 없이,
+   다시 그리면 내 텃밭·성장 달력·월간 달력·오늘 할 일이 모두 새 날짜를 따른다.
+
+   다만 완료 체크(done:<id>:<key>)는 그대로 두면 안 된다. 심은 날을 앞당기거나
+   늦추면 어떤 일정의 새 날짜가 아직 오지 않은 미래가 될 수 있는데, 그때까지
+   ‘이미 했다’로 남아 있으면 하지 않은 일을 한 것으로 보이기 때문이다.
+   그래서 새 일정에서 날짜가 오늘보다 뒤인 일정의 체크만 폴다.
+   이름을 고친 일정(todoedit)·뺀 일정(todohide)은 날짜와 상관없이 일정 번호(t0·t1·harv)에
+   붙어 있어서 그대로 둔다 — 작물별 일정 구성이 바뀌지 않으므로 꼬이지 않는다. */
+let eeTarget = null, eeCount = 1;
+function eeSetCount(n){
+  eeCount = Math.max(1, Math.min(999, Math.round(Number(n) || 1)));
+  const el = $('#eeCount');
+  if (el) el.value = String(eeCount);
+  renderEePreview();
+}
+function eeDraft(){
+  const e = loadEntries().find(x => x.id === eeTarget);
+  if (!e) return null;
+  const raw = ($('#eeDate').value || '').trim();
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : e.date;
+  return Object.assign({}, e, {date, count: Math.max(1, Math.min(999, Math.round(Number(eeCount) || 1)))});
+}
+/* 수확 예정일: 올해가 아니면 연도를 함께 적는다 (01.26 / 2027.01.26) */
+function mdShortY(d){
+  const y = Number(String(d).slice(0, 4));
+  return y === parse(TODAY).getFullYear() ? String(d).slice(5).replace('-', '.') : String(d).replace(/-/g, '.');
+}
+function harvRangeTxt(harv){
+  const s = harv.date, e = harv.harvEnd || harv.date;
+  const sameYear = String(s).slice(0, 4) === String(e).slice(0, 4);
+  return mdShortY(s) + (e !== s ? ' ~ ' + (sameYear ? String(e).slice(5).replace('-', '.') : String(e).replace(/-/g, '.')) : '');
+}
+function renderEePreview(){
+  const box = $('#eePreview');
+  if (!box) return;
+  const e = loadEntries().find(x => x.id === eeTarget);
+  const d = eeDraft();
+  if (!e || !d){ box.hidden = true; box.innerHTML = ''; return; }
+  const grown = dayDiff(d.date, TODAY);
+  const dayTxt = grown >= 0 ? 'D+' + grown : Math.abs(grown) + '일 뒤에 심는 것으로';
+  const sch = scheduleAll(d);
+  const tree = !!cropInfo(d.crop).months;
+  const next = sch.find(it => !isDone(d.id, it.key) && !it.treePast);
+  const harv = sch.find(it => it.kind === 'harv');
+  const nextTxt = next
+      ? esc(splitTask(next.label).title) + ' · ' + (next.month ? next.span : mdShort(next.date))
+      : (tree ? '올해 일정은 다 지났어요' : '할 일을 다 했어요');
+  const harvTxt = !harv ? '수확 일정이 없어요'
+      : (tree ? harv.span + ' (해마다 같은 때)' : harvRangeTxt(harv));
+  /* 지금 체크해 둔 일정 중, 새 날짜에서는 아직 오지 않은 날이 되는 것 — 저장하면 체크가 풀린다 */
+  let clearN = 0;
+  if (d.date !== e.date) sch.forEach(it => { if (isDone(d.id, it.key) && it.date > TODAY) clearN++; });
+  const notes = [];
+  if (grown < 0) notes.push('아직 오지 않은 날이에요. 그날 심을 예정이면 그대로 저장해도 돼요.');
+  if (clearN) notes.push('지금 체크해 둔 일정 ' + clearN + '개는 새 날짜에서 아직 오지 않아 체크가 풀려요.');
+  const note = notes.length ? '<p class="eeprev-note">' + notes.join(' ') + '</p>' : '';
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="eeprev-h">🌱 바꾸면 이렇게 돼요</div>' +
+    '<div class="eeprev-row"><span class="k">심은 날</span><span class="v">' +
+      d.date.replace(/-/g, '.') + ' · ' + dayTxt + '</span></div>' +
+    '<div class="eeprev-row"><span class="k">다음 할 일</span><span class="v">' + nextTxt + '</span></div>' +
+    '<div class="eeprev-row"><span class="k">수확 예정</span><span class="v">' + harvTxt + '</span></div>' +
+    (note ? '<p class="eeprev-note">' + note + '</p>' : '');
+}
+/* 심은 날을 옮긴 뒤: 새 일정에서 아직 오지 않은 날짜가 된 완료 체크를 폴다 */
+function clearFutureDone(entry){
+  let n = 0;
+  scheduleAll(entry).forEach(it => {
+    if (!isDone(entry.id, it.key)) return;
+    if (it.date > TODAY){ setDone(entry.id, it.key, false); n++; }
+  });
+  return n;
+}
+function openEntryEdit(id){
+  const e = loadEntries().find(x => x.id === id);
+  if (!e) return;
+  eeTarget = id;
+  eeCount = Math.max(1, Math.min(999, Math.round(Number(e.count) || 1)));
+  const u = unitOf(e);
+  $('#eeTitle').textContent = e.crop + ' — 심은 날짜 고치기';
+  $('#eeHint').style.color = '';
+  $('#eeHint').textContent = '심은 날을 바꾸면 물 주기·거름 주기·수확 일정이 새 날짜로 다시 맞춰지고, 성장 달력·달력·오늘 할 일에도 바로 반영돼요.';
+  $('#eeDate').value = e.date;
+  $('#eeCountLabel').textContent = '몇 ' + u + ' 심으셨어요?';
+  $('#eeUnit').textContent = u;
+  $('#eeCount').value = String(eeCount);
+  renderEePreview();
+  showSheet('#entryEditSheet');
+}
+function saveEntryEdit(){
+  const e = loadEntries().find(x => x.id === eeTarget);
+  if (!e){ closeSheet(); return; }
+  const raw = ($('#eeDate').value || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || isNaN(parse(raw).getTime())){
+    $('#eeHint').textContent = '심은 날짜를 달력에서 골라 주세요.';
+    $('#eeHint').style.color = 'var(--red)';
+    return;
+  }
+  const count = Math.max(1, Math.min(999, Math.round(Number(eeCount) || 1)));
+  const prev = e.date;
+  const next = Object.assign({}, e, {date: raw, count});
+  saveEntryObj(next);
+  if (prev !== raw) clearFutureDone(next);
+  closeSheet();
+  renderAll();
+  if (prev === raw){
+    toast(e.count === count ? '바뀐 것이 없어요' : count + unitOf(next) + '로 고쳤어요');
+  } else {
+    toast('심은 날을 ' + mdShort(raw) + '로 고쳤어요');
+  }
+}
+
 function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJournal(); renderBundleList(); }
 
 /* ---- 시트 열고 닫기 ---- */
-const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#backupSheet','#photoSheet'];
+const SHEETS = ['#sheet','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet'];
 function closeSheet(){
   SHEETS.forEach(s => { const el = $(s); if (el) el.classList.remove('show'); });
   document.body.classList.remove('locked');
@@ -6569,6 +6734,9 @@ document.addEventListener('click', ev => {
     renderJGrid();
     return;
   }
+  const ed = ev.target.closest('[data-editdate]');
+  if (ed){ openEntryEdit(ed.dataset.editdate); return; }
+
   const op = ev.target.closest('[data-open]');
   if (op){ openDetail(op.dataset.open); return; }
 
@@ -6840,6 +7008,23 @@ $('#finPlus').addEventListener('click', ()=>{ finCount = Math.min(9999, finCount
 $('#saveFinish').addEventListener('click', saveFinishNow);
 $('#closeFinish').addEventListener('click', closeSheet);
 $('#closeFinishBottom').addEventListener('click', closeSheet);
+
+/* 심은 날짜·개수 고치기 시트 */
+$('#eeSave').addEventListener('click', saveEntryEdit);
+$('#eeClose').addEventListener('click', closeSheet);
+$('#eeCancel').addEventListener('click', closeSheet);
+$('#eeMinus').addEventListener('click', ()=>{ eeSetCount(eeCount - 1); });
+$('#eePlus').addEventListener('click', ()=>{ eeSetCount(eeCount + 1); });
+$('#eeCount').addEventListener('input', ev => {
+  const digits = String(ev.target.value || '').replace(/[^0-9]/g, '').slice(0, 3);
+  ev.target.value = digits;
+  eeCount = digits === '' ? 1 : Math.max(1, Math.min(999, Number(digits)));
+  renderEePreview();
+});
+$('#eeCount').addEventListener('focus', ev => { setTimeout(() => { try { ev.target.select(); } catch(e){} }, 0); });
+$('#eeCount').addEventListener('blur', ev => { ev.target.value = String(eeCount); renderEePreview(); });
+$('#eeDate').addEventListener('input', renderEePreview);
+$('#eeDate').addEventListener('change', renderEePreview);
 $('#closeHidden').addEventListener('click', closeSheet);
 $('#closeHiddenBottom').addEventListener('click', closeSheet);
 $('#openJournal').addEventListener('click', () => openJournal(TODAY));
