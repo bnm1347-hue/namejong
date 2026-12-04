@@ -854,6 +854,9 @@
     background:rgba(34,48,31,.94);color:#fff;font-size:18px;line-height:1.4;text-align:center;
     word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* AI 말풍선(.ai-pop)이 열려 있으면 토스트는 화면 위쪽으로 — 발치의 사진·닫기 버튼을 덮지 않게 */
+  .toast.over{bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+  .toast.over:not(.show){transform:translate(-50%,-8px)}
   /* 되돌리기 버튼이 붙은 토스트 — 버튼만 누를 수 있게 그 부분의 포인터를 살린다 */
   .toast.act{display:flex;align-items:center;gap:12px;text-align:left;pointer-events:auto;
     max-width:92vw;padding:10px 14px 10px 18px}
@@ -2712,9 +2715,27 @@ function setEntryDone(entryId, on){
   saveEntryObj(next);
   return next;
 }
-function isDone(id, taskKey){ return localStorage.getItem('done:'+id+':'+taskKey) === '1'; }function setDone(id, taskKey, on){
-  if (on) localStorage.setItem('done:'+id+':'+taskKey, '1');
-  else localStorage.removeItem('done:'+id+':'+taskKey);
+function isDone(id, taskKey){ return localStorage.getItem('done:'+id+':'+taskKey) === '1'; }
+/* 체크한 그 순간 화면에 보이던 날짜를 함께 적어 둔다(doneDate:<entryId>:<stepKey>).
+   권역·날씨 보정은 날마다 다시 계산되므로, 완료한 일은 이 날짜에 그대로 붙여 둔다 —
+   체크하자마자 카드가 다른 날짜로 옮겨 가 그 날 목록이 비는 일을 막는다. */
+function doneDateOf(id, taskKey){ return localStorage.getItem('doneDate:'+id+':'+taskKey) || ''; }
+function setDone(id, taskKey, on, shownDate){
+  if (on){
+    localStorage.setItem('done:'+id+':'+taskKey, '1');
+    if (shownDate) localStorage.setItem('doneDate:'+id+':'+taskKey, shownDate);
+  } else {
+    localStorage.removeItem('done:'+id+':'+taskKey);
+    localStorage.removeItem('doneDate:'+id+':'+taskKey);
+  }
+}
+/* 지금 화면에 보이는 그 일정의 날짜 — 체크할 때 이 값을 doneDate로 남긴다.
+   내가 적은 할 일(todo:<날짜>)은 텃밭 항목이 아니어서 값이 없고, 그대로 둔다. */
+function doneDateForCheck(id, key){
+  const e = loadEntries().find(x => x.id === id);
+  if (!e) return '';
+  const it = scheduleAll(e).find(x => x.key === key);
+  return it ? it.date : '';
 }
 /* 「D+21」 대신 초보자도 바로 읽는 말로 적는다 — 내 텃밭 카드·심은 날짜 고치기·성장 달력이 함께 쓴다 */
 function dayCountText(n){
@@ -3093,17 +3114,22 @@ function scheduleAll(entry){
   };
   const list = info.tasks.map((t, i) => {
     const key = 't' + i;
-    /* 이미 완료 체크한 일정은 그때 한 일이므로 권역·날씨 보정으로 옮기지 않는다 */
+    /* 이미 완료 체크한 일정은 그때 한 일이므로 권역·날씨 보정으로 옮기지 않는다.
+       체크할 때 적어 둔 날짜(doneDate)가 있으면 그 날 자리에 그대로 둔다 — 화면에 보이던
+       날짜와 계산 날짜가 달라 카드가 이동하지 않게. 없으면(예전 체크) 심은 날 기준. */
     const fixed = isDone(entry.id, key);
-    let date = fixed ? addDays(entry.date, t.d) : addDays(entry.date, t.d + scale(t.d));
+    const dd = fixed ? doneDateOf(entry.id, key) : '';
+    let date = fixed ? (dd || addDays(entry.date, t.d)) : addDays(entry.date, t.d + scale(t.d));
     const wx = fixed ? 0 : wxOn(date);
     if (wx) date = addDays(date, wx);
     return {key, label:t.label, kind:t.kind, date, offset: dayDiff(entry.date, date), _wx: !!wx};
   });
   if (info.harv){
     const hDone = isDone(entry.id, 'harv');
-    let hS = addDays(entry.date, info.harv[0] + (hDone ? 0 : off));
-    let hE = addDays(entry.date, info.harv[1] + (hDone ? 0 : off));
+    const hDD = hDone ? doneDateOf(entry.id, 'harv') : '';
+    let hS = hDD || addDays(entry.date, info.harv[0] + (hDone ? 0 : off));
+    let hE = hDD ? addDays(hDD, Math.max(0, info.harv[1] - info.harv[0]))
+                 : addDays(entry.date, info.harv[1] + (hDone ? 0 : off));
     const wx = hDone ? 0 : wxOn(hS);
     if (wx){ hS = addDays(hS, wx); hE = addDays(hE, wx); }
     list.push({key:'harv', label: entry.crop+' 수확 적기', kind:'harv',
@@ -8599,7 +8625,8 @@ document.addEventListener('click', ev => {
   if (chk){
     const [id, key] = chk.dataset.chk.split('|');
     const next = !isDone(id, key);
-    setDone(id, key, next);
+    /* 체크할 때 화면에 보이던 날짜를 함께 남겨, 그 카드가 그 날 자리에 남게 한다 */
+    setDone(id, key, next, next ? doneDateForCheck(id, key) : null);
     chk.classList.toggle('on', next);
     if (detailId && $('#detailSheet').classList.contains('show')) renderDetail();
     setTimeout(renderAll, 280);
@@ -9690,13 +9717,17 @@ async function loadWeather(showLoading){
   const r = region;
   if (showLoading) setWxNote('날씨를 불러오는 중이에요', '');
   let j = null;
-  try {
-    /* 한글을 주소에 싣지 않는다 — 좌표(숫자)만 보낸다 */
-    const res = await fetch('api/weather?lat=' + r.lat + '&lon=' + r.lon, { cache: 'no-store' });
-    if (res.ok){
-      try { const t = await res.json(); if (t && t.ok && t.now) j = t; } catch (e0) { j = null; }
-    }
-  } catch (e) { j = null; }
+  /* 서버(api/weather)가 없는 정적 배포(GitHub Pages)에서는 그 길을 아예 찔러 보지 않고
+     바로 Open-Meteo 를 부른다(콘솔·네트워크에 404가 남지 않게). 피클 미니앱은 앱 뒤 다리를 먼저 쓴다. */
+  if (!isStaticHost()){
+    try {
+      /* 한글을 주소에 싣지 않는다 — 좌표(숫자)만 보낸다 */
+      const res = await fetch('api/weather?lat=' + r.lat + '&lon=' + r.lon, { cache: 'no-store' });
+      if (res.ok){
+        try { const t = await res.json(); if (t && t.ok && t.now) j = t; } catch (e0) { j = null; }
+      }
+    } catch (e) { j = null; }
+  }
   /* 서버(api/weather)가 없는 곳 — GitHub Pages — 에서는 브라우저가 Open-Meteo 를 직접 부른다 */
   if (!j && seq === wxSeq){
     try { j = await fetchOpenMeteo(r); } catch (e1) { j = null; }
@@ -9936,6 +9967,8 @@ function toast(msg){
   el.classList.remove('act');
   el.innerHTML = '';
   el.textContent = msg;
+  const pop = document.getElementById('aiPop');
+  el.classList.toggle('over', !!(pop && !pop.hidden));
   el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('show'), 2600);
@@ -9952,6 +9985,8 @@ function toastAction(msg, label, fn, ms){
   }
   el.innerHTML = '<span class="tt">' + esc(msg) + '</span>' +
                  '<button type="button" class="ta">' + esc(label) + '</button>';
+  const pop = document.getElementById('aiPop');
+  el.classList.toggle('over', !!(pop && !pop.hidden));
   el.classList.add('show', 'act');
   const btn = el.querySelector('.ta');
   if (btn) btn.addEventListener('click', () => {
@@ -10562,10 +10597,12 @@ let phPhotoFile = null;      /* 마지막으로 고른 사진 원본(전송용) 
 let phAiBusy = false;
 
 function aiEndpoints(){
-  return /\.github\.io$/i.test(location.hostname || '')
+  return isStaticHost()
     ? [AI_WORKER + '/advise', 'api/advise']     /* 정적 웹(GitHub Pages): 중계 Worker 먼저 */
     : ['api/advise', AI_WORKER + '/advise'];    /* 피클 미니앱·로컬: 앱 뒤 다리 먼저 */
 }
+/* 서버가 없는 정적 배포(GitHub Pages)인지 — 있지도 않은 api/ 경로를 찔러 404를 남기지 않는다 */
+function isStaticHost(){ return /\.github\.io$/i.test(location.hostname || ''); }
 
 /* 사진을 긴 변 1024px JPEG로 줄여 보낸다(아이폰 원본 3~5MB를 그대로 보내지 않게) */
 function phPhotoPayload(file){
@@ -10716,6 +10753,7 @@ async function askAiAdvisor(){
    자동으로 보내지 않는다(사용자가 확인·수정한 뒤 직접 누른다). */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 let recog = null, listening = false, phBackStop = null, stoppedByUser = false, recogCtx = null;
+let lastHeard = '';   /* 이번에 알아들은 마지막 글 — 멈췄을 때 글칸에 채워 둔다 */
 
 function buzz(pattern){
   /* 진동은 안드로이드 크롬에서만 된다(아이폰 사파리에는 navigator.vibrate가 없다).
@@ -10770,6 +10808,7 @@ function startListen(opts){
     return;
   }
   recogCtx = o;
+  lastHeard = '';
   let got = false;
   recog.lang = 'ko-KR';
   recog.interimResults = !(o && o.final);
@@ -10782,8 +10821,9 @@ function startListen(opts){
     for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
     const t = text.trim();
     if (target) target.value = (base ? base + ' ' : '') + t;
-    if (t) got = true;
-    if (o && o.onFinal && t) o.onFinal(t);
+    if (t){ got = true; lastHeard = (base ? base + ' ' : '') + t; }
+    /* 멈춤을 누른 뒤 뒤늦게 날아온 마지막 결과는 보내지 않는다 — 글칸에만 남긴다 */
+    if (t && !stoppedByUser && o && o.onFinal) o.onFinal(t);
   };
   recog.onerror = ev => {
     const code = (ev && ev.error) || '';
@@ -10803,7 +10843,9 @@ function startListen(opts){
     if (phBackStop){ window.removeEventListener('popstate', phBackStop); phBackStop = null; }
     if (stoppedByUser){
       stoppedByUser = false;
-      /* 멈춰도 지금까지 알아들은 글자는 칸에 그대로 남긴다 */
+      /* 멈춰도 지금까지 알아들은 글자는 칸에 그대로 남긴다.
+         말풍선 모드처럼 칸이 없는 쪽은 onStop에서 그 글자로 글 입력 모드를 연다 */
+      if (o && o.onStop){ o.onStop(lastHeard); return; }
       toast('듣기를 멈췄어요 · 적힌 글을 확인하고 「AI에게 물어보기」를 눌러 주세요');
     } else if (!got && o && o.onNoResult){
       o.onNoResult();
@@ -10958,7 +11000,17 @@ function aiPopStart(){
   startListen({
     target: null,
     final: true,
-    onFinal: t => { aiPopAsk(t); },
+    onFinal: t => { if (popMode === 'listen') aiPopAsk(t); },
+    /* 멈춤: 말풍선을 글 입력 모드로 바꾸고, 알아들은 글자를 채워 확인·보내기로 넘긴다 */
+    onStop: t => {
+      if (popMode !== 'listen') return;
+      if (t) aiPopShow(aiPopTextHTML('입력을 확인하고 보내기를 눌러 주세요.'), 'text');
+      else aiPopShow(aiPopTextHTML('듣기를 멈췄어요. 다시 말하거나 글로 물어보세요.'), 'text');
+      const i = $('#aiPopText');
+      if (!i) return;
+      if (t){ i.value = t; try { i.setSelectionRange(t.length, t.length); } catch (e) {} }
+      else setTimeout(() => { try { i.focus(); } catch (e) {} }, 80);
+    },
     onNoResult: () => { if (popMode === 'listen') aiPopShow(aiPopTextHTML('말이 들리지 않았어요. 다시 눌러 말하거나 글로 써 주세요.'), 'text'); },
     onError: () => { if (popMode === 'listen') aiPopShow(aiPopTextHTML('말하기를 쓰려면 마이크를 허락해 주세요.'), 'text'); },
     onUnsupported: () => aiPopShow(aiPopTextHTML('이 기기에서는 말하기가 안 돼요. 글로 물어봐 주세요.'), 'text')
