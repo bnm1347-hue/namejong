@@ -7486,7 +7486,17 @@ $('#hlDelete').addEventListener('click', () => { if (hlEditKey){ const k = hlEdi
 ['#harvLink','#openHarvestLog2'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', openHarvestLog); });
 ['#gardenPhotoBtn','#gardenPhotoBtn2'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', pickGardenPhoto); });
 $('#gardenPhotoInput').addEventListener('change', ev => { const f = ev.target.files && ev.target.files[0]; saveGardenPhoto(f); ev.target.value = ''; });
-['#openPhoto3','#openPhoto4'].forEach(sel => { const b = $(sel); if (b) b.addEventListener('click', openPhotoSheet); });
+function openPhotoQuick(mode){
+  openPhotoSheet();
+  const inp = document.querySelector('#phFile');
+  if (!inp) return;
+  if (mode === 'camera') inp.setAttribute('capture', 'environment');
+  else inp.removeAttribute('capture');
+  try { inp.click(); } catch (e) {}
+}
+const ph3 = $('#openPhoto3'), ph4 = $('#openPhoto4');
+if (ph3) ph3.addEventListener('click', () => openPhotoQuick('camera'));
+if (ph4) ph4.addEventListener('click', () => openPhotoQuick('gallery'));
 $('#bookSearchBtn').addEventListener('click', () => { if (bookSeg !== 'guide'){ bookSeg = 'guide'; renderBook(); } const inp = $('#guideSearch'); if (inp){ inp.scrollIntoView({block:'center'}); inp.focus(); } });
 $('#calTodayBtn').addEventListener('click', () => { calCursor = parse(TODAY); selectedDay = TODAY; renderCalView(); });
 $('#closeHarvestBottom').addEventListener('click', closeSheet);
