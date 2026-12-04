@@ -478,6 +478,82 @@
   /* 도감 안 3칸 (작물 / 병해충 / 건강) — 375px에서도 글자가 잘리지 않게 조금 줄인다 */
   .seg.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .seg.three .segbtn{min-height:70px;font-size:18px;padding:8px 2px;letter-spacing:-.2px;word-break:keep-all}
+  /* 도감 안 4칸 (작물 / 병해충 / 건강 / 시기별 약·방제) — 320px에서도 글자가 잘리지 않게 2×2로 둔다 */
+  .seg.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seg.four .segbtn{min-height:66px;font-size:19px;padding:8px 4px;letter-spacing:-.2px;word-break:keep-all}
+
+  /* ===== 🐛 시기별 약·방제 — 도감 4번째 메뉴 (건강 도감·병해충과 다른 결) ===== */
+  #segSpray .sph{padding:2px 2px 14px;border-bottom:2px solid #CBB87F;margin:0 0 14px}
+  #segSpray .sph-k{font-size:12px;font-weight:800;letter-spacing:.2em;color:#9A8C60}
+  #segSpray .sph h2{font-family:Jua,system-ui;font-size:33px;line-height:1.1;color:#2C3A2A;
+    margin:7px 0 6px;letter-spacing:-.5px}
+  #segSpray .sph p{margin:0;font-size:16px;line-height:1.55;color:#6C7A66;word-break:keep-all}
+  #segSpray .sph p b{font-weight:800;color:#7E5F14}
+  #segSpray .spf{margin-bottom:8px}
+  #segSpray .spf .chip{font-size:16.5px;padding:9px 13px;word-break:keep-all}
+  .spquick{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px}
+  .spquick .sq-h{flex:none;font-size:15px;font-weight:800;color:#9A8C60;margin-right:2px}
+  .spquick button{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:7px 13px;
+    border:1.5px solid #DCE3CE;border-radius:999px;background:#fff;color:#3F5A34;
+    font-family:Pretendard,system-ui;font-size:16.5px;font-weight:800;line-height:1.2;word-break:keep-all}
+  .spquick button:active{background:#F2F6EA}
+  .spgrp{margin:18px 0 2px}
+  .spgrp-h{display:flex;align-items:baseline;gap:9px;padding:0 2px 8px;border-bottom:2px solid #CBB87F}
+  .spgrp-n{font-size:12px;font-weight:800;color:#B0A377;letter-spacing:.08em}
+  .spgrp-t{font-family:Jua,system-ui;font-size:22px;color:#6B5412;line-height:1}
+  .spgrp-c{margin-left:auto;font-size:13px;color:#9A9482}
+  .splist{display:grid;gap:9px;margin-top:10px}
+  .spcard{display:flex;align-items:center;gap:12px;width:100%;min-width:0;text-align:left;
+    padding:11px 13px;border:2px solid #E6E1CE;border-radius:18px;background:#fff;
+    font-family:Pretendard,system-ui;-webkit-tap-highlight-color:transparent}
+  .spcard:active{background:#FAF7EC}
+  .spcard .spe{flex:none;width:52px;height:52px;border-radius:15px;background:#F4F1E3;
+    display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;overflow:hidden}
+  .spcard .spe img.cimg{width:100%;height:100%;object-fit:cover}
+  .spcard .spb{flex:1;min-width:0}
+  .spcard .spn{font-family:Jua,system-ui;font-size:21px;line-height:1.2;color:#22301F;word-break:keep-all}
+  .spcard .spt{margin-top:3px;font-size:15px;line-height:1.4;color:#8A7B52;font-weight:700;
+    word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .spcard .spc{flex:none;font-size:20px;color:#BFB392}
+  /* 상세 — 🐛 ○○ 시기별 약·방제 */
+  #spraySheet .sp-top{padding:2px 2px 14px;border-bottom:2px solid #CBB87F;margin-bottom:14px}
+  #spraySheet .sp-emo{width:66px;height:66px;border-radius:18px;background:#F4F1E3;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;font-size:36px;line-height:1}
+  #spraySheet .sp-emo img.cimg{width:100%;height:100%;object-fit:cover}
+  #spraySheet .sp-k{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.16em;color:#9A8C60}
+  #spraySheet .sp-name{font-family:Jua,system-ui;font-size:36px;line-height:1.1;color:#22301F;
+    margin:4px 0 6px;letter-spacing:-.6px;word-break:keep-all}
+  #spraySheet .sp-meta{margin:0;font-size:16px;line-height:1.5;color:#5E6F58;word-break:keep-all}
+  #spraySheet .sp-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+  #spraySheet .sp-flow span{font-size:15px;font-weight:800;color:#6B5412;background:#F7F1DC;
+    border-radius:8px;padding:5px 10px;line-height:1.2;word-break:keep-all}
+  #spraySheet .sp-flow i{font-style:normal;color:#C0B183;font-weight:800}
+  .sp-step{border:2px solid #EDE7D2;border-radius:18px;background:#fff;padding:13px 14px;margin-bottom:10px}
+  .sp-step + .sp-step{margin-top:0}
+  .sp-sh{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .sp-no{flex:none;width:29px;height:29px;border-radius:50%;background:#7E5F14;color:#fff;
+    font-family:Pretendard,system-ui;font-weight:800;font-size:16px;line-height:29px;text-align:center}
+  .sp-sn{font-family:Jua,system-ui;font-size:21px;line-height:1.25;color:#4A3A0C;word-break:keep-all}
+  .sp-ss{flex:none;font-size:14.5px;font-weight:800;color:#8A7B52;background:#F7F3E4;
+    border-radius:8px;padding:4px 9px;line-height:1.2;word-break:keep-all}
+  .sp-list{margin:9px 0 0;padding:0;list-style:none}
+  .sp-list li{position:relative;padding-left:16px;font-size:18px;line-height:1.5;color:#33402F;word-break:keep-all}
+  .sp-list li + li{margin-top:8px}
+  .sp-list li:before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#B39A55}
+  .sp-when{margin:6px 0 10px;padding:13px 14px;border:2px dashed #DED4B0;border-radius:18px;background:#FCFAF1}
+  .sp-wh{font-family:Jua,system-ui;font-size:20px;line-height:1.3;color:#6B5412;word-break:keep-all}
+  .sp-wrow{display:flex;align-items:flex-start;gap:9px;margin-top:9px}
+  .sp-ww{flex:none;min-width:96px;font-size:15px;font-weight:800;color:#7E5F14;background:#fff;
+    border:1.5px solid #E4D9B4;border-radius:9px;padding:5px 8px;line-height:1.25;text-align:center;word-break:keep-all}
+  .sp-wl{flex:1;min-width:0;font-size:17px;line-height:1.45;color:#3E4A3B;font-weight:700;word-break:keep-all}
+  .sp-wnote{margin-top:10px;font-size:14.5px;line-height:1.5;color:#9A8C60;word-break:keep-all}
+  .sp-tip{margin:0 0 10px;background:#FFF7E3;border:1.5px solid #F1E1B4;border-radius:16px;
+    padding:11px 13px;font-size:17px;line-height:1.5;color:#7A5E1E;word-break:keep-all}
+  .sp-cau{padding:13px 14px;border:2px solid #E7D9D2;border-radius:18px;background:#FFF9F6}
+  .sp-ch{font-family:Jua,system-ui;font-size:20px;line-height:1.3;color:#9C4A2A;word-break:keep-all}
+  .sp-cau .sp-list li:before{background:#CE9A83}
+  .sp-cau .sp-list li{color:#4A3B35}
+  #spraySheet .sp-src{margin:12px 0 0;font-size:14px;line-height:1.55;color:#A29B8C;word-break:keep-all}
 
   /* ===== 건강 도감 — 작물 도감(네모 카드)과 겹치지 않는 ‘책 인덱스’ 결 ===== */
   #segHealth .hh{padding:2px 2px 14px;border-bottom:1px solid #DDD5C3;margin:0 0 14px}
@@ -1109,10 +1185,11 @@
 
   <!-- 도감 · 병해충 -->
   <section id="view-book" hidden>
-    <div class="seg three" id="bookSeg">
+    <div class="seg four" id="bookSeg">
       <button class="segbtn on" data-seg="guide">📖<br>작물 도감</button>
       <button class="segbtn" data-seg="pest">🩺<br>병해충</button>
       <button class="segbtn" data-seg="health">💚<br>건강 도감</button>
+      <button class="segbtn" data-seg="spray">🐛<br>시기별 약·방제</button>
     </div>
 
     <!-- 작물 도감 -->
@@ -1187,6 +1264,28 @@
       <p class="srch-count" id="healthCount" hidden></p>
       <div id="healthGroups"></div>
       <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr)·국가표준식품성분표·식품의약품안전처 자료를 초보 텃밭 기준으로 줄여 썼어요. 참고용 정보이며, 질환이 있거나 약을 복용 중이면 전문가와 상담하세요.</p>
+    </div>
+
+    <!-- 시기별 약·방제 (작물을 고르면 초기·중기·후기 방제를 한 화면에서) -->
+    <div id="segSpray" hidden>
+      <div class="sph">
+        <div class="sph-k">작물 43가지</div>
+        <h2>시기별 약·방제</h2>
+        <p>작물을 고르면 <b>초기 → 중기 → 후기</b>에 조심할 벌레·병과 달력에 잡힌 약 날짜를 한 화면에서 봐요. 벌레·병 이름으로도 찾을 수 있어요.</p>
+      </div>
+      <div class="searchwrap">
+        <div class="srch">
+          <span class="srch-ic" aria-hidden="true">🔍</span>
+          <input type="text" id="spraySearch" inputmode="text" autocomplete="off" autocorrect="off"
+            spellcheck="false" placeholder="작물·벌레·병 찾기 (진딧물)" aria-label="시기별 약·방제에서 작물이나 벌레·병 이름으로 찾기">
+          <button type="button" class="srch-x" id="spraySearchX" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+      </div>
+      <p class="srch-count" id="sprayCount" hidden></p>
+      <div class="chips spf" id="sprayChips"></div>
+      <div class="spquick" id="sprayQuick"></div>
+      <div id="sprayList"></div>
+      <p class="footnote">농촌진흥청 농사로·국가농작물병해충관리시스템(NCPMS)·농약안전정보시스템의 안전사용기준을 초보 텃밭 기준으로 줄여 썼어요. 약 이름·사용량은 그 약 라벨을 따르세요.</p>
     </div>
   </section>
 
@@ -1681,6 +1780,30 @@
   <div class="hsrc">자료: 농촌진흥청 농사로(https://www.nongsaro.go.kr) · 국가표준식품성분표 · 식품의약품안전처</div>
   <div class="det-foot">
     <button class="bigbtn ghost" id="hsCloseBottom">닫기</button>
+  </div>
+ </div>
+</div>
+
+<!-- 시기별 약·방제 상세 (전체 화면 페이지 · 초기/중기/후기 + 달력 약 일정) -->
+<div class="page" id="spraySheet" role="dialog" aria-modal="true" aria-label="시기별 약·방제">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="spClose">← 뒤로</button>
+    <h2>🐛 시기별 약·방제</h2>
+  </div>
+  <div class="sp-top">
+    <div class="sp-emo" id="spEmoji">🥬</div>
+    <div class="sp-k">🐛 시기별 약·방제</div>
+    <h1 class="sp-name" id="spName">배추</h1>
+    <p class="sp-meta" id="spMeta"></p>
+    <div class="sp-flow" aria-hidden="true">
+      <span>① 초기</span><i>→</i><span>② 중기</span><i>→</i><span>③ 후기</span>
+    </div>
+  </div>
+  <div id="spBody"></div>
+  <p class="sp-src">자료: 농촌진흥청 농사로 「작목별 농작업일정·병해충 방제」 · 국가농작물병해충관리시스템(NCPMS) · 농약안전정보시스템 안전사용기준</p>
+  <div class="det-foot">
+    <button class="bigbtn ghost" id="spCloseBottom">닫기</button>
   </div>
  </div>
 </div>
@@ -3873,6 +3996,150 @@ function pestGuideHTML(name){
   return h;
 }
 
+
+
+/* ---- 🐛 시기별 약·방제 (도감 4번째 메뉴) ---------------------------------
+   2026-12-04 아버님 요청: 도감 메뉴(작물 도감·병해충·건강 도감)에 「시기별
+   약·방제」를 하나 더 두고, 작물을 고르면 초기·중기·후기 방제와 달력에 잡힌
+   약 날짜를 한 화면에서 보게 한다.
+   자료는 도감 상세에 이미 쓰던 PEST_GUIDE(43종 3단계)·PEST_ROUNDS·EXTRA_TASKS를
+   그대로 쓰고, 여기서는 보여 주는 방식만 새로 만든다(내용 중복 없음). */
+let sprayGroup = '전체';
+/* 벌레·병 이름 낱말 — 목록 한 줄 요약과 검색에 함께 쓴다.
+   (긴 낱말을 앞에 두고, 짧은 낱말이 겹치면 긴 쪽만 남긴다: 좀나방 → 나방) */
+const SPRAY_KEYS = ['벼룩잎벌레','배추좀나방','좀나방','파밤나방','담배나방','조명나방','심식나방','콩나방',
+  '감꼭지나방','굴파리','잎굴파리','총채벌레','진딧물','응애','노린재','잎벌레','깍지벌레','매미충',
+  '달팽이','민달팽이','선충','땅강아지','굼벵이','청벌레','배추흰나비','나방','파리',
+  '뿌리혹병','무름병','노균병','탄저병','역병','흰가루병','잿빛곰팡이','검은별무늬병','겹둥근무늬병',
+  '겹무늬병','녹병','잎마름병','잎곰팡이','모자이크병','칼라병','풋마름병','시들음병','빗자루병',
+  '흑색썩음균핵병','검은썩음병','무름'];
+const SPRAY_QUICK = ['진딧물','나방','탄저병','응애','노균병','잿빛곰팡이'];
+function sprayHay(name){
+  const g = PEST_GUIDE[name];
+  const parts = [name].concat(aliasesOf(name));
+  if (g){
+    g.stages.forEach(st => { parts.push(st[0]); st[1].forEach(x => parts.push(x)); });
+    if (g.tip) parts.push(g.tip);
+  }
+  pestRoundsOf(name).forEach(r => parts.push(r.label));
+  return normQ(parts.join(' '));
+}
+/* 작물 이름·별칭·초성(cropMatches) + 벌레·병 이름('진딧물', '탄저병') */
+function sprayMatches(c, rawQ){
+  if (cropMatches(c, rawQ)) return true;
+  const q = normQ(rawQ);
+  if (!q || isChoQuery(q)) return false;
+  return sprayHay(c.name).indexOf(q) !== -1;
+}
+/* 목록 한 줄: 대표 벌레·병 3~4개 */
+function sprayTargets(name){
+  const hay = sprayHay(name);
+  let found = SPRAY_KEYS.filter(k => hay.indexOf(normQ(k)) !== -1);
+  /* 긴 낱말이 있으면 그 안에 들어 있는 짧은 낱말은 뺀다(좀나방 O, 나방 X) */
+  found = found.filter((k, i) => !found.some((o, j) => j !== i && o.length > k.length && o.indexOf(k) !== -1));
+  const out = found.map(k => ({k, at: hay.indexOf(normQ(k))}))
+    .sort((a, b) => a.at - b.at).map(o => o.k);
+  return out.slice(0, 4).join(' · ');
+}
+function sprayGroupList(key){
+  if (key === '내 텃밭 작물'){
+    const mine = activeEntries().map(e => e.crop);
+    return CROPS.filter(c => mine.indexOf(c.name) !== -1 && PEST_GUIDE[c.name]);
+  }
+  return CROPS.filter(c => (key === '전체' || c.group === key) && PEST_GUIDE[c.name]);
+}
+function sprayFiltered(q){
+  const list = sprayGroupList(sprayGroup).filter(c => sprayMatches(c, q));
+  if (!normQ(q)) return list;
+  return list.map((c, i) => ({c, i, s: scoreOf(c, q)}))
+    .sort((a, b) => a.s - b.s || a.i - b.i).map(o => o.c);
+}
+function spraySections(list){
+  if (sprayGroup === '내 텃밭 작물') return [{name:'내 텃밭 작물', list:list}];
+  if (sprayGroup !== '전체') return [{name:sprayGroup, list:list}];
+  return GROUPS.map(g => ({name:g, list:list.filter(c => c.group === g)})).filter(x => x.list.length);
+}
+function renderSpray(){
+  $('#sprayChips').innerHTML = ['전체','내 텃밭 작물'].concat(GROUPS).map(g =>
+    '<button type="button" class="chip ' + (g === sprayGroup ? 'on' : '') + '" data-sgrp="' + g + '">' + g + '</button>').join('');
+  const q = ($('#spraySearch').value || '').trim();
+  $('#spraySearchX').hidden = !q;
+  $('#sprayQuick').innerHTML = q ? '' :
+    '<span class="sq-h">벌레·병으로 찾기</span>' +
+    SPRAY_QUICK.map(k => '<button type="button" data-squick="' + k + '">' + k + '</button>').join('');
+  const list = sprayFiltered(q);
+  $('#sprayCount').hidden = !q || !list.length;
+  $('#sprayCount').textContent = (!q || !list.length) ? '' : countText(list.length, q);
+  if (!list.length){
+    $('#sprayList').innerHTML = '<div class="srch-empty">' +
+      '<div class="se-ic" aria-hidden="true">🔍</div>' +
+      '<div class="se-t">찾는 작물이나 벌레·병이 없어요.<br>다른 이름으로 찾아보세요.</div>' +
+      '<div class="se-s">이 벌레·병으로 찾아보세요</div>' +
+      '<div class="chips">' + SPRAY_QUICK.map(k =>
+        '<button type="button" class="chip" data-squick="' + k + '">' + k + '</button>').join('') +
+      '</div></div>';
+    return;
+  }
+  $('#sprayList').innerHTML = spraySections(list).map((sec, gi) => {
+    const rows = sec.list.map(c => {
+      const tgt = sprayTargets(c.name);
+      return '<button type="button" class="spcard" data-spray="' + c.name + '" aria-label="' + c.name + ' 시기별 약·방제 보기">' +
+        '<span class="spe" aria-hidden="true">' + cropThumb(c.name) + '</span>' +
+        '<span class="spb"><span class="spn">' + c.name + '</span>' +
+        (tgt ? '<span class="spt">' + esc(tgt) + '</span>' : '') + '</span>' +
+        '<span class="spc" aria-hidden="true">›</span></button>';
+    }).join('');
+    return '<div class="spgrp">' +
+      '<div class="spgrp-h"><span class="spgrp-n">' + pad(gi + 1) + '</span>' +
+      '<span class="spgrp-t">' + sec.name + '</span>' +
+      '<span class="spgrp-c">' + sec.list.length + '가지</span></div>' +
+      '<div class="splist">' + rows + '</div></div>';
+  }).join('');
+}
+const SPRAY_CAUTION = [
+  '같은 성분 약만 계속 쓰면 벌레가 견뎌요. 성분(계통)을 바꿔 가며 번갈아 뿌리세요(교호살포).',
+  '라벨에 적힌 사용량·사용 횟수·수확 전 사용 금지일수를 꼭 지키세요. 숫자는 그 약 라벨이 우선이에요.',
+  '그 작물에 등록된 약인지(라벨에 작물 이름이 있는지) 먼저 확인하고 뿌리세요.',
+  '꽃이 핀 때와 바람 부는 날은 피하고, 꿀벌·개울·논으로 약물이 흘러들지 않게 하세요.',
+  '뿌릴 때는 마스크·장갑·방제복을 입고, 뿌린 뒤에는 손과 얼굴을 씻으세요.'
+];
+function sprayDetailHTML(name){
+  const g = PEST_GUIDE[name];
+  if (!g) return '';
+  let h = '';
+  g.stages.forEach((st, i) => {
+    const raw = String(st[0] || '');
+    const m = raw.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    const head = (m ? m[1] : raw).trim();
+    const sub = m ? m[2].trim() : '';
+    h += '<div class="sp-step"><div class="sp-sh"><span class="sp-no">' + (i + 1) + '</span>' +
+      '<span class="sp-sn">' + esc(head) + '</span>' +
+      (sub ? '<span class="sp-ss">' + esc(sub) + '</span>' : '') + '</div>' +
+      '<ul class="sp-list">' + st[1].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+  });
+  if (g.tip) h += '<div class="sp-tip">💡 ' + esc(g.tip) + '</div>';
+  const rounds = pestRoundsOf(name);
+  if (rounds.length){
+    h += '<div class="sp-when"><div class="sp-wh">🗓 달력에 잡힌 약 일정</div>' +
+      rounds.map(r => '<div class="sp-wrow"><span class="sp-ww">' + esc(r.when) + '</span>' +
+        '<span class="sp-wl">' + esc(r.label) + '</span></div>').join('') +
+      '<div class="sp-wnote">내 텃밭에 이 작물을 심으면 이 날짜가 달력에 약 일정으로 잡혀요.</div></div>';
+  }
+  h += '<div class="sp-cau"><div class="sp-ch">⚠️ 교호살포 · 안전사용 주의사항</div>' +
+    '<ul class="sp-list">' + SPRAY_CAUTION.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+  return h;
+}
+function openSpray(name){
+  const c = CROPS.find(x => x.name === name);
+  if (!c || !PEST_GUIDE[name]) return;
+  const days = harvestDaysText(name) || ((GUIDE[name] || {}).days || '');
+  $('#spEmoji').innerHTML = cropThumb(c.name);
+  $('#spName').textContent = c.name;
+  $('#spMeta').textContent = c.group + (days ? (days.slice(-1) === '일' ? ' · 재배 ' + days : ' · ' + days) : '') +
+    (c.tree ? ' · 달마다 하는 방제' : ' · 심은 날부터 세는 방제');
+  $('#spBody').innerHTML = sprayDetailHTML(name);
+  showSheet('#spraySheet');
+}
 
 /* 도감 상세 — 🌱 함께 심으면 좋아요 / ⚠️ 피해야 할 작물·연작 주의 카드 */
 function compCardsHTML(name){
@@ -6505,9 +6772,11 @@ function renderBook(){
   $('#segGuide').hidden = bookSeg !== 'guide';
   $('#segPest').hidden = bookSeg !== 'pest';
   $('#segHealth').hidden = bookSeg !== 'health';
+  $('#segSpray').hidden = bookSeg !== 'spray';
   if (bookSeg === 'guide') renderGuide();
   if (bookSeg === 'pest') renderPest();
   if (bookSeg === 'health') renderHealth();
+  if (bookSeg === 'spray') renderSpray();
 }
 
 /* ---- 달력 ---- */
@@ -7748,7 +8017,7 @@ function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJour
    닫기로 닫을 때는 남은 표시를 history.back()으로 걷어 히스토리가 남지 않게 한다.
    (창의 겹침은 메모리에 쌓아 두고, history 표시는 ‘창이 열려 있는 동안 한 칸’만
     둔다 — 창마다 한 칸씩 쌓으면 화면 안에서 닫았다 다시 열 때 히스토리가 꼬인다.) */
-const SHEETS = ['#sheet','#plantStep2','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet'];
+const SHEETS = ['#sheet','#plantStep2','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet','#spraySheet'];
 const overlayStack = [];           /* 열린 창 — 뒤가 맨 위 */
 let backCleanupTimer = 0, backIgnoreUntil = 0;
 
@@ -7909,6 +8178,12 @@ document.addEventListener('click', ev => {
   if (hh){ openHealth(hh.dataset.health); return; }
   const hq = ev.target.closest('[data-hquick]');
   if (hq){ $('#healthSearch').value = hq.dataset.hquick; renderHealth(); window.scrollTo(0, 0); return; }
+  const sgr = ev.target.closest('[data-sgrp]');
+  if (sgr){ sprayGroup = sgr.dataset.sgrp; renderSpray(); return; }
+  const sqk = ev.target.closest('[data-squick]');
+  if (sqk){ $('#spraySearch').value = sqk.dataset.squick; renderSpray(); window.scrollTo(0, 0); return; }
+  const spk = ev.target.closest('[data-spray]');
+  if (spk){ openSpray(spk.dataset.spray); return; }
 });
 
 $('#gsClose').addEventListener('click', closeSheet);
@@ -8348,6 +8623,7 @@ document.addEventListener('input', ev => {
   if (id === 'guideSearch'){ renderGuide(); return; }
   if (id === 'pestSearch'){ renderPest(); return; }
   if (id === 'healthSearch'){ renderHealth(); return; }
+  if (id === 'spraySearch'){ renderSpray(); return; }
   if (id === 'growSearch' || id === 'mySearch'){
     gardenQ = ev.target.value || '';
     refreshGardenLists();
@@ -8377,6 +8653,13 @@ $('#healthSearchX').addEventListener('click', () => {
   renderHealth();
   $('#healthSearch').focus();
 });
+$('#spraySearchX').addEventListener('click', () => {
+  $('#spraySearch').value = '';
+  renderSpray();
+  $('#spraySearch').focus();
+});
+$('#spClose').addEventListener('click', closeSheet);
+$('#spCloseBottom').addEventListener('click', closeSheet);
 $('#hsClose').addEventListener('click', closeSheet);
 $('#hsCloseBottom').addEventListener('click', closeSheet);
 $('#psClose').addEventListener('click', closeSheet);
