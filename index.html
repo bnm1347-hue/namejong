@@ -1168,7 +1168,7 @@
   var KEY = 'splashShown';                     /* 이번에 앱을 연 뒤 스플래시를 이미 띄웠는지 */
   var reduced = false;
   try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
-  var HOLD = reduced ? 500 : 1100;             /* 머무는 시간 — 애니메이션을 줄이면 0.5초 */
+  var HOLD = reduced ? 500 : 1000;             /* 머무는 시간 — 애니메이션을 줄이면 0.5초 */
   var FADE = reduced ? 0 : 300;                /* 사라지는 시간 (총 1.4초, 1.6초를 넘기지 않는다) */
 
   var removed = false, holdTimer = 0;
