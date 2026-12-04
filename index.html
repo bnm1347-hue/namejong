@@ -3027,7 +3027,7 @@ function bundleCard(e, it){
       '<div class="body"><div class="crop">' + esc(t.crop ? t.crop : '내가 적은 일') + ' · ' + esc(ti.name) + '</div>' +
       '<div class="label">' + pill(todoKindOf(t)) + esc(todoText(t)) + '</div>' +
       '<div class="when">' + when + '<span class="wdot">·</span><span class="wdate">내가 적은 할 일</span></div></div>' +
-      '<button class="check sm' + (done ? ' on' : '') + '" data-chk="' + esc(it.date) + '|' + esc(t.id) + '" aria-label="완료">✓</button></div>' +
+      '<button class="check sm' + (done ? ' on' : '') + '" data-chk="' + esc('todo:' + it.date) + '|' + esc(t.id) + '" aria-label="완료">✓</button></div>' +
       '<div class="dact">' +
         '<button type="button" data-qtodoedit="' + it.date + '|' + esc(t.id) + '">✏️ 고치기</button>' +
         '<button type="button" class="warn" data-qtododel="' + it.date + '|' + esc(t.id) + '">🗑 지우기</button></div>' +
@@ -7798,6 +7798,23 @@ function todoKeysOfId(id){
   }
   return out;
 }
+/* 예전 「오늘 할 일 전체 보기」에서 체크한 기록은 열쇠 모양이 달라(done:todo:<날짜>:todo:<id>)
+   달력·오늘 목록에서 안 보였다. 값은 그대로 옮겨 주고 옛 열쇠만 지운다(한 번만 하면 된다). */
+function migrateDoneKeys(){
+  const bad = [];
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.indexOf('done:todo:') === 0 && k.indexOf(':todo:', 10) > 0) bad.push(k);
+  }
+  bad.forEach(k => {
+    const p = k.split(':');                       /* done : todo : 날짜 : todo : id */
+    if (p.length === 5 && p[3] === 'todo'){
+      const good = 'done:todo:' + p[2] + ':' + p[4];
+      if (localStorage.getItem(good) !== '1') localStorage.setItem(good, '1');
+    }
+    localStorage.removeItem(k);
+  });
+}
 function saveTodoNow(){
   if (!todoTarget || todoSaving) return;               /* 저장 버튼을 두 번 눌러도 한 개만 남게 */
   const txt = ($('#todoText').value || '').trim();
@@ -10415,6 +10432,7 @@ $('#onboardPlant').addEventListener('click', () => { openSheet(); });
 
 /* ---- 시작 ---- */
 (function init(){
+  migrateDoneKeys();
   const now = new Date();
   $('#todayLabel').textContent = (now.getMonth()+1)+'월 '+now.getDate()+'일 '+DOW[now.getDay()]+'요일';
   $('#wkDates').textContent = WEEKEND.sat.slice(5).replace('-','/') + ' 토 · ' + WEEKEND.sun.slice(5).replace('-','/') + ' 일';
