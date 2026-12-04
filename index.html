@@ -6374,7 +6374,9 @@ function icsNowUtc(){
 function hourText(h){ return Number(h) === 19 ? '저녁 7시' : '오전 ' + h + '시'; }
 function icsPlan(){
   const cfg = alarmDraft || alarm;
-  const kinds = (cfg && cfg.kinds && cfg.kinds.length) ? cfg.kinds : ALARM_KINDS.slice();
+  /* 캘린더에는 물주기·약·비료·수확을 모두 넣는다(이름 바꾸기·숨김은 이미 자동 일정에 반영됨).
+     채팅 알림의 종류 설정과는 따로 둔다 — 캘린더는 "언제 밭에 가면 되는지"를 한 번에 보여 주는 용도다. */
+  const kinds = ['med', 'fert', 'water', 'harv'];
   const hour = Number(cfg && cfg.hour) || 7;
   const lead = Number(cfg && cfg.leadDays) || 0;
   const evs = [];
@@ -6439,11 +6441,11 @@ function icsNote(msg, kind){
 function downloadIcs(){
   const built = buildIcs();
   if (!built.count){
-    icsNote('지금은 넣을 일정이 없어요. 「내 텃밭」에 작물을 심고, 위에서 받을 종류(약·수확·웃거름·물주기)를 하나 이상 골라 주세요.');
+    icsNote('지금은 넣을 일정이 없어요. 「내 텃밭」에 작물을 심으면 앞으로 60일의 물주기·약·비료·수확 일정이 담겨요.');
     return;
   }
   downloadFile('naemojong-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
-  icsNote('앞으로 60일 일정 ' + built.count + '개를 담았어요 · 알림 ' + hourText(built.plan.hour) +
+  icsNote('앞으로 60일 일정 ' + built.count + '개(물주기·약·비료·수확)를 담았어요 · 알림 ' + hourText(built.plan.hour) +
     (built.plan.lead > 0 ? ' · ' + built.plan.lead + '일 전에도' : '') +
     ' — 내려받은 파일을 눌러 캘린더에 추가하세요.', 'ok');
 }
