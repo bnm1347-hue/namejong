@@ -5750,13 +5750,13 @@ function growCurrent(entry, info, sch){
 }
 /* 펼친 단계는 작물(entry)마다 기억한다 — 0이면 모두 접힘 */
 const growOpen = {};
-function growOpenOf(entry, info, sch, cur){
+function growOpenOf(entry, cur){
   const v = growOpen[entry.id];
   return (v === undefined) ? cur : v;
 }
 
 /* 접힌 박스: 단계 이름 + 마지막/다음 일정 한두 줄 */
-function growBoxLines(entry, s, isTree){
+function growBoxLines(s, isTree){
   const out = [];
   if (s.plant) out.push(mdShort(s.plant) + ' 심음');
   const when = it => isTree ? (it.span || (it.month + '월')) : mdShort(it.date);
@@ -5781,7 +5781,7 @@ function growBoxHtml(entry, s, open, cur, isTree){
       (s.n === cur ? '<span class="gs-now">지금</span>' : '') +
       '<span class="gs-arw" aria-hidden="true">' + (open ? '▾' : '▸') + '</span></span>' +
     '<span class="gs-t">' + esc(s.name) + '</span>' +
-    growBoxLines(entry, s, isTree).map(l => '<span class="gs-l">' + esc(l) + '</span>').join('') +
+    growBoxLines(s, isTree).map(l => '<span class="gs-l">' + esc(l) + '</span>').join('') +
     '</button>';
 }
 /* 펼친 단계의 상세 일정 행: `12.6 (일) 손질 — 솎아내기 (잎끼리 닿지 않게)` */
@@ -5823,7 +5823,7 @@ function harvestOf(sch){
   return {start:h.date, end: h.harvEnd || h.date};
 }
 
-function growBadge(entry, info, sch){
+function growBadge(info, sch){
   if (info.months) return '<div class="gdd"><b>월간 일정</b><small>해마다 반복</small></div>';
   const h = harvestOf(sch);
   if (!h) return '';
@@ -5846,7 +5846,7 @@ function growCard(e){
   const isTree = !!info.months;
   const st = growStages(e, info, sch);
   const cur = growCurrent(e, info, sch);
-  const openN = growOpenOf(e, info, sch, cur);
+  const openN = growOpenOf(e, cur);
   const openSt = st.find(s => s.n === openN) || null;
   const h = harvestOf(sch);
   let body;
@@ -5874,7 +5874,7 @@ function growCard(e){
     '<div class="grow-head">' +
       '<div class="gemo">' + info.emoji + '</div>' +
       '<div class="gbody"><div class="gname">' + esc(e.crop) + '</div></div>' +
-      growBadge(e, info, sch) +
+      growBadge(info, sch) +
     '</div>' +
     '<div class="gmeta">심은 날 ' + String(e.date).replace(/-/g, '.') + ' · ' + e.count + unitOf(e) + '</div>' +
     body +
@@ -5888,7 +5888,7 @@ function toggleGrowStage(entryId, n){
   const info = cropInfo(e.crop);
   const sch = scheduleOf(e);
   const cur = growCurrent(e, info, sch);
-  const now = growOpenOf(e, info, sch, cur);
+  const now = growOpenOf(e, cur);
   growOpen[e.id] = (now === n) ? 0 : n;
   const cards = document.querySelectorAll('#growList .grow');
   for (let i = 0; i < cards.length; i++){
