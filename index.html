@@ -1490,6 +1490,33 @@ h1,h2,h3,.jua,.v8h{font-family:Pretendard,system-ui,-apple-system,sans-serif;fon
 .mrow .mt i{display:block;font-size:11px;color:#93A08C;font-style:normal;margin-top:2px}
 .mrow .mc{color:#C3CCC0;font-size:15px}
 
+
+/* 홈 상단: 흰 바 + 흰 날씨 카드(새싹 사진 페이드) */
+.home-head{align-items:center;padding:calc(10px + env(safe-area-inset-top)) 2px 10px}
+.head-right{display:flex;align-items:center;gap:6px}
+.region-chip{display:inline-flex;align-items:center;gap:1px;border:0;background:none;
+  font-size:12.5px;font-weight:700;color:#5A6B5C;padding:5px 2px;white-space:nowrap}
+.region-chip svg{width:12px;height:12px;fill:none;stroke:#86957F;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn.plain{width:32px;height:32px;background:none;border:0;box-shadow:none}
+.iconbtn.plain .ic-bell{width:21px;height:21px;stroke:#3D5A42}
+.wxcard{position:relative;background:#fff;border:1px solid #F0F4EA;border-radius:20px;overflow:hidden;
+  padding:14px 0 14px 16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(28,56,32,.06)}
+.wxcard-in{display:flex;align-items:stretch;gap:4px;min-height:104px}
+.wx-left{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding-right:4px}
+.wx-row{display:flex;align-items:center;gap:7px}
+.wxcard .wxe{font-size:22px;line-height:1;filter:none}
+.wxcard .wxt{font-size:30px;font-weight:800;color:#17251A;letter-spacing:-1.2px;text-shadow:none;line-height:1}
+.wxcard .wxc{font-size:13px;font-weight:600;color:#6E7F6C;margin-top:2px;text-shadow:none}
+.wxcard .wx-sub{font-size:11px;color:#9AA79A;margin-top:4px;font-weight:600}
+.wxcard .wx-note{margin-top:9px;font-size:12.5px;font-weight:800;color:#2C7137;background:none;
+  padding:0;border-radius:0;max-width:100%;line-height:1.4;box-shadow:none;align-self:flex-start}
+.wxcard .wx-note.rain{color:#2B5C86}
+.wxcard .wx-note.wind{color:#7A5A28}
+.wx-photo{width:126px;flex:none;margin:-14px 0 -14px -8px;position:relative}
+.wx-photo img{width:100%;height:100%;object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 36%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 36%)}
+.wx-below{margin:0 4px 12px}
 </style>
 </head>
 <body>
@@ -1506,31 +1533,33 @@ h1,h2,h3,.jua,.v8h{font-family:Pretendard,system-ui,-apple-system,sans-serif;fon
         </svg>
         <span>초록하루</span>
       </div>
-      <button class="iconbtn" id="openAlarm" type="button" aria-label="알림 설정 열기">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-bell">
-          <path d="M12 3.4a5.1 5.1 0 0 0-5.1 5.1v3.8L5.3 15.5h13.4l-1.6-3.2V8.5A5.1 5.1 0 0 0 12 3.4z"/>
-          <path d="M9.9 18.4a2.2 2.2 0 0 0 4.2 0"/>
-        </svg>
-        <i class="bdot" aria-hidden="true"></i>
-      </button>
-    </div>
-
-    <!-- 날씨 배너 (하늘·언덕·오두막 일러스트) -->
-    <div class="wxhero">
-      <button class="wx-region" id="regionBtn" type="button" aria-label="지역 고르기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></svg>
-        <span id="regionName">경남 산청군</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M6 9.5l6 6 6-6"/></svg>
-      </button>
-
-      <div class="wx-main">
-        <span class="wxe" id="wxEmoji" aria-hidden="true">☀️</span>
-        <b class="wxt" id="wxTemp">--°</b>
-        <span class="wxc" id="wxCond">맑음</span>
+      <div class="head-right">
+        <button class="region-chip" id="regionBtn" type="button" aria-label="지역 고르기">
+          <span id="regionName">경남 (산청)</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
+        <button class="iconbtn plain" id="openAlarm" type="button" aria-label="알림 설정 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-bell">
+            <path d="M12 3.4a5.1 5.1 0 0 0-5.1 5.1v3.8L5.3 15.5h13.4l-1.6-3.2V8.5A5.1 5.1 0 0 0 12 3.4z"/>
+            <path d="M9.9 18.4a2.2 2.2 0 0 0 4.2 0"/>
+          </svg>
+        </button>
       </div>
-      <div class="wx-sub" id="wxSub"></div>
-      <div class="wx-note" id="wxNote">날씨를 불러오는 중이에요</div>
     </div>
+
+    <!-- 오늘 날씨 -->
+    <div class="wxcard">
+      <div class="wxcard-in">
+        <div class="wx-left">
+          <div class="wx-row"><span class="wxe" id="wxEmoji" aria-hidden="true">☀️</span><b class="wxt" id="wxTemp">--°</b></div>
+          <div class="wxc" id="wxCond">맑음</div>
+          <div class="wx-sub" id="wxSub"></div>
+          <div class="wx-note" id="wxNote">날씨를 불러오는 중이에요</div>
+        </div>
+        <div class="wx-photo" aria-hidden="true"><img src="./assets/seedling.webp" alt=""></div>
+      </div>
+    </div>
+
     <div class="wx-below">
       <span class="wx-attr" id="wxAttr"></span>
       <button class="wxretry" id="wxRetry" type="button" hidden>다시 시도</button>
