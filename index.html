@@ -199,6 +199,13 @@
   .calleg .dot{position:static;display:inline-block;margin-right:6px;vertical-align:1px}
   /* 날짜 아래 '할 일' 카드 — 고치기·지우기를 카드 아래 한 줄에 둔다 */
   .dcard{padding:16px 16px 12px;margin-bottom:12px}
+  /* 체크(완료)해도 카드는 목록에 그대로 둔다 — 줄을 긋고 흐리게, 체크 버튼은 또렷하게 (2026-12-04 요청) */
+  .dcard.isdone{background:#FBF9F3}
+  .dcard.isdone .body{opacity:.55}
+  .dcard.isdone .label{text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:#8C9486}
+  .dcard.isdone .emoji{filter:grayscale(.85);opacity:.65}
+  .bsec-prev .pv-row.isdone .pv,.bsec-prev .pv-row.isdone .pt{color:#9AA395}
+  .bsec-prev .pv-row.isdone .pt{text-decoration:line-through;text-decoration-thickness:2px}
   .dact{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;padding-top:10px;
     border-top:1px solid var(--line)}
   .dact button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #DDE4D8;
@@ -740,7 +747,7 @@
   .drow .label{font-size:20px;font-weight:700;line-height:1.35;word-break:keep-all}
   .drow .when{font-size:16px;color:var(--muted);margin-top:4px}
   .drow.past .label{color:#8A8478;font-weight:500}
-  .drow.done .label{color:#9AA395}
+  .drow.done .label{color:#9AA395;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#B4BBAE}
   .drow.done .when{color:#B4B7AC}
   .det-foot{background:#FFFDF8;padding-top:12px}
   .footnote{font-size:15px;color:#A29B8C;line-height:1.6;margin-top:18px;word-break:keep-all}
@@ -2917,19 +2924,18 @@ function computeBuckets(){
   const inWeekend = d => d >= WEEKEND.sat && d <= WEEKEND.sun;
 
   entries.forEach(e => scheduleOf(e).forEach(it => {
-    if (isDone(e.id, it.key)) return;
     if (it.treePast) return;                       // 나무: 올해 지난 일은 목록에 안 띄움
     if (it.kind === 'harv'){
       const end = it.harvEnd || (it.month ? addDays(it.date, 60) : it.date);
       if (TODAY > addDays(end, 14)) return;        // 수확 때가 한참 지난 건 넘어감
     }
     const diff = dayDiff(TODAY, it.date);
-    const row = {e, it, diff};
+    const row = {e, it, diff, done:isDone(e.id, it.key)};
     /* 나무의 ‘지금 하는 일’은 날짜(그 달 1일)가 지났어도 밀린 일이 아니다 */
     if (it.month && it.treeNow){ (inWeekend(TODAY) ? weekend : today).push(row); return; }
     const hEnd = it.kind === 'harv' ? (it.harvEnd || it.date) : null;
     const ongoing = !!hEnd && it.date <= TODAY && TODAY <= hEnd;   // 지금 수확 기간
-    if (it.kind === 'harv' && diff <= 30 && hEnd >= TODAY) harvest.push(row);
+    if (it.kind === 'harv' && !row.done && diff <= 30 && hEnd >= TODAY) harvest.push(row);
     if (it.date < TODAY && !ongoing){
       overdue.push(row);                           // 밀린 일은 따로 — 주말 묶음을 불리지 않게
     } else if (it.date === TODAY || ongoing){
@@ -2943,11 +2949,10 @@ function computeBuckets(){
 
   /* 달력에서 직접 적은 할 일도 같은 묶음에 넣는다 — 배지·체크·고치기가 자동 일정과 똑같이 된다 */
   allTodos().forEach(({date, t}) => {
-    if (isTodoDone(date, t.id)) return;
     const diff = dayDiff(TODAY, date);
     const unfiled = {id:'todo:' + date, crop:(t.crop || ''), count:'', unit:''};
     const it = {key:'todo:' + t.id, label:t.title, kind:todoKindOf(t), date:date, todo:t, isTodo:true};
-    const row = {e:unfiled, it, diff, todo:t, tdate:date};
+    const row = {e:unfiled, it, diff, todo:t, tdate:date, done:isTodoDone(date, t.id)};
     if (date < TODAY){
       if (diff >= -7) overdue.push(row);
     } else if (date === TODAY){
@@ -2991,9 +2996,9 @@ function bucketRows(kind){
        : kind === 'overdue' ? b.overdue : b.week;
 }
 function bundleSummaryHtml(kind, arr){
-  const B = BUNDLES[kind], n = arr.length;
+  const B = BUNDLES[kind], n = arr.length, doneN = arr.filter(x => x.done).length;
   const prev = arr.slice(0, 2).map(x =>
-    '<span class="pv-row"><span class="pv">' + esc(x.todo ? (x.todo.crop || '내가 적은 일') : x.e.crop) + '</span>' +
+    '<span class="pv-row' + (x.done ? ' isdone' : '') + '"><span class="pv">' + esc(x.todo ? (x.todo.crop || '내가 적은 일') : x.e.crop) + '</span>' +
     '<span class="pt">' + esc(bundleLabel(x.e, x.it)) + '</span>' +
     '<span class="pd">' + relBadge(bundleRel(x.it, x.diff)) + '</span></span>').join('');
   return '<button class="bsec" type="button" data-bundle="' + kind + '" aria-label="' +
@@ -3004,7 +3009,7 @@ function bundleSummaryHtml(kind, arr){
       '<span class="bc" aria-hidden="true">›</span>' +
     '</span>' +
     '<span class="bsec-meta">' +
-      '<span class="bn' + (n ? '' : ' none') + '">' + (n ? (B.unit || '할 일') + ' ' + n + '개' : (B.unit || '할 일') + ' 없음') + '</span>' +
+      '<span class="bn' + (n ? '' : ' none') + '">' + (n ? (B.unit || '할 일') + ' ' + n + '개' + (doneN ? ' · 완료 ' + doneN : '') : (B.unit || '할 일') + ' 없음') + '</span>' +
       '<span class="bs">' + (n ? '눌러서 전체 보기' : '지금은 할 일이 없어요') + '</span>' +
     '</span>' +
     (n ? '<span class="bsec-prev">' + prev + '</span>' : '') +
@@ -3014,24 +3019,25 @@ function bundleSummaryHtml(kind, arr){
 function bundleCard(e, it){
   const diff = dayDiff(TODAY, it.date);
   const rel = bundleRel(it, diff);
+  const done = it.isTodo ? isTodoDone(it.date, it.todo.id) : isDone(e.id, it.key);
   const when = it.month ? whenHTML(rel, it.span) : whenHTML(rel, it.date.slice(5).replace('-','/'));
   if (it.isTodo){
     const t = it.todo, ti = todoTypeInfo(t.type || 'etc');
-    return '<div class="card dcard"><div class="task"><div class="emoji">' + (t.crop ? cropThumb(t.crop) : ti.emoji) + '</div>' +
+    return '<div class="card dcard' + (done ? ' isdone' : '') + '"><div class="task"><div class="emoji">' + (t.crop ? cropThumb(t.crop) : ti.emoji) + '</div>' +
       '<div class="body"><div class="crop">' + esc(t.crop ? t.crop : '내가 적은 일') + ' · ' + esc(ti.name) + '</div>' +
       '<div class="label">' + pill(todoKindOf(t)) + esc(todoText(t)) + '</div>' +
       '<div class="when">' + when + '<span class="wdot">·</span><span class="wdate">내가 적은 할 일</span></div></div>' +
-      '<button class="check sm" data-chk="' + e.id + '|' + it.key + '" aria-label="완료">✓</button></div>' +
+      '<button class="check sm' + (done ? ' on' : '') + '" data-chk="' + esc(it.date) + '|' + esc(t.id) + '" aria-label="완료">✓</button></div>' +
       '<div class="dact">' +
         '<button type="button" data-qtodoedit="' + it.date + '|' + esc(t.id) + '">✏️ 고치기</button>' +
         '<button type="button" class="warn" data-qtododel="' + it.date + '|' + esc(t.id) + '">🗑 지우기</button></div>' +
       '</div>';
   }
-  return '<div class="card dcard"><div class="task"><div class="emoji">' + cropThumb(e.crop) + '</div>' +
+  return '<div class="card dcard' + (done ? ' isdone' : '') + '"><div class="task"><div class="emoji">' + cropThumb(e.crop) + '</div>' +
     '<div class="body"><div class="crop">' + esc(e.crop) + ' · ' + e.count + unitOf(e) + '</div>' +
     '<div class="label">' + pill(it.kind) + esc(bundleLabel(e, it)) + '</div>' +
     '<div class="when">' + when + '</div></div>' +
-    '<button class="check sm" data-chk="' + e.id + '|' + it.key + '" aria-label="완료">✓</button></div>' +
+    '<button class="check sm' + (done ? ' on' : '') + '" data-chk="' + e.id + '|' + it.key + '" aria-label="완료">✓</button></div>' +
     (it.kind === 'harv' ? '' : '<div class="dact">' +
       '<button type="button" data-baedit="' + e.id + '|' + it.key + '">✏️ 고치기</button>' +
       '<button type="button" class="warn" data-badel="' + e.id + '|' + it.key + '">🗑 빼기</button></div>') +
@@ -3042,9 +3048,10 @@ function renderBundleList(){
   if (!page || !bundleKind || !page.classList.contains('show')) return;
   const B = BUNDLES[bundleKind];
   const rows = bucketRows(bundleKind);
+  const doneN = rows.filter(x => x.done).length;
   $('#bundleTitle').textContent = B.name;
   $('#bundleCount').textContent = rows.length
-      ? (B.unit || '할 일') + ' ' + rows.length + '개 · 체크하면 오늘 화면과 달력에 바로 반영돼요'
+      ? (B.unit || '할 일') + ' ' + rows.length + '개' + (doneN ? ' · 완료 ' + doneN + '개' : '') + ' · 체크하면 줄이 그어져요'
       : (B.unit || '할 일') + ' 없음';
   $('#bundleList').innerHTML = rows.length
       ? rows.map(x => bundleCard(x.e, x.it)).join('')
@@ -6934,6 +6941,8 @@ const TODO_TYPES = [
   {id:'etc',   name:'기타',     emoji:'📝'}
 ];
 const TODO_KIND = {water:'water', weed:'weed', spray:'med', fert:'fert', trim:'work', harv:'harv', etc:'work'};
+/* 반대 방향 — 자동 일정(stepId)을 고칠 때 그 일정의 종류를 읽기 전용으로 보여 준다 */
+const KIND_TO_TYPE = {water:'water', weed:'weed', med:'spray', fert:'fert', work:'trim', harv:'harv'};
 function todoTypeInfo(id){
   return TODO_TYPES.find(x => x.id === id) || TODO_TYPES[TODO_TYPES.length - 1];
 }
@@ -6986,6 +6995,8 @@ function renderTodoCropOptions(){
   if (!sel) return;
   const names = [];
   activeEntries().forEach(e => { if (names.indexOf(e.crop) < 0) names.push(e.crop); });
+  /* 고치기로 연 할 일의 작물이 이미 수확 끝났거나 텃밭 목록에 없어도 이름은 그대로 보여 준다 */
+  if (todoDraft.crop && names.indexOf(todoDraft.crop) < 0) names.push(todoDraft.crop);
   names.sort((a,b)=> a.localeCompare(b, 'ko'));
   sel.innerHTML = '<option value="">(작물 없이)</option>' +
     names.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
@@ -7028,7 +7039,7 @@ function renderCal(){
   const entries = activeEntries();
   const marks = {};
   entries.forEach(e => scheduleOf(e).forEach(it => {
-    if (isDone(e.id, it.key)) return;
+    /* 완료한 일도 날짜 점을 남긴다 — 체크했다고 그 날이 비어 보이지 않게 */
     if (it.treePast) return;
     (marks[it.date] = marks[it.date] || []).push(it.kind);
   }));
@@ -7038,7 +7049,7 @@ function renderCal(){
   for (let d=1; d<=days; d++){
     const key = y+'-'+pad(m+1)+'-'+pad(d);
     const kinds = marks[key] || [];
-    const dayTodos = todosOf(key).filter(t => !isTodoDone(key, t.id));
+    const dayTodos = todosOf(key);
     const hasTodo = dayTodos.length > 0;
     const hasJrn = !!jrn[key];
     const cls = 'day'+(key===TODAY?' today':'')+(key===selectedDay?' sel':'');
@@ -7073,7 +7084,7 @@ function dayAutoCard(e, it){
   const label = it.kind === 'harv' ? e.crop + ' 수확' : it.label;
   const done = isDone(e.id, it.key);
   const when = it.month ? (it.span || '') : it.date.slice(5).replace('-','/');
-  return '<div class="card dcard"><div class="task"><div class="emoji">'+cropThumb(e.crop)+'</div>'+
+  return '<div class="card dcard'+(done?' isdone':'')+'"><div class="task"><div class="emoji">'+cropThumb(e.crop)+'</div>'+
     '<div class="body"><div class="crop">'+esc(e.crop)+' · '+qtyText(e)+'</div>'+
     '<div class="label">'+pill(it.kind)+esc(label)+'</div>'+
     '<div class="when">'+esc(when)+'</div></div>'+
@@ -7085,12 +7096,13 @@ function dayAutoCard(e, it){
 }
 function dayOwnCard(t){
   const ti = todoTypeInfo(t.type || 'etc');
-  return '<div class="card dcard"><div class="task"><div class="emoji">' +
+  const done = isTodoDone(selectedDay, t.id);
+  return '<div class="card dcard'+(done?' isdone':'')+'"><div class="task"><div class="emoji">' +
     (t.crop ? cropThumb(t.crop) : ti.emoji) + '</div>'+
     '<div class="body"><div class="label">'+pill(todoKindOf(t)) + esc(todoText(t))+'</div>'+
     '<div class="when">' + relBadge(relTextOf(selectedDay)) + '<span class="wdot">·</span>' +
       '<span class="wdate">내가 적은 할 일</span></div></div>'+
-    '<button class="check sm" data-chk="todo:'+selectedDay+'|'+esc(t.id)+'" aria-label="완료">✓</button></div>'+
+    '<button class="check sm'+(done?' on':'')+'" data-chk="todo:'+selectedDay+'|'+esc(t.id)+'" aria-label="완료">✓</button></div>'+
     '<div class="dact">'+
       '<button data-todoedit="'+esc(t.id)+'">✏️ 고치기</button>'+
       '<button class="warn" data-tododel="'+esc(t.id)+'">🗑 지우기</button>'+
@@ -7100,10 +7112,11 @@ function dayTodoHtml(){
   const entries = activeEntries();
   const rows = [];
   entries.forEach(e => scheduleOf(e).forEach(it => {
-    if (it.date === selectedDay && !isDone(e.id, it.key)) rows.push({e, it});
+    /* 완료한 일도 빼지 않고 그 자리에 남긴다 — 체크는 줄만 긋고, 고치기·지우기는 그대로 쓴다 */
+    if (it.date === selectedDay) rows.push({e, it});
   }));
   const planted = entries.filter(e => e.date === selectedDay);
-  const mine = todosOf(selectedDay).filter(t => !isTodoDone(selectedDay, t.id));
+  const mine = todosOf(selectedDay);
   let h = planted.map(dayPlantCard).join('') + rows.map(x => dayAutoCard(x.e, x.it)).join('') + mine.map(dayOwnCard).join('');
   if (!rows.length && !mine.length && !planted.length){
     h += '<div class="empty">이 날은 일정이 없어요.<br>아래에서 할 일을 적어 보세요.</div>';
@@ -7751,34 +7764,66 @@ function openTodoEditor(t){
   const keep = t.id ? todosOf(t.date).find(z => z.id === t.id) : null;
   todoDraft = {type:(keep && keep.type) || 'etc', crop:(keep && keep.crop) || t.crop || '', title:''};
   $('#todoText').value = todoTitleOf(t);
-  const auto = !!t.entryId;                       /* 자동 일정 이름 고치기일 때는 종류·작물을 숨긴다 */
+  const auto = !!t.entryId;                       /* 자동 일정 이름 고치기일 때는 종류·작물 대신 종류를 읽기 전용으로 보여 준다 */
   $('#todoTypeField').hidden = auto;
   $('#todoCropField').hidden = auto;
   const ah = $('#todoAutoHint');
-  if (ah) ah.hidden = true;
+  if (ah){
+    if (auto){
+      let kind = t.kind || '';
+      if (!kind){
+        const en = loadEntries().find(x => x.id === t.entryId);
+        const sit = en ? scheduleOf(en).find(x => x.key === t.key) : null;
+        if (sit) kind = sit.kind;
+      }
+      ah.hidden = false;
+      ah.textContent = '🌿 이 일정의 종류는 심은 날·지역·날씨로 정해져요 — ' +
+        todoTypeInfo(KIND_TO_TYPE[kind] || 'etc').name + ' · 이름만 고칠 수 있어요.';
+    } else { ah.hidden = true; ah.textContent = ''; }
+  }
   if (!auto){ renderTodoTypeChips(); renderTodoCropOptions(); }
   $('#delTodo').hidden = !editing;
   $('#delTodo').textContent = t.entryId ? '이 일정 빼기' : '이 할 일 지우기';
   $('#delTodo').dataset.ask = '';
   showSheet('#todoSheet');
 }
+let todoSaving = false;
+/* 같은 id의 할 일이 여러 날짜에 남아 있으면 찾아낸다 — 고치기로 저장한 일이 두 날짜에 겹치지 않게 */
+function todoKeysOfId(id){
+  const out = [];
+  const tail = ':' + id;
+  for (let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if (k && k.indexOf('todo:') === 0 && k.slice(-tail.length) === tail) out.push(k);
+  }
+  return out;
+}
 function saveTodoNow(){
-  if (!todoTarget) return;
+  if (!todoTarget || todoSaving) return;               /* 저장 버튼을 두 번 눌러도 한 개만 남게 */
   const txt = ($('#todoText').value || '').trim();
   if (!txt){ $('#todoHint').textContent = '할 일을 한 줄 적어 주세요.'; return; }
   const t = todoTarget;
-  if (t.entryId){
-    localStorage.setItem('todoedit:' + t.entryId + ':' + t.key, JSON.stringify({title: txt}));
-  } else if (t.id){
-    const old = todosOf(t.date).find(z => z.id === t.id);
-    localStorage.setItem(todoKeyOf(t.date, t.id),
-      JSON.stringify({id: t.id, title: txt, at: old ? (Number(old.at) || 0) : Date.now(),
-                      type: todoDraft.type, crop: todoDraft.crop || undefined}));
-  } else {
-    const id = String(Date.now());
-    localStorage.setItem(todoKeyOf(t.date, id),
-      JSON.stringify({id, title: txt, at: Date.now(), type: todoDraft.type, crop: todoDraft.crop || undefined}));
-  }
+  todoSaving = true;
+  try {
+    if (t.entryId){
+      localStorage.setItem('todoedit:' + t.entryId + ':' + t.key, JSON.stringify({title: txt}));
+    } else if (t.id){
+      /* 고치기는 언제나 그 할 일이 원래 있던 날짜에 그대로 저장한다(날짜는 바뀌지 않는다) */
+      const found = allTodos().find(x => x.t.id === t.id);
+      const date = (found && found.date) || t.date;
+      const old = found ? found.t : todosOf(t.date).find(z => z.id === t.id);
+      localStorage.setItem(todoKeyOf(date, t.id),
+        JSON.stringify({id: t.id, title: txt, at: (old && Number(old.at)) || Date.now(),
+                        type: todoDraft.type, crop: todoDraft.crop || undefined}));
+      /* 예전에 같은 할 일이 다른 날짜에 하나 더 남아 있으면 그쪽은 지운다 */
+      todoKeysOfId(t.id).forEach(k => { if (k !== todoKeyOf(date, t.id)) localStorage.removeItem(k); });
+    } else {
+      const id = String(Date.now());
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || '')) ? t.date : TODAY;
+      localStorage.setItem(todoKeyOf(date, id),
+        JSON.stringify({id, title: txt, at: Date.now(), type: todoDraft.type, crop: todoDraft.crop || undefined}));
+    }
+  } finally { todoSaving = false; }
   closeSheet();
   renderAll();
   toast('할 일을 저장했어요');
