@@ -2,6 +2,6 @@
 
 권역(지역)별로 무엇을 언제 심으면 좋은지 알려 주고, 직접 심은 작물과 수확 시기를 정리해 주는 텃밭 달력 웹앱입니다.
 
-- 주소: https://bnm1347-hue.github.io/chorokharu/
+- 주소: https://bnm1347-hue.github.io/namejong/
 - 날씨는 서버 api(`api/weather`)를 통해 불러오며, GitHub Pages처럼 서버가 없는 정적 호스팅에서는 날씨만 빠지고 권역 기준 일정·검색·정렬·직접 심기·수확 정리는 그대로 동작합니다.
 - 설치 없이 브라우저에서 바로 열립니다. 고른 지역과 심은 작물은 브라우저(localStorage)에 저장됩니다.
