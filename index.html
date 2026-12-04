@@ -1906,7 +1906,7 @@ function entryPyeong(e){ return pyeongNum(e && e.pyeong); }
 /* 한 그루가 차지하는 평 — 0.3 → “3~4평” */
 function perPyeongSpan(per){
   const p = 1 / Number(per || 1);
-  const a = Math.round(Math.floor(p * 10) / 10), b = Math.round(Math.ceil(p * 10) / 10);
+  const a = Math.floor(p), b = Math.ceil(p);
   return (a === b) ? a + '평' : a + '~' + b + '평';
 }
 /* 내 텃밭·상세·달력에 쓰는 수량 글 — 평수로 넣었으면 「90포기 (10평)」 */
