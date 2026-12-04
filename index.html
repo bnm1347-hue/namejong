@@ -204,55 +204,49 @@
   .gdd.ready{background:#D8EED3}
   .gdd.past{background:#F1EBDD;color:#8A7E63}
 
-  /* 성장 막대: 맨 왼쪽은 심은 날(고정), 지금 마커가 시간이 지나며 오른쪽으로 지나간다.
-     왼쪽 --gut 만큼은 '심은 날 / 12.3' 이름표 자리이고, 막대는 그 오른쪽에서 시작한다. */
-  .tlwrap{position:relative;height:122px;margin-top:12px;overflow:visible;--gut:78px}
-  .tltrack{position:absolute;left:var(--gut);right:24px;top:44px;height:10px;border-radius:999px;background:#E6EFE2}
-  .tlfill{position:absolute;left:var(--gut);top:44px;height:10px;border-radius:999px;
-    background:linear-gradient(90deg,#CFE6D2,#8FC49A);z-index:1}
-  .tlcap{position:absolute;left:var(--gut);top:34px;width:6px;height:30px;margin-left:-3px;
-    border-radius:4px;background:#9CC7A4;z-index:2}
-  .tlstart{position:absolute;left:0;top:49px;width:calc(var(--gut) - 14px);transform:translateY(-50%);
-    text-align:right;line-height:1.2;z-index:3}
-  .tlstart span{display:block;font-size:20px;font-weight:700;color:#6C7A67;white-space:nowrap}
-  .tlstart b{display:block;font-size:20px;font-weight:800;color:var(--ink);white-space:nowrap;margin-top:1px}
-  .tlmark{position:absolute;top:36px;width:2px;height:26px;margin-left:-1px;border-radius:2px;
-    background:#DCE8D7;z-index:1}
-  .tlmlab{position:absolute;top:0;transform:translateX(-50%);font-size:20px;font-weight:700;
-    color:#77856F;line-height:1.25;white-space:nowrap;z-index:2}
-  .tlmlab.first{transform:none}
-  .tlmlab.endlab{transform:translateX(-100%)}
-  .tlmlab.tlyear{color:var(--green-dark)}
-  .tlnode{position:absolute;top:27px;transform:translateX(-50%);display:flex;flex-direction:column;
-    align-items:center;z-index:2}
-  .tlnode.now{z-index:3}
-  .tndot{position:relative;width:32px;height:32px;border-radius:50%;background:#fff;
-    border:2px solid #D9E6D6;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
-  .tlnode.now .tndot{background:var(--green);border-color:#fff;box-shadow:0 0 0 3px var(--green-soft);width:34px;height:34px}
-  /* 중간 일정 점은 조금 작게 — 날짜가 가까울 때 점끼리 덜 겹친다 */
-  .tlnode:not(.now):not(.last){top:30px}
-  .tlnode:not(.now):not(.last) .tndot{width:26px;height:26px;font-size:16px}
-  .tlnode.now .tndot::after{content:'';width:10px;height:10px;border-radius:50%;background:#fff}
-  .tlnode.done .tndot{border-color:var(--green);background:#F2FAF1}
-  .tlnode.past .tndot{border-color:#D5E0D1;background:#F6F8F4;opacity:.9}
-  .tlnode.past .tlab span{color:#98A394}
-  .tlnode.past .tlab b{color:#93A08E;font-weight:700}
-  .tndot .ok{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;
-    background:var(--green);border:2px solid #fff;font-size:0;line-height:1}
-  .tndot .ok::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:9px;
-    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-  .tlab{margin-top:4px;text-align:center;line-height:1.2;font-size:20px;color:#6C7A67}
-  /* 일정이 많을 때: 둘째·셋째 줄로 내려 글자가 겹치지 않게 한다 */
-  .tlnode.lane2 .tlab{margin-top:56px}
-  .tlnode.lane3 .tlab{margin-top:108px}
-  .tlwrap.tworow{height:180px}
-  .tlwrap.threerow{height:232px}
-  .tlab span{display:block;white-space:nowrap}
-  .tlab b{display:block;font-size:20px;color:var(--ink);white-space:nowrap;margin-top:1px}
-  .tlnode.last .tlab{text-align:right;transform:translateX(calc(-50% + 10px))}
-  .tlnode.now .tlab span{color:var(--green-dark);font-weight:800}
-  .tlstat{display:flex;align-items:center;gap:8px;margin-top:4px;background:var(--green-soft);
-    color:var(--green-dark);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:700;
+  /* 성장 단계 구간 박스 (6안): 일정을 4단계로 묶어 2×2로 놓고, 박스를 누르면
+     그 단계의 일정 행이 카드 폭 전체로 펼쳐진다(기본: 지금 단계만 펼침).
+     375px에서 네 칸이 한 줄에 안 들어가므로 두 줄로 놓고, 박스 글자는 16px 이상. */
+  .gflow{margin-top:10px}
+  .gflow-row{display:flex;align-items:stretch;gap:6px}
+  .gflow-row + .gflow-row{margin-top:8px}
+  .gfl-arrow{flex:none;align-self:center;font-style:normal;font-size:24px;line-height:1;
+    color:#A2977D;padding:0 1px}
+  .gstg{flex:1 1 0;min-width:0;display:block;text-align:left;font-family:inherit;color:inherit;
+    background:#FAF7EF;border:1.5px solid #ECE4D2;border-radius:16px;padding:9px 9px 10px;
+    min-height:78px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .gstg:active{background:#F3EFE4}
+  .gstg .gs-top{display:flex;align-items:center;gap:5px;min-width:0}
+  .gstg .gs-n{flex:none;font-size:16px;font-weight:800;color:#8A7E63;line-height:1.2;white-space:nowrap}
+  .gstg .gs-now{flex:none;font-size:16px;font-weight:800;color:#fff;background:var(--green);
+    border-radius:999px;padding:1px 7px;line-height:1.4}
+  .gstg .gs-arw{flex:none;margin-left:auto;font-size:16px;line-height:1;color:#9A8F76}
+  .gstg .gs-t{display:block;font-family:Jua,system-ui;font-size:18px;line-height:1.25;margin-top:2px;
+    color:var(--ink);word-break:keep-all}
+  .gstg .gs-l{display:block;font-size:16px;line-height:1.28;margin-top:2px;color:#5C6B57;
+    word-break:keep-all}
+  .gstg.cur{background:#EAF5E6;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+  .gstg.cur .gs-n,.gstg.cur .gs-arw{color:var(--green-dark)}
+  .gstg.open{border-color:var(--green-dark);box-shadow:0 3px 10px rgba(60,90,55,.16)}
+  /* 펼친 단계의 상세 일정 — 날짜 · 종류 · 할 일 · 짧은 요령 */
+  .gdet{margin-top:8px;background:#fff;border:1.5px solid var(--green);border-radius:16px;
+    padding:9px 12px 10px}
+  .gdet-h{font-size:16px;font-weight:800;color:var(--green-dark);line-height:1.3;
+    word-break:keep-all}
+  .gdet-r{display:flex;gap:7px;align-items:baseline;padding:5px 0;font-size:16px;line-height:1.4;
+    color:#3F4A3B;border-top:1px dashed #EDE7DA}
+  .gdet-h + .gdet-r{border-top:0;margin-top:3px}
+  .gdet-r .gd-d{flex:none;font-weight:800;color:var(--green-dark);white-space:nowrap}
+  .gdet-r .gd-t{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  .gdet-r .gd-t i{font-style:normal;color:#8A7E63}
+  .gdet-r .gd-b{display:inline-block;margin-left:5px;font-size:16px;font-weight:800;
+    color:var(--green-dark);background:var(--green-soft);border-radius:999px;padding:0 7px;
+    line-height:1.55;white-space:nowrap}
+  .gdet-r.done .gd-d,.gdet-r.done .gd-t{color:#93A08E}
+  .gdet-r.done .gd-t{text-decoration:line-through;text-decoration-color:#BFD3B9}
+  .gdet-r.now .gd-t{font-weight:700}
+  .gstat{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--green-soft);
+    color:var(--green-dark);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:700;
     line-height:1.35;word-break:keep-all}
   .gend{display:flex;align-items:center;gap:12px;margin-top:12px;background:#F7F3E8;
     border:1px solid #EFE6D2;border-radius:16px;padding:12px 14px}
@@ -260,7 +254,6 @@
     display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
   .gend b{display:block;font-family:Jua,system-ui;font-size:21px;line-height:1.25;color:#7A6B4E}
   .gend small{display:block;font-size:20px;color:#8A7E63;margin-top:3px;line-height:1.3;word-break:keep-all}
-  .tlhide{display:none !important}
 
   /* 오늘 탭 할 일 묶음 요약 — 누르면 그 목록만 보는 페이지로 넘어간다 */
   .bsec{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer;
@@ -980,11 +973,10 @@
       <button class="segbtn" data-calseg="month">🗓<br>월간 달력</button>
     </div>
 
-    <!-- 성장 막대 달력 -->
+    <!-- 성장 단계 달력 (6안 · 4단계 구간 박스) -->
     <div id="segGrow">
       <div class="gsum" id="growSum"></div>
       <div class="zbase" id="growZone"></div>
-      <div id="growBar" class="gbar" hidden></div>
       <div id="growList"></div>
     </div>
 
@@ -5681,219 +5673,169 @@ function dayDoneHtml(){
   return h;
 }
 
-/* ---- 성장 막대 달력 (작물별 성장 달력) ---- */
+/* ---- 성장 단계 달력 (작물별 성장 달력) --------------------------------
+   6안 · 4단계 구간 박스: 일정을 4단계로 묶어 2×2로 보여 주고, 단계 박스를 누르면
+   그 단계의 일정 행이 카드 폭 전체로 펼쳐진다(기본은 지금 단계만 펼침).
+   물·비료·약·손질·수확 일정은 scheduleOf()가 낸 것을 종류별로 나눠 담기만 하므로
+   일정이 빠지거나 새로 생기지 않는다. 나무는 달(계절)로 묶는다. */
 let calSeg = 'timeline';
-const KIND_ICON = {med:'💊', fert:'🌾', work:'✂️', water:'💧', harv:'🧺'};
 function mdShort(d){ const p = String(d).split('-'); return Number(p[1]) + '.' + Number(p[2]); }
+function mdDow(d){ return mdShort(d) + ' (' + DOW[parse(d).getDay()] + ')'; }
+function byDate(a, b){ return String(a.date).localeCompare(String(b.date)); }
+function monthOf(it){ return Number(String(it.date).slice(5, 7)); }
 
-/* 중간 이정표: 약·비료·손질·물 종류마다 오늘과 가까운 날 하나를 고른다.
-   짧은 재배 기간에 일정이 몰리면(상주 12/4 심고 12.6~10에 물·손질·비료·약) 글자가
-   겹치므로, 축 위에서 48px보다 가까운 것은 **한 점에 묶어** 이름에 종류를 모두 적는다.
-   이미 지나온 일정(오늘보다 왼쪽)도 '지나간 일'로 함께 보여 준다. */
-function pickMids(cands, pctOf, entryId, nowPct, hPct){
-  const pri = {med:0, fert:1, work:2, water:3};
-  const hAt = (hPct == null ? 100 : hPct);
-  const nowAt = (nowPct == null ? 0 : nowPct);
-  const best = {};
-  cands.forEach(it => {
-    const p = pctOf(it.date);
-    if (p < 5 || p > 95) return;                          /* 심은 날·수확 점 자리 */
-    if (hAt - p < 5) return;                              /* 수확 점과 겹치지 않게 */
-    if (Math.abs(p - nowAt) < 3) return;                  /* 지금 점과 겹치지 않게 */
-    const k = (it.kind in pri) ? it.kind : 'etc';
-    const near = Math.abs(dayDiff(TODAY, it.date));
-    if (!best[k] || near < best[k].near) best[k] = {it:it, p:p, near:near};
-  });
-  let list = Object.keys(best).map(k => ({k:k, o:best[k]}))
-    .sort((a, b) => a.o.p - b.o.p)
-    .map(x => ({pct:x.o.p, kind:x.o.it.kind, date:x.o.it.date, key:x.o.it.key}));
+/* 채소 단계: 손질 → 물·거름 → 병해충 → 수확 (종류로 묶는다) */
+const GROW_STAGE_NAMES = ['심기·초기', '물·거름', '병해충', '수확'];
+const KIND_STAGE = {work:0, water:1, fert:1, med:2, harv:3};
+/* 나무 단계: 겨울(12~2) · 봄(3~5) · 여름(6~8) · 가을(9~11) */
+function monthStageOf(m){ return (m === 12 || m <= 2) ? 0 : (m <= 5 ? 1 : (m <= 8 ? 2 : 3)); }
+/* 나무 단계 이름은 그 단계에 실제로 든 일에서 뽑는다 — 감나무면 `겨울 전정` `봄 꽃·적과` … */
+function treeStageName(i, items){
+  const k = {};
+  items.forEach(it => { k[it.kind] = 1; });
+  if (i === 0) return k.work ? '겨울 전정' : (k.med ? '겨울 방제' : '겨울');
+  if (i === 1) return k.work ? '봄 꽃·적과' : (k.med ? '봄 방제' : '봄');
+  if (i === 2) return k.med ? '여름 방제' : (k.work ? '여름 손질' : '여름');
+  return k.harv ? '가을 수확' : (k.work ? '가을 손질' : '가을');
+}
+/* 일정 이름에 이미 요령이 붙은 것이 많다 — '솎아내기 — 잎끼리 닿지 않게'.
+   요령이 없으면 종류별 짧은 한 마디를 덧붙인다. */
+const KIND_TIP = {med:'잎 뒷면까지 골고루', fert:'포기 사이에 조금씩', water:'겉흙이 마르면 흠뻑',
+                  work:'한 번에 많이 하지 않기', harv:'아침에 수확하면 좋아요'};
+function splitTask(label){
+  const p = String(label == null ? '' : label).split(/\s+[—–-]\s+/);
+  return {title: p[0], tip: p.slice(1).join(' — ')};
+}
+/* 수확 때까지 남은 날 / 지금 수확할 수 있는지 */
+function ddayText(it, isTree){
+  if (it.harvEnd && it.date <= TODAY && TODAY <= it.harvEnd) return '지금 수확';
+  const d = dayDiff(TODAY, it.date);
+  if (isTree) return d >= 0 ? 'D-' + d : '올해 지남';   /* 나무는 해마다 반복이라 ‘지난 날짜’ 대신 */
+  return d >= 0 ? 'D-' + d : 'D+' + Math.abs(d);
+}
 
-  /* 축의 실제 폭(px)을 어림해, 이름표가 겹칠 거리면 하나로 묶는다 */
-  const usable = Math.max(150, (window.innerWidth || 375) - 150);
-  const gap = 26 / usable * 100;
+/* 한 작물의 일정을 4단계로 나눈다. st[0..3] = {i, n, name, items[], plant?} */
+function growStages(entry, info, sch){
+  const isTree = !!info.months;
+  const st = [0, 1, 2, 3].map(i => ({i:i, n:i + 1, name:'', items:[]}));
+  if (isTree){
+    sch.forEach(it => { st[monthStageOf(monthOf(it))].items.push(it); });
+    st.forEach(s => { s.name = treeStageName(s.i, s.items); });
+  } else {
+    sch.forEach(it => {
+      const k = (it.kind in KIND_STAGE) ? KIND_STAGE[it.kind] : 0;
+      st[k].items.push(it);
+    });
+    st.forEach(s => { s.name = GROW_STAGE_NAMES[s.i]; });
+    st[0].plant = entry.date;                       /* 1단계 맨 앞은 심은 날 */
+  }
+  st.forEach(s => s.items.sort(byDate));
+  return st;
+}
+/* 지금 진행 중인 단계 번호(1~4) — 초록으로 강조하고 기본으로 펼친다 */
+function growCurrent(entry, info, sch){
+  if (info.months){
+    const now = sch.find(it => it.treeNow);
+    if (now) return monthStageOf(monthOf(now)) + 1;
+    const up = sch.filter(it => !it.treePast).sort(byDate)[0];
+    if (up) return monthStageOf(monthOf(up)) + 1;
+    return sch.length ? monthStageOf(monthOf(sch[0])) + 1 : 1;   /* 올 일이 다 지났으면 다음 해 첫 단계 */
+  }
+  /* 지금 = 밀린 일(2주 안에 지난 것) → 가장 가까운 앞으로의 일 → 마지막 남은 일 */
+  const rest = sch.filter(it => !isDone(entry.id, it.key)).sort(byDate);
+  const late = rest.filter(it => it.kind !== 'harv' && it.date < TODAY && dayDiff(it.date, TODAY) <= 14);
+  const nx = late[0] || rest.find(it => it.date >= TODAY) || rest[rest.length - 1] || sch[sch.length - 1];
+  if (!nx) return 1;
+  return ((nx.kind in KIND_STAGE) ? KIND_STAGE[nx.kind] : 0) + 1;
+}
+/* 펼친 단계는 작물(entry)마다 기억한다 — 0이면 모두 접힘 */
+const growOpen = {};
+function growOpenOf(entry, info, sch, cur){
+  const v = growOpen[entry.id];
+  return (v === undefined) ? cur : v;
+}
+
+/* 접힌 박스: 단계 이름 + 마지막/다음 일정 한두 줄 */
+function growBoxLines(entry, s, isTree){
   const out = [];
-  list.forEach(n => {
-    const prev = out[out.length - 1];
-    if (prev && n.pct - prev.pEnd < gap){
-      prev.items.push(n);
-      prev.pEnd = n.pct;
-      prev.pct = (prev.pct * (prev.items.length - 1) + n.pct) / prev.items.length;
+  if (s.plant) out.push(mdShort(s.plant) + ' 심음');
+  const when = it => isTree ? (it.span || (it.month + '월')) : mdShort(it.date);
+  const fut = s.items.filter(it => it.date >= TODAY);
+  const pick = (fut.length ? fut : s.items.slice(-1)).slice(0, 2 - out.length);
+  pick.forEach(it => {
+    if (it.kind === 'harv'){
+      out.push(when(it));
+      if (out.length < 2) out.push(ddayText(it, isTree));
     } else {
-      out.push({pct:n.pct, pEnd:n.pct, items:[n]});
+      out.push(when(it) + ' ' + (KIND_LABEL[it.kind] || '일'));
     }
   });
-  return out.map(g => {
-    /* 종류가 4가지면 물은 이름에서 뺀다(물주기는 자주 있어 맨 뒤) */
-    let items = g.items.slice();
-    if (items.length > 3) items = items.filter(x => x.kind !== 'water');
-    if (!items.length) items = g.items.slice();
-    const labels = items.map(x => KIND_LABEL[x.kind] || '일');
-    const uniq = labels.filter((v, i) => labels.indexOf(v) === i);
-    const dates = items.map(x => x.date).sort();
-    const sub = dates.length === 1 ? mdShort(dates[0])
-      : mdShort(dates[0]) + '~' + (dates[0].slice(0, 7) === dates[dates.length - 1].slice(0, 7)
-          ? Number(dates[dates.length - 1].slice(8)) : mdShort(dates[dates.length - 1]));
-    return {pct:g.pct, label:uniq.join('·'), date:dates[0], sub:sub,
-            emoji:KIND_ICON[items[0].kind] || '•',
-            done:items.every(x => isDone(entryId, x.key)),
-            past: dates[dates.length - 1] < TODAY};
+  return out.length ? out : ['일정 없음'];
+}
+function growBoxHtml(entry, s, open, cur, isTree){
+  const cls = 'gstg' + (s.n === cur ? ' cur' : '') + (open ? ' open' : '');
+  return '<button type="button" class="' + cls + '" data-gstage="' + s.n + '" data-gentry="' + esc(entry.id) + '"' +
+      ' aria-expanded="' + (open ? 'true' : 'false') + '"' +
+      ' aria-label="' + s.n + '단계 ' + esc(s.name) + ' ' + (open ? '접기' : '일정 펼치기') + '">' +
+    '<span class="gs-top"><span class="gs-n">' + s.n + '단계</span>' +
+      (s.n === cur ? '<span class="gs-now">지금</span>' : '') +
+      '<span class="gs-arw" aria-hidden="true">' + (open ? '▾' : '▸') + '</span></span>' +
+    '<span class="gs-t">' + esc(s.name) + '</span>' +
+    growBoxLines(entry, s, isTree).map(l => '<span class="gs-l">' + esc(l) + '</span>').join('') +
+    '</button>';
+}
+/* 펼친 단계의 상세 일정 행: `12.6 (일) 손질 — 솎아내기 (잎끼리 닿지 않게)` */
+function growDetailHtml(entry, s, isTree){
+  const rows = [];
+  if (s.plant){
+    rows.push('<div class="gdet-r"><span class="gd-d">' + mdDow(s.plant) + '</span>' +
+      '<span class="gd-t">심기 — ' + esc(entry.crop) + ' ' + esc(String(entry.count)) +
+      esc(unitOf(entry)) + ' 심음</span></div>');
+  }
+  s.items.forEach(it => {
+    const t = splitTask(it.label);
+    const tip = t.tip || KIND_TIP[it.kind] || '';
+    const done = isDone(entry.id, it.key);
+    const when = isTree ? (it.span || (it.month + '월')) : mdDow(it.date);
+    const kl = it.kind === 'harv' ? '수확' : (KIND_LABEL[it.kind] || '일');
+    /* 이름이 종류로 시작하면 종류를 한 번 더 적지 않는다 — '물 — 물주기' → '물주기' */
+    const head = t.title.indexOf(kl) === 0 ? esc(t.title) : kl + ' — ' + esc(t.title);
+    const cls = 'gdet-r' + (done ? ' done' : '') + (it.treeNow ? ' now' : '');
+    let badge = '';
+    if (it.kind === 'harv') badge = '<span class="gd-b">' + ddayText(it, isTree) + '</span>';
+    else if (it.treeNow) badge = '<span class="gd-b">지금</span>';
+    else if (!isTree && !done && it.date < TODAY && dayDiff(it.date, TODAY) <= 30)
+      badge = '<span class="gd-b">' + dayDiff(it.date, TODAY) + '일 지남</span>';
+    rows.push('<div class="' + cls + '"><span class="gd-d">' + esc(when) + '</span>' +
+      '<span class="gd-t">' + head +
+        (it.kind === 'harv' && it.harvEnd ? ' <i>(~' + mdShort(it.harvEnd) + ')</i>' : '') +
+        (tip ? ' <i>(' + esc(tip) + ')</i>' : '') + badge + '</span></div>');
   });
+  return '<div class="gdet">' +
+    '<div class="gdet-h">' + s.n + '단계 ' + esc(s.name) + ' · ' + rows.length + '개 일정</div>' +
+    rows.join('') + '</div>';
 }
 
-/* ---- 시간축: 맨 왼쪽 `심은 날` / 12.3 → 가운데 일정 → 오른쪽 수확 ----
-   0%가 심은 날, 100%가 수확(나무는 이번 주기 끝)이고, `지금` 마커는 오늘 날짜 비율만큼
-   오른쪽으로 지나간다. 왼쪽 --gut 은 `심은 날` 이름표 자리다. */
-const TL_RIGHT = 24;          /* CSS의 오른쪽 여백 24px과 맞춘다 */
-const TL_NOW_MIN = 7;         /* 지금 마커가 시작점에 붙어 이름표가 깨지지 않게 하는 최소 % */
-const TL_NOW_MIN_TREE = 6;    /* 나무는 1년 축이라 더 작게 */
-function axisPos(p){
-  const q = Math.max(0, Math.min(100, p)) / 100;
-  return 'left:calc(var(--gut) + (100% - var(--gut) - ' + TL_RIGHT + 'px) * ' + q.toFixed(4) + ')';
-}
-function axisPctOf(start, end){
-  const total = Math.max(1, dayDiff(start, end));
-  return d => Math.max(0, Math.min(100, (dayDiff(start, d) / total) * 100));
-}
-/* 달력 눈금: 달이 바뀌는 자리. 해가 바뀌는 1월은 `2027.1`처럼 해를 같이 적는다. */
-function monthTicks(start, end, pctOf){
-  const s = parse(start);
-  let y = s.getFullYear(), m = s.getMonth() + 1;
-  const all = [];
-  m += 1; if (m > 12){ m = 1; y += 1; }
-  for (let guard = 0; guard < 40; guard++){
-    const d = y + '-' + pad(m) + '-01';
-    if (d > end) break;
-    all.push({date:d, pct:pctOf(d), y:y, m:m, jan:(m === 1)});
-    m += 1; if (m > 12){ m = 1; y += 1; }
-  }
-  if (!all.length) return [];
-  const n = all.length;
-  const step = n <= 3 ? 1 : (n <= 6 ? 2 : 4);
-  let picked = all.filter((t, i) => i % step === 0);
-  const jan = all.find(t => t.jan);
-  if (jan && picked.indexOf(jan) < 0) picked.push(jan);
-  picked = picked.sort((a, b) => a.pct - b.pct);
-  const out = [];
-  picked.forEach(t => {
-    if (out.length && t.pct - out[out.length - 1].pct < 14) return;
-    out.push({pct:t.pct, label: t.jan ? (t.y + '.1') : (t.m + '월'), jan:t.jan});
-  });
-  return out;
-}
 /* 수확 시기: 권역·날씨 보정이 반영된 scheduleOf()의 수확 항목에서 가져온다 */
 function harvestOf(sch){
   const h = sch.find(it => it.kind === 'harv' && !it.month);
   if (!h) return null;
   return {start:h.date, end: h.harvEnd || h.date};
 }
-function optionSub(date){ return mdShort(date); }
 
-/* 채소: 심은 날 -> 오늘(지금) -> 수확. 수확 때가 지났으면 막대 대신 안내 문구 */
-function vegAxis(entry, sch){
+function growBadge(entry, info, sch){
+  if (info.months) return '<div class="gdd"><b>월간 일정</b><small>해마다 반복</small></div>';
   const h = harvestOf(sch);
-  if (!h) return {mode:'none'};
-  const recs = harvestsOf(entry.id);
-  if (h.end < TODAY){
-    return {mode:'done', hStart:h.start, hEnd:h.end,
-            lastHarv: recs.length ? recs[recs.length - 1].date : ''};
-  }
-  const inWin = h.start <= TODAY;                 // 지금 수확 기간 안
-  const start = entry.date;                      // 축의 맨 왼쪽 = 심은 날
-  let end = inWin ? h.end : h.start;
-  if (end <= start) end = addDays(start, 1);
-  const pctOf = axisPctOf(start, end);
-  const nowPct = Math.max(pctOf(TODAY), TL_NOW_MIN);
-  const cands = sch.filter(it => it.kind !== 'harv' && it.date > start && it.date <= end);
-  const mids = pickMids(cands, pctOf, entry.id, nowPct, 100).map(n => ({...n, sub: n.sub || optionSub(n.date)}));
-  return {mode:'bar', start:start, end:end, pctOf:pctOf, nowPct:nowPct,
-          plantedSub: mdShort(start), nowSub: mdShort(TODAY), mids:mids,
-          hNode:{pct:100, label:(inWin ? '수확 끝' : '수확'), sub:mdShort(end), emoji:'🧺'},
-          ticks: monthTicks(start, end, pctOf),
-          inWin:inWin, hStart:h.start, hEnd:h.end};
+  if (!h) return '';
+  if (h.end < TODAY) return '<div class="gdd past"><b>수확 끝</b><small>' + mdShort(h.end) + '</small></div>';
+  if (h.start <= TODAY) return '<div class="gdd ready"><b>D+' + Math.abs(dayDiff(TODAY, h.start)) +
+    '</b><small>수확 가능</small></div>';
+  return '<div class="gdd"><b>D-' + dayDiff(TODAY, h.start) + '</b><small>수확 예정</small></div>';
 }
 
-/* 나무: 심은 날 -> 1년 뒤(해를 넘겼으면 가장 최근 주기). 그 사이 월간 일정을 펼친다 */
-function plusYears(d, n){ const dt = parse(d); dt.setFullYear(dt.getFullYear() + n); return ymd(dt); }
-function treeAxis(entry, info, sch){
-  let start = entry.date;                         // 축의 맨 왼쪽 = 심은 날
-  for (let g = 0; g < 80; g++){
-    if (plusYears(start, 1) > TODAY) break;
-    start = plusYears(start, 1);
-  }
-  const end = addDays(plusYears(start, 1), -1);
-  const pctOf = axisPctOf(start, end);
-  const nowPct = Math.max(pctOf(TODAY), TL_NOW_MIN_TREE);
-  const tm = parse(TODAY).getMonth() + 1;
-  const nowItems = sch.filter(it => it.treeNow);  // 이번 달에 걸치는 일(전정 등)
-  const y0 = parse(start).getFullYear();
-  const later = [];
-  info.months.forEach(mo => {
-    if (mo.m === tm) return;                      // 이번 달은 ‘지금 하는 일’로 따로 보여 준다
-    let date = '';
-    [y0 - 1, y0, y0 + 1].forEach(yy => {
-      const d = yy + '-' + pad(mo.m) + '-01';
-      if (!date && d > start && d <= end) date = d;
-    });
-    if (!date) return;
-    later.push({key:'m' + mo.m + '_' + mo.label, label:mo.label, kind:mo.kind, date:date, m:mo.m});
-  });
-  later.sort((a, b) => a.date.localeCompare(b.date));
-  const hIt = later.find(x => x.kind === 'harv' && x.date > start);
-  const hPct = hIt ? pctOf(hIt.date) : 100;
-  const midsT = pickMids(later.filter(x => x.kind !== 'harv'), pctOf, entry.id, nowPct, hPct)
-    .map(n => ({...n, sub: (Number(n.date.split('-')[1]) + '월')}));
-  return {mode:'tree', start:start, end:end, pctOf:pctOf, nowPct:nowPct,
-          plantedSub: mdShort(entry.date), nowSub: mdShort(TODAY), mids:midsT,
-          hNode: hIt ? {pct:hPct, label:'수확', sub:(hIt.m + '월'), emoji:'🧺'} : null,
-          ticks: monthTicks(start, end, pctOf),
-          nowItems: nowItems};
-}
-
-function growBadge(entry, t){
-  if (t.mode === 'tree') return '<div class="gdd"><b>월간 일정</b><small>해마다 반복</small></div>';
-  if (t.mode === 'done') return '<div class="gdd past"><b>수확 끝</b><small>' + mdShort(t.hEnd) + '</small></div>';
-  if (t.inWin) return '<div class="gdd ready"><b>D+' + Math.abs(dayDiff(TODAY, t.hStart)) + '</b><small>수확 가능</small></div>';
-  return '<div class="gdd"><b>D-' + dayDiff(TODAY, t.hStart) + '</b><small>수확 예정</small></div>';
-}
-
-function tlNodeHtml(n, cls){
-  return '<div class="tlnode' + (cls ? ' ' + cls : '') + (n.done ? ' done' : '') + (n.past ? ' past' : '') +
-    '" style="' + axisPos(n.pct) + '">' +
-    '<div class="tndot">' + (n.emoji || '') + (n.done ? '<i class="ok"></i>' : '') + '</div>' +
-    '<div class="tlab"><span>' + esc(n.label) + '</span><b>' + esc(n.sub) + '</b></div></div>';
-}
-
-function growBar(t){
-  const np = Math.max(0, Math.min(100, t.nowPct));
-  let h = '<div class="tlwrap">';
-  h += '<div class="tltrack"></div>';
-  h += '<div class="tlfill" style="width:calc((100% - var(--gut) - ' + TL_RIGHT + 'px) * ' +
-        (np / 100).toFixed(4) + ')"></div>';
-  h += '<div class="tlcap"></div>';
-  h += '<div class="tlstart"><span>심은 날</span><b>' + esc(t.plantedSub) + '</b></div>';
-  h += t.ticks.map(k => '<i class="tlmark" style="' + axisPos(k.pct) + '"></i>').join('');
-  h += t.ticks.map(k => '<div class="tlmlab' + (k.jan ? ' tlyear' : '') +
-        (k.pct < 12 ? ' first' : (k.pct > 88 ? ' endlab' : '')) + '" style="' + axisPos(k.pct) + '">' +
-        esc(k.label) + '</div>').join('');
-  h += '<div class="tlnode now" style="' + axisPos(np) + '">' +
-       '<div class="tndot"></div><div class="tlab"><span>지금</span><b>' + esc(t.nowSub) + '</b></div></div>';
-  t.mids.forEach(n => { h += tlNodeHtml(n, ''); });
-  if (t.hNode) h += tlNodeHtml(t.hNode, t.mode === 'tree' ? 'keep' : 'last');
-  h += '</div>';
-  if (t.inWin){
-    h += '<div class="tlstat">🧺 지금 수확할 수 있어요 · ' + mdShort(t.hEnd) + '까지</div>';
-  }
-  if (t.mode === 'tree' && t.nowItems.length){
-    const s = t.nowItems.map(it => it.label + (it.span ? '(' + it.span + ')' : '')).join(' · ');
-    h += '<div class="tlstat">🌳 이번 달은 ' + esc(s) + ' 때예요</div>';
-  }
-  return h;
-}
-
-function growDone(t){
-  const tail = t.lastHarv
-    ? '마지막 수확 ' + mdShort(t.lastHarv)
-    : '수확 적기 마지막 날 ' + mdShort(t.hEnd);
+function growDone(h){
+  const tail = h.lastHarv ? '마지막 수확 ' + mdShort(h.lastHarv)
+                          : '수확 적기 마지막 날 ' + mdShort(h.hEnd);
   return '<div class="gend"><div class="ge">🧺</div><div><b>수확이 끝났어요</b><small>' +
     esc(tail) + '</small></div></div>';
 }
@@ -5901,69 +5843,57 @@ function growDone(t){
 function growCard(e){
   const info = cropInfo(e.crop);
   const sch = scheduleOf(e);
-  const t = info.months ? treeAxis(e, info, sch) : vegAxis(e, sch);
-  const body = (t.mode === 'done') ? growDone(t) : ((t.mode === 'bar' || t.mode === 'tree') ? growBar(t) : '');
-  return '<div class="card grow" data-grow="' + e.id + '" role="button" tabindex="0" aria-label="' +
+  const isTree = !!info.months;
+  const st = growStages(e, info, sch);
+  const cur = growCurrent(e, info, sch);
+  const openN = growOpenOf(e, info, sch, cur);
+  const openSt = st.find(s => s.n === openN) || null;
+  const h = harvestOf(sch);
+  let body;
+  if (!isTree && h && h.end < TODAY){
+    const recs = harvestsOf(e.id);
+    body = growDone({hEnd: h.end, lastHarv: recs.length ? recs[recs.length - 1].date : ''});
+  } else {
+    body = '<div class="gflow">' +
+        '<div class="gflow-row">' + growBoxHtml(e, st[0], openN === 1, cur, isTree) +
+          '<i class="gfl-arrow" aria-hidden="true">›</i>' + growBoxHtml(e, st[1], openN === 2, cur, isTree) + '</div>' +
+        '<div class="gflow-row">' + growBoxHtml(e, st[2], openN === 3, cur, isTree) +
+          '<i class="gfl-arrow" aria-hidden="true">›</i>' + growBoxHtml(e, st[3], openN === 4, cur, isTree) + '</div>' +
+      '</div>' +
+      (openSt ? growDetailHtml(e, openSt, isTree) : '');
+    if (!isTree && h && h.start <= TODAY && TODAY <= h.end)
+      body += '<div class="gstat">🧺 지금 수확할 수 있어요 · ' + mdShort(h.end) + '까지</div>';
+    if (isTree){
+      const nowItems = sch.filter(it => it.treeNow);
+      if (nowItems.length) body += '<div class="gstat">🌳 이번 달은 ' +
+        esc(nowItems.map(it => it.label + (it.span ? '(' + it.span + ')' : '')).join(' · ')) + ' 때예요</div>';
+    }
+  }
+  return '<div class="card grow" data-grow="' + esc(e.id) + '" role="button" tabindex="0" aria-label="' +
       esc(e.crop) + ' 상세 일정 보기">' +
     '<div class="grow-head">' +
       '<div class="gemo">' + info.emoji + '</div>' +
       '<div class="gbody"><div class="gname">' + esc(e.crop) + '</div></div>' +
-      growBadge(e, t) +
+      growBadge(e, info, sch) +
     '</div>' +
-    '<div class="gmeta">심은 날 ' + e.date.replace(/-/g, '.') + ' · ' + e.count + unitOf(e) + '</div>' +
+    '<div class="gmeta">심은 날 ' + String(e.date).replace(/-/g, '.') + ' · ' + e.count + unitOf(e) + '</div>' +
     body +
   '</div>';
 }
 
-/* 375px에서도 글자가 겹치지 않게: 겹치는 달 눈금 글자는 덜고,
-   일정 글자는 첫째 줄이 꽉 차면 둘째 줄로 내린다(점은 모두 남긴다). */
-function fitGrow(){
-  document.querySelectorAll('#growList .tlwrap').forEach(w => {
-    const labs = Array.from(w.querySelectorAll('.tlmlab')).filter(x => !x.classList.contains('tlhide'));
-    for (let i = labs.length - 1; i > 0; i--){
-      const a = labs[i - 1].getBoundingClientRect(), b = labs[i].getBoundingClientRect();
-      if (b.left < a.right + 5){
-        if (!labs[i].classList.contains('tlyear')) labs[i].classList.add('tlhide');
-        else if (!labs[i - 1].classList.contains('tlyear')) labs[i - 1].classList.add('tlhide');
-      }
-    }
-    /* 같은 날 겹친 점은 조금 밀어 놓는다 */
-    let lastC = -1e9;
-    const nodes = Array.from(w.querySelectorAll('.tlnode')).filter(n => !n.classList.contains('tlhide'));
-    nodes.forEach(n => {
-      n.classList.remove('lane2');
-      n.classList.remove('lane3');
-      n.style.marginLeft = '';
-      const r = n.querySelector('.tndot').getBoundingClientRect();
-      const c = r.left + r.width / 2;
-      if (c - lastC < 30) n.style.marginLeft = '14px';
-      lastC = c + (n.style.marginLeft ? 14 : 0);
-    });
-    const box = n => n.querySelector('.tlab').getBoundingClientRect();
-    const placed = [[], [], []];
-    const free = (l, b) => placed[l].every(x => b.left >= x.right + 6 || b.right <= x.left - 6);
-    /* ‘지금’에서 가까운 이름표부터 첫째 줄에 놓는다(지금·수확 글자를 우선) */
-    const nowN2 = nodes.find(n => n.classList.contains('now'));
-    const cx = n => { const r = n.getBoundingClientRect(); return r.left + r.width / 2; };
-    const mid = nowN2 ? cx(nowN2.querySelector('.tndot')) : 0;
-    nodes.slice().sort((a, b) => nowN2
-        ? Math.abs(cx(a.querySelector('.tndot')) - mid) - Math.abs(cx(b.querySelector('.tndot')) - mid)
-        : a.getBoundingClientRect().left - b.getBoundingClientRect().left)
-      .forEach(n => {
-        const b = box(n);
-        let lane = -1;
-        for (let l = 0; l < 3; l++) if (free(l, b)) { lane = l; break; }
-        if (lane === -1){                                /* 세 줄이 다 차면 가장 빈 줄로 */
-          lane = 0;
-          for (let l = 1; l < 3; l++) if (placed[l].length < placed[lane].length) lane = l;
-        }
-        if (lane === 1) n.classList.add('lane2');
-        if (lane === 2) n.classList.add('lane3');
-        placed[lane].push(b);
-      });
-    if (w.querySelector('.tlnode.lane3')) w.classList.add('threerow');
-    else if (w.querySelector('.tlnode.lane2')) w.classList.add('tworow');
-  });
+/* 단계 박스를 누르면 그 단계만 펼치고 나머지는 접는다(같은 박스를 다시 누르면 접힘) */
+function toggleGrowStage(entryId, n){
+  const e = activeEntries().find(x => x.id === entryId);
+  if (!e) return;
+  const info = cropInfo(e.crop);
+  const sch = scheduleOf(e);
+  const cur = growCurrent(e, info, sch);
+  const now = growOpenOf(e, info, sch, cur);
+  growOpen[e.id] = (now === n) ? 0 : n;
+  const cards = document.querySelectorAll('#growList .grow');
+  for (let i = 0; i < cards.length; i++){
+    if (cards[i].dataset.grow === entryId){ cards[i].outerHTML = growCard(e); break; }
+  }
 }
 
 /* ---- 심은 작물 검색·정렬 (성장 달력 · 내 텃밭 공용) ----------------------
@@ -6112,10 +6042,8 @@ function renderGrow(){
   syncGardenBars(entries.length, list.length);
   $('#growList').innerHTML = entries.length
     ? (list.length ? list.map(growCard).join('') : gardenEmptyHtml())
-    : '<div class="empty">아직 심은 작물이 없어요.<br>첫 작물을 심으면 성장 막대가 여기에 나타나요.</div>' +
+    : '<div class="empty">아직 심은 작물이 없어요.<br>첫 작물을 심으면 성장 달력이 여기에 나타나요.</div>' +
       '<button class="bigbtn" data-growadd="1" style="margin-top:12px">+ 작물 심기</button>';
-  /* 겹침 정리는 화면에 실제로 그려졌을 때만 (숨은 화면에서 재면 글자가 다 접힌다) */
-  if (list.length && !$('#view-cal').hidden && calSeg === 'timeline') fitGrow();
 }
 
 function renderCalView(){
@@ -6544,6 +6472,8 @@ document.addEventListener('click', ev => {
   if (harv){ openHarvest(harv.dataset.harv); return; }
   const cs = ev.target.closest('[data-calseg]');
   if (cs){ calSeg = cs.dataset.calseg; renderCalView(); window.scrollTo(0, 0); return; }
+  const gst = ev.target.closest('[data-gstage]');
+  if (gst){ toggleGrowStage(gst.dataset.gentry, Number(gst.dataset.gstage)); return; }
   const gw = ev.target.closest('[data-grow]');
   if (gw){ openDetail(gw.dataset.grow); return; }
   const ga = ev.target.closest('[data-growadd]');
