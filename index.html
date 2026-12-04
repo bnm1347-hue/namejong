@@ -84,6 +84,50 @@
   .wk-total{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
   .wk-num{font-family:Jua,system-ui;font-size:34px;line-height:1;color:var(--green-dark)}
   .wk-total-txt{font-size:18px;color:#5C6B57;line-height:1.4;word-break:keep-all}
+  /* 이번 주말 카드는 눌러서 이번 주(월~일) 날씨 페이지로 넘어간다 */
+  .wk{cursor:pointer}
+  .wk:active{background:#F6FAF4}
+  .wk:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  .wk-more{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:48px;
+    border:2px solid var(--green);border-radius:999px;background:#fff;
+    font-family:Pretendard,system-ui;font-size:18px;font-weight:800;color:var(--green-dark);line-height:1.2}
+  .wk-more .wm-go{font-size:23px;line-height:1;margin-top:-2px}
+
+  /* 이번 주 날씨(월~일) 전체 화면 페이지 — 어르신도 보기 편한 큰 글씨·높은 대비 */
+  .wd-sub{margin:2px 0 12px;font-size:18px;color:#5C6B57;line-height:1.45;word-break:keep-all}
+  .wd-sub b{color:var(--green-dark)}
+  .wkday{position:relative;background:#fff;border:2px solid #EFE8D9;border-radius:20px;
+    padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:56px 1fr auto;
+    gap:10px;align-items:center}
+  .wkday.weekend{background:#FDF8EA;border-color:#EFE3C8}
+  .wkday.today{border-color:var(--green);background:#F1F8F0;box-shadow:0 3px 12px rgba(60,115,80,.12)}
+  .wkday.past{background:#F7F5EF}
+  .wd-l{min-width:0;text-align:center}
+  .wd-dow{font-family:Jua,system-ui;font-size:25px;line-height:1.1;color:var(--ink)}
+  .wkday.weekend .wd-dow{color:#8A6A3A}
+  .wkday.today .wd-dow{color:var(--green-dark)}
+  .wd-date{font-size:15px;color:var(--muted);margin-top:2px;white-space:nowrap}
+  .wd-mid{display:flex;align-items:center;gap:9px;min-width:0}
+  .wd-emoji{flex:none;font-size:30px;line-height:1}
+  .wd-cond{font-size:19px;font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+  .wd-r{text-align:right;white-space:nowrap}
+  .wd-temp{font-size:18px;line-height:1.3;color:#4A5A46}
+  .wd-temp b{font-family:Jua,system-ui;font-size:24px;color:var(--ink)}
+  .wd-pop{font-size:16px;color:var(--blue);margin-top:1px}
+  .wd-pop.none{color:var(--muted)}
+  .wd-tip{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px dashed #E4DCC9;
+    font-size:17px;font-weight:700;line-height:1.4;color:var(--green-dark);word-break:keep-all}
+  .wd-tip.rain{color:var(--blue)}
+  .wd-tip.wind{color:#8A6A3A}
+  .wd-tag{position:absolute;top:0;right:12px;transform:translateY(-50%);
+    font-size:14px;font-weight:800;line-height:1;padding:6px 10px;border-radius:999px;
+    background:var(--green);color:#fff;white-space:nowrap}
+  .wd-tag.past{background:#EDE8DA;color:#79705F;font-weight:700;font-size:13px;padding:4px 9px}
+  .wd-tag.wknd{background:#C8A15A}
+  .wd-state{margin:14px 0;padding:18px 16px;border:2px dashed #D7E2D3;border-radius:18px;
+    font-size:18px;line-height:1.5;color:#5C6B57;text-align:center;word-break:keep-all}
+  .wd-state b{display:block;font-family:Jua,system-ui;font-size:22px;color:var(--green-dark);margin-bottom:6px}
+  #weekPage .wx-attr{margin-top:10px}
 
   .sec-title{font-size:24px;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
   .card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;
@@ -1390,7 +1434,9 @@
       </button>
     </div>
 
-    <div class="wk">
+    <!-- 이번 주말 카드 — 평소에는 토·일만 간단히. 누르면 월~일 이번 주 날씨 페이지가 열린다 -->
+    <div class="wk" id="wkCard" role="button" tabindex="0"
+         aria-label="이번 주말 날씨 — 누르면 월요일부터 일요일까지 이번 주 날씨를 봅니다">
       <div class="wk-top">
         <span class="wk-title">이번 주말</span>
         <span class="wk-dates" id="wkDates"></span>
@@ -1401,6 +1447,7 @@
         <span class="wk-num" id="wkNum">0</span>
         <span class="wk-total-txt" id="wkTotal">이번 주말에 할 일이 없어요</span>
       </div>
+      <div class="wk-more"><span id="wkMoreTxt">이번 주 전체 보기</span><span class="wm-go" aria-hidden="true">›</span></div>
     </div>
 
     <!-- 할 일이 많아도 오늘 탭이 길어지지 않게, 묶음은 요약만 두고 누르면 별도 페이지로 넘어간다 -->
@@ -1907,6 +1954,20 @@
   <p class="hint" id="bundleCount"></p>
   <div id="bundleList"></div>
   <button class="bigbtn ghost" id="bundleBackBottom" type="button" style="margin-top:10px">오늘로 돌아가기</button>
+ </div>
+</div>
+
+<!-- 이번 주 날씨 월~일 (전체 화면 페이지) — 오늘 탭 「이번 주말」 카드를 누르면 열린다 -->
+<div class="page" id="weekPage" role="dialog" aria-modal="true" aria-label="이번 주 날씨">
+ <div class="page-in">
+  <div class="pbar">
+    <button class="backbtn" id="weekBack" type="button">← 뒤로</button>
+    <h2>이번 주 날씨</h2>
+  </div>
+  <p class="wd-sub" id="weekSub"></p>
+  <div id="weekList"></div>
+  <div class="wx-attr" id="weekAttr"></div>
+  <button class="bigbtn ghost" id="weekBackBottom" type="button" style="margin-top:10px">오늘로 돌아가기</button>
  </div>
 </div>
 
@@ -8377,7 +8438,7 @@ function renderAll(){ renderToday(); renderGarden(); renderCalView(); renderJour
    닫기로 닫을 때는 남은 표시를 history.back()으로 걷어 히스토리가 남지 않게 한다.
    (창의 겹침은 메모리에 쌓아 두고, history 표시는 ‘창이 열려 있는 동안 한 칸’만
     둔다 — 창마다 한 칸씩 쌓으면 화면 안에서 닫았다 다시 열 때 히스토리가 꼬인다.) */
-const SHEETS = ['#sheet','#plantStep2','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet','#spraySheet'];
+const SHEETS = ['#sheet','#plantStep2','#harvestSheet','#journalSheet','#todoSheet','#detailSheet','#guideSheet','#guideDetailSheet','#pestSheet','#healthSheet','#alarmSheet','#regionSheet','#seasonSheet','#hiddenPage','#finishSheet','#entryEditSheet','#backupSheet','#photoSheet','#spraySheet','#weekPage'];
 const overlayStack = [];           /* 열린 창 — 뒤가 맨 위 */
 let backCleanupTimer = 0, backIgnoreUntil = 0;
 
@@ -9575,6 +9636,11 @@ function savedRegionText(){
 }
 let region = toRegion(savedRegionText());
 let wxSeq = 0;       // 지역을 빨리 바꿀 때 늦게 도착한 옛 응답은 버린다
+let wxWeek = null;   // 이번 주 월~일 7칸 (자료가 없으면 null)
+let wxWeekKey = '';  // 어느 주·어느 지역의 자료인지
+let wxWeekAttr = ''; // 이번 주 자료의 출처 표기(Open-Meteo·Apple Weather)
+let weekLoading = false;
+let pendingWeekOpen = false;   // 지역을 고르는 중이면, 고른 뒤 이번 주 날씨 페이지를 연다
 
 function setWxNote(text, kind){
   const el = $('#wxNote');
@@ -9605,6 +9671,15 @@ function renderWxEmpty(){
   renderWeekendWx(null);
   const note = $('#wkNote');
   if (note){ note.textContent = '지역을 정하면 이번 주말 날씨를 알려드려요'; note.className = 'wk-note'; }
+  /* 이번 주(월~일) 날씨도 지어내지 않는다 — 지역을 고를 때까지 비운다 */
+  wxWeek = null; wxWeekKey = ''; wxWeekAttr = ''; weekLoading = false;
+  setWeekMoreText('지역 고르고 이번 주 날씨 보기');
+  if (isOverlayOpen('#weekPage')) renderWeekPage();
+}
+/* 주말 카드 아래 안내 줄 — 누르면 무엇이 열리는지 */
+function setWeekMoreText(t){
+  const el = $('#wkMoreTxt');
+  if (el && t) el.textContent = t;
 }
 function renderWeekendWx(w){
   const box = $('#wkWx'), note = $('#wkNote');
@@ -9620,6 +9695,183 @@ function renderWeekendWx(w){
   note.textContent = w.note || '';
   note.className = 'wk-note' + (w.note_kind ? ' ' + w.note_kind : '');
 }
+
+/* ---- 이번 주 날씨 (월~일) 전체 화면 페이지 ---------------------------------
+   오늘 탭 「이번 주말」 카드를 누르면 열린다. 주말 카드는 그대로 토·일만 간단히
+   보여 주고, 이 페이지에서만 이번 주 월요일부터 일요일까지 7일을 모두 보여 준다.
+   지난 요일도 실제 날씨로 채운다 — 웹·앱은 Open-Meteo past_days,
+   피클 미니앱은 api/week(Apple Weather) 가 월요일부터 돌려준다. */
+function weekMonday(){
+  const dow = parse(TODAY).getDay();            /* 일=0 … 토=6 */
+  return addDays(TODAY, -((dow + 6) % 7));      /* 일요일이면 6일 전이 월요일 */
+}
+function weekDates(){ const mon = weekMonday(); return [0,1,2,3,4,5,6].map(i => addDays(mon, i)); }
+function weekKeyNow(){ return weekMonday() + '|' + (hasRegion() ? region.label : ''); }
+function isOverlayOpen(sel){ return overlayStack.some(it => it.sel === sel); }
+function wkMonthDay(date){ const p = String(date).split('-'); return Number(p[1]) + '/' + Number(p[2]); }
+/* Open-Meteo 의 날짜별 날씨 → 이번 주 월~일 7칸 (없는 날은 null) */
+function openMeteoWeekArr(days){
+  const by = {};
+  (days || []).forEach(d => { if (d && d.date) by[d.date] = d; });
+  return weekDates().map(date => by[date] || null);
+}
+function weekWet(d){
+  const c = String((d && d.condition) || '').toLowerCase();
+  if (/rain|drizzle|shower|snow|flurr|thunder/.test(c)) return true;
+  if (/비|눈|소나기|천둥|이슬비/.test((d && d.condition_ko) || '')) return true;
+  return ((d || {}).precip || 0) >= 60;
+}
+function weekSnow(d){
+  const c = String((d && d.condition) || '').toLowerCase();
+  return /snow|flurr/.test(c) || /눈/.test((d && d.condition_ko) || '');
+}
+/* 그 날의 짧은 텃밭 한마디 — 비·눈·바람처럼 챙길 것이 있을 때만 */
+function wkDayTip(d){
+  if (!d) return null;
+  if (weekWet(d)){
+    return weekSnow(d)
+      ? {t:'눈 소식 · 물주기는 쉬고 길 미끄럼 조심', k:'rain', e:'❄️'}
+      : {t:'비 소식 · 물주기는 쉬고 약은 비 그친 뒤에', k:'rain', e:'🌧️'};
+  }
+  if ((d.wind_kmh || 0) >= 14.4) return {t:'바람이 세요 · 약 치기는 미루세요', k:'wind', e:'💨'};
+  return null;
+}
+function weekAttrHTML(){
+  if (!wxWeekAttr) return '';
+  return wxWeekAttr.replace(/\[([^\]]+)\]\(([^)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+}
+function renderWeekPage(){
+  const list = $('#weekList');
+  if (!list) return;
+  const sub = $('#weekSub');
+  if (sub) sub.innerHTML = hasRegion()
+    ? '<b>' + esc(regionDisplay(region)) + '</b> 기준<br>이번 주 월요일 ~ 일요일'
+    : '지역을 고르면 이번 주 날씨를 알려드려요';
+  const at = $('#weekAttr');
+  if (at) at.innerHTML = weekAttrHTML();
+  if (!hasRegion()){
+    list.innerHTML = '<div class="wd-state"><b>지역을 아직 고르지 않았어요</b>' +
+      '우리 동네를 고르면 이번 주 월요일부터 일요일까지 날씨를 알려드려요.' +
+      '<button class="bigbtn" id="weekPickRegion" type="button" style="margin-top:12px">📍 지역 고르기</button></div>';
+    const b = $('#weekPickRegion');
+    if (b) b.addEventListener('click', () => { pendingWeekOpen = true; openRegionSheet(); });
+    return;
+  }
+  if (!wxWeek){
+    list.innerHTML = weekLoading
+      ? '<div class="wd-state"><b>이번 주 날씨를 불러오는 중이에요</b>잠시만 기다려 주세요.</div>'
+      : '<div class="wd-state"><b>이번 주 날씨를 못 불러왔어요</b>전화가 잘 터지는 곳에서 다시 눌러 주세요.' +
+        '<button class="bigbtn" id="weekRetry" type="button" style="margin-top:12px">다시 불러오기</button></div>';
+    const b = $('#weekRetry');
+    if (b) b.addEventListener('click', () => loadWeek(true));
+    return;
+  }
+  const by = {};
+  weekDates().forEach((date, i) => { by[date] = wxWeek[i] || null; });
+  list.innerHTML = weekDates().map(date => {
+    const d = by[date], dow = parse(date).getDay();
+    const isToday = date === TODAY, isPast = date < TODAY, isWknd = (dow === 0 || dow === 6);
+    const cls = ['wkday', isToday ? 'today' : '', (isWknd && !isToday) ? 'weekend' : '', isPast ? 'past' : ''].filter(Boolean).join(' ');
+    const tag = isToday ? '<span class="wd-tag">오늘</span>'
+      : isPast ? '<span class="wd-tag past">지난 날</span>'
+      : isWknd ? '<span class="wd-tag wknd">주말</span>' : '';
+    const emoji = (d && d.emoji) ? d.emoji : '🌤️';
+    const cond = d ? (d.condition_ko || '') : '';
+    const hi = (d && d.high_c != null) ? Math.round(d.high_c) : null;
+    const lo = (d && d.low_c != null) ? Math.round(d.low_c) : null;
+    const pop = (d && d.precip != null) ? Math.round(d.precip) : null;
+    const temp = (hi == null)
+      ? '<div class="wd-temp">기온 —</div>'
+      : '<div class="wd-temp"><b>' + hi + '°</b> / ' + lo + '°</div>';
+    const popTxt = (pop == null)
+      ? '<div class="wd-pop none">강수 —</div>'
+      : '<div class="wd-pop' + (pop >= 60 ? '' : ' none') + '">비 ' + pop + '%</div>';
+    const tip = (!isPast && d) ? wkDayTip(d) : null;
+    return '<div class="' + cls + '">' + tag +
+      '<div class="wd-l"><div class="wd-dow">' + DOW[dow] + '</div>' +
+      '<div class="wd-date">' + wkMonthDay(date) + '</div></div>' +
+      '<div class="wd-mid"><span class="wd-emoji" aria-hidden="true">' + emoji + '</span>' +
+      '<span class="wd-cond">' + esc(cond || '날씨 정보 없음') + '</span></div>' +
+      '<div class="wd-r">' + temp + popTxt + '</div>' +
+      (tip ? '<div class="wd-tip ' + tip.k + '">' + tip.e + ' ' + esc(tip.t) + '</div>' : '') +
+      '</div>';
+  }).join('');
+}
+/* 열린 페이지에 보이는 자료가 이번 주·이 지역 것이 아니면 새로 불러온다 */
+async function loadWeek(force){
+  if (!hasRegion()){ renderWeekPage(); return; }
+  const key = weekKeyNow();
+  if (!force && wxWeek && wxWeekKey === key){ renderWeekPage(); return; }
+  const r = region;
+  weekLoading = true; wxWeek = null; wxWeekKey = key;
+  renderWeekPage();
+  let arr = null;
+  try {
+    /* 먼저 서버 다리(피클 미니앱 api/week)를 쓴다 */
+    if (!isStaticHost()){
+      try {
+        const res = await fetch('api/week?lat=' + r.lat + '&lon=' + r.lon +
+          '&monday=' + weekMonday(), { cache:'no-store' });
+        if (res.ok){
+          const t = await res.json();
+          if (t && t.ok && Array.isArray(t.days)) arr = weekDates().map(date => {
+            let hit = null;
+            t.days.forEach(x => { if (x && x.date === date) hit = x; });
+            return hit;
+          });
+          if (t && t.attribution) wxWeekAttr = t.attribution;
+        }
+      } catch (e0){ arr = null; }
+    }
+    /* 서버가 없거나 실패하면 웹·앱은 Open-Meteo(past_days)를 직접 부른다 */
+    if (!arr){
+      const j = await fetchOpenMeteo(r);
+      arr = Array.isArray(j.week) ? j.week : null;
+      if (j.attribution) wxWeekAttr = j.attribution;
+    }
+  } catch (e){ arr = null; }
+  if (key !== weekKeyNow()) return;         /* 그새 지역·날짜가 바뀌었으면 버린다 */
+  weekLoading = false;
+  wxWeek = (arr && arr.some(d => !!d)) ? arr : null;
+  renderWeekPage();
+}
+function openWeekPage(){
+  if (!hasRegion()){
+    pendingWeekOpen = true;
+    toast('지역을 고르면 이번 주 날씨를 보여드려요');
+    openRegionSheet();
+    return;
+  }
+  showSheet('#weekPage');
+  renderWeekPage();
+  if (!wxWeek || wxWeekKey !== weekKeyNow()) loadWeek();
+}
+function closeWeek(){
+  const i = overlayStack.findIndex(it => it.sel === '#weekPage');
+  if (i >= 0){
+    overlayStack.splice(i).forEach(it => { if (it.el) it.el.classList.remove('show'); });
+  } else {
+    const p = $('#weekPage');
+    if (p) p.classList.remove('show');
+  }
+  if (!overlayStack.length) document.body.classList.remove('locked');
+  paintOverlayStack();
+  backSettle();
+}
+(function wireWeekCard(){
+  const card = $('#wkCard');
+  if (!card) return;
+  card.addEventListener('click', openWeekPage);
+  card.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar'){
+      ev.preventDefault(); openWeekPage();
+    }
+  });
+  const back1 = $('#weekBack'), back2 = $('#weekBackBottom');
+  if (back1) back1.addEventListener('click', closeWeek);
+  if (back2) back2.addEventListener('click', closeWeek);
+})();
 /* ---- 서버 없이도 날씨: Open-Meteo 폴백 ------------------------------------
    GitHub Pages 같이 api/weather 서버가 없는 곳에서는 브라우저가 Open-Meteo
    무료 공개 API(키 없음·CORS 허용)를 직접 부른다. 돌려주는 모양은 api/weather 와
@@ -9672,10 +9924,13 @@ function openMeteoWeekend(days){
 function openMeteoPayload(r, j){
   const cur = j.current || {}, dl = j.daily || {};
   const times = Array.isArray(dl.time) ? dl.time : [];
-  const days = times.map((d, i) => wxDayBlock(d, (dl.weather_code || [])[i],
+  /* past_days 로 받아 온 지난 날까지 모두 담는다 — 이번 주 월~일 페이지가 지난 요일도
+     실제 기록으로 채울 수 있게. 오늘 화면·보정 계산에는 오늘부터만 쓴다. */
+  const allDays = times.map((d, i) => wxDayBlock(d, (dl.weather_code || [])[i],
       (dl.temperature_2m_max || [])[i], (dl.temperature_2m_min || [])[i],
       (dl.precipitation_probability_max || [])[i], (dl.wind_speed_10m_max || [])[i]))
     .filter(d => d.date);
+  const days = allDays.filter(d => d.date >= TODAY);
   const now = wmoOf(cur.weather_code);
   const today = days[0] || {}, tomorrow = days[1] || {};
   const rain = (today.precip == null ? 0 : today.precip);
@@ -9691,7 +9946,8 @@ function openMeteoPayload(r, j){
          condition_ko:now.condition_ko, emoji:now.emoji,
          wind_kmh:round1(cur.wind_speed_10m), humidity:null},
     today:today, tomorrow:tomorrow, note:note, note_kind:kind,
-    weekend:openMeteoWeekend(days),
+    weekend:openMeteoWeekend(allDays),
+    week:openMeteoWeekArr(allDays),      /* 이번 주 월~일 7칸 (지난 날 포함) */
     /* applyWxAdj() 가 앞으로 8일을 평년값과 견줄 수 있게 날짜별 최고·최저만 넘긴다 */
     days:days.map(d => ({date:d.date, high_c:d.high_c, low_c:d.low_c})),
     attribution:'날씨 [Open-Meteo](https://open-meteo.com/) · CC BY 4.0',
@@ -9699,10 +9955,11 @@ function openMeteoPayload(r, j){
   };
 }
 async function fetchOpenMeteo(r){
+  /* past_days=6 — 오늘이 일요일일 때도 이번 주 월요일까지 거슬러 올라간다 */
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + r.lat + '&longitude=' + r.lon +
     '&current=temperature_2m,weather_code,wind_speed_10m' +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max' +
-    '&timezone=Asia%2FSeoul&forecast_days=9';
+    '&timezone=Asia%2FSeoul&past_days=6&forecast_days=9';
   const res = await fetch(url, { cache:'no-store' });
   if (!res.ok) throw new Error('open-meteo ' + res.status);
   const j = await res.json();
@@ -9750,6 +10007,15 @@ async function loadWeather(showLoading){
     $('#wxAttr').innerHTML = (j.attribution || '').replace(/\[([^\]]+)\]\(([^)]+)\)/g,
       '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
     renderWeekendWx(j.weekend);
+    /* 이번 주(월~일) 자료도 같이 받아 둔다 — 웹·앱은 Open-Meteo past_days 가 한 번에 준다 */
+    if (Array.isArray(j.week) && j.week.length){
+      wxWeek = j.week;
+      wxWeekKey = weekKeyNow();
+      weekLoading = false;
+    }
+    if (j.attribution) wxWeekAttr = j.attribution;
+    setWeekMoreText('이번 주 전체 보기');
+    if (isOverlayOpen('#weekPage')) renderWeekPage();
     $('#wxRetry').hidden = true;
   } catch (e) {
     if (seq !== wxSeq) return;
@@ -9762,6 +10028,9 @@ async function loadWeather(showLoading){
     $('#wxSub').textContent = '';
     $('#wxAttr').textContent = '';
     renderWeekendWx(null);
+    wxWeek = null; wxWeekKey = ''; weekLoading = false;
+    setWeekMoreText('이번 주 날씨 보기');
+    if (isOverlayOpen('#weekPage')) renderWeekPage();
     $('#wxRetry').hidden = false;
   }
 }
@@ -9903,6 +10172,8 @@ function chooseRegion(r){
   renderWeekendWx(null);
   setWxNote('날씨를 불러오는 중이에요', '');
   loadWeather(false);
+  /* 이번 주말 카드에서 지역을 고르러 왔으면, 고른 지역으로 이번 주 날씨 페이지를 연다 */
+  if (pendingWeekOpen){ pendingWeekOpen = false; openWeekPage(); }
   refreshPlans();          // 새 지역 권역 기준으로 일정·D-day를 다시 계산한다
   toast(regionDisplay(r) + ' 날씨를 불러옵니다');
 }
