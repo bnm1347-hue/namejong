@@ -7695,8 +7695,12 @@ document.addEventListener('click', ev => {
   const jDel = ev.target.closest('[data-jdel]');
   if (jDel){
     askTwice(jDel, () => {
-      localStorage.removeItem('journal:' + selectedDay);
-      renderCal(); renderJournal(); toast('이 날 일지를 지웠어요');
+      /* 텃밭 일지 화면에서 사진으로 남긴 기록(logs)은 지우지 않고 ‘한 일’만 비운다 */
+      const cur = journalOf(selectedDay) || {};
+      const logs = Array.isArray(cur.logs) ? cur.logs : [];
+      if (logs.length) localStorage.setItem('journal:' + selectedDay, JSON.stringify({checks:[], memo:'', logs}));
+      else localStorage.removeItem('journal:' + selectedDay);
+      renderCal(); renderJournal(); renderJournalPage(); toast('이 날 일지를 지웠어요');
     });
     return;
   }
