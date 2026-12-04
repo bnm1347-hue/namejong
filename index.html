@@ -6995,7 +6995,7 @@ document.addEventListener('click', ev => {
   if (del){
     if (!del.classList.contains('confirm')){
       del.classList.add('confirm');
-      del.textContent = '정말 지울까요? (한 번 더 누르세요)';
+      del.textContent = '정말 지울까요? 한 번 더';   /* 좁은 화면에서 두 줄로 넘치지 않게 짧게 */
       setTimeout(()=>{ if (del.isConnected){ del.classList.remove('confirm'); del.textContent = '지우기'; } }, 4000);
       return;
     }
