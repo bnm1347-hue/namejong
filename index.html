@@ -856,6 +856,24 @@
     font-family:Pretendard,system-ui;font-size:18px;font-weight:800;line-height:1.2;word-break:keep-all}
   .tchip span{font-size:21px;line-height:1}
   .tchip.on{border-color:#2F7A46;background:#E8F3E4;color:#1F5330;box-shadow:0 2px 8px rgba(47,122,70,.15)}
+  /* 알림 받을 일 — 종류마다 켜고 끄는 칸 (2026-12-04 요청) */
+  .kinds{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:2px}
+  .kbtn{display:flex;align-items:center;gap:8px;min-height:58px;padding:9px 12px;
+    border:2px solid #E4DECE;border-radius:15px;background:#fff;color:#8A8577;
+    font-family:Pretendard,system-ui;font-size:18px;font-weight:800;line-height:1.15;text-align:left}
+  .kbtn .ke{flex:none;font-size:21px;line-height:1;opacity:.5;filter:grayscale(.6)}
+  .kbtn .kt{flex:1 1 auto;min-width:0;word-break:keep-all}
+  .kbtn .ks{flex:none;font-size:13.5px;font-weight:800;color:#A9A392;letter-spacing:-.2px}
+  .kbtn.on{border-color:#2F7A46;background:#E8F3E4;color:#1F5330}
+  .kbtn.on .ke{opacity:1;filter:none}
+  .kbtn.on .ks{color:#2F7A46}
+  .kinds .kbtn:nth-child(7){grid-column:1 / -1}   /* 7개라 마지막 한 칸은 두 칸 폭으로 */
+  .kbtn:active{background:#F1F6EC}
+  .kbtn.on:active{background:#DCEFD6}
+  @media (max-width:359px){
+    .kinds{grid-template-columns:1fr}
+    .kbtn{font-size:17.5px;min-height:54px}
+  }
   #todoCrop{width:100%;min-height:58px;border:2px solid #E4DECE;border-radius:14px;background:#fff;
     font-family:Pretendard,system-ui;font-size:19px;font-weight:700;color:#22301F;padding:10px 12px}
   .qadd{margin-top:12px;padding:12px 12px 10px;border:2px dashed #D8E4CE;border-radius:18px;background:#F8FBF4}
@@ -867,6 +885,25 @@
   .qchip:active{background:#E8F3E4}
   .qchip span{font-size:20px;line-height:1}
   .qadd .addbtn{margin-top:10px}
+  /* 심은 작물 카드 — 「날짜·수량 수정」 옆 「＋ 할 일 추가」 (375px·320px 모두 한 줄) */
+  .dact.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;justify-content:stretch}
+  .dact.two button{min-width:0;padding:0 6px;font-size:16.5px;white-space:nowrap}
+  .dact.two .lb-short{display:none}
+  .dact.two button.todoadd{color:#2F7A46;border-color:#C9DCCB;background:#F6FBF2;font-weight:800}
+  .dact.two button.todoadd:active{background:#E8F3E4}
+  @media (max-width:359px){
+    .dact.two button{font-size:15.5px;padding:0 3px}
+    .dact.two .lb-full{display:none}
+    .dact.two .lb-short{display:inline}
+  }
+  /* 「＋ 이 날 할 일 추가」 — 이 버튼을 눌렀을 때만 7가지 칩·작물·메모가 열린다 */
+  .dayadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .dayadd .da-main{font-size:19px;font-weight:800;line-height:1.2}
+  .dayadd .da-sub{font-size:14.5px;font-weight:800;line-height:1.2;color:#5E7059;letter-spacing:-.1px}
+  @media (max-width:359px){
+    .dayadd .da-main{font-size:18px}
+    .dayadd .da-sub{font-size:14px}
+  }
   .pill.weed{background:#E3F0D6;color:#3F6B1E}
   .dot.weed{background:#7FA958}
   .dot.med{background:#C8584A}
@@ -1883,6 +1920,11 @@
     <p class="icn">내려받은 파일을 누르면 캘린더에 추가돼요. 앱을 닫아 두어도 휴대폰이 알려 줘요.</p>
   </div>
   <div class="warnbox" id="icsMsg" hidden></div>
+
+  <h3 class="set-sec">🔔 어떤 일을 알려드릴까요?</h3>
+  <p class="hint" style="margin-top:0">하나씩 눌러 켜고 끄세요. 꺼 둔 종류는 폰 캘린더(<b>.ics</b>)와 채팅 알림에서 빠져요.</p>
+  <div class="kinds" id="alarmKinds"></div>
+  <p class="footnote" style="margin-top:8px">끄고 나서 위의 「📅 폰 캘린더에 일정 넣기」를 다시 눌러야 캘린더에도 반영돼요.</p>
 
   <div id="notifBlock">
     <h3 class="set-sec">브라우저 알림</h3>
@@ -7066,12 +7108,10 @@ function dayTodoHtml(){
   if (!rows.length && !mine.length && !planted.length){
     h += '<div class="empty">이 날은 일정이 없어요.<br>아래에서 할 일을 적어 보세요.</div>';
   }
-  /* 종류 칩을 누르면 그 자리에서 바로 저장 — 타자 없이 적을 수 있다 */
-  h += '<div class="qadd"><div class="qadd-h">＋ 이 날 할 일 — 눌러서 바로 적기</div>' +
-    '<div class="qchips">' + TODO_TYPES.map(t =>
-      '<button type="button" class="qchip" data-quicktodo="' + t.id + '">' +
-      '<span aria-hidden="true">' + t.emoji + '</span>' + t.name + '</button>').join('') + '</div>' +
-    '<button class="addbtn ghost" data-todoadd="1">✏️ 작물·메모 넣어 적기</button></div>';
+  /* 7가지 칩은 늘 펼쳐 두지 않는다 — 이 버튼을 누르면 시트에서 종류·작물·메모를 한 번에 적는다 */
+  h += '<button type="button" class="addbtn ghost dayadd" data-todoadd="1">' +
+    '<span class="da-main">＋ 이 날 할 일 추가</span>' +
+    '<span class="da-sub">작물·메모 넣어 적기</span></button>';
   return h;
 }
 /* 달력 날짜 아래 「심은 날」 카드 — 내 텃밭에 가지 않고 여기서 바로 날짜·수량을 고친다 */
@@ -7080,8 +7120,11 @@ function dayPlantCard(e){
     '<div class="body"><div class="crop">'+esc(e.crop)+' · '+qtyText(e)+'</div>'+
     '<div class="label"><span class="pill harv">심기</span>이 날 심었어요</div>'+
     '<div class="when">'+e.date.replace(/-/g,'.')+' · '+dayCountText(dayDiff(e.date, TODAY))+'</div></div></div>'+
-    '<div class="dact">'+
-      '<button type="button" data-editdate="'+esc(e.id)+'">✏️ 날짜·수량 수정</button>'+
+    '<div class="dact two">'+
+      '<button type="button" data-editdate="'+esc(e.id)+'">✏️ '+
+        '<span class="lb-full">날짜·수량 수정</span><span class="lb-short">날짜·수량</span></button>'+
+      '<button type="button" class="todoadd" data-cropadd="'+esc(e.id)+'" aria-label="'+esc(e.crop)+' 할 일 추가">'+
+        '＋ <span class="lb-full">할 일 추가</span><span class="lb-short">할 일 추가</span></button>'+
     '</div></div>';
 }
 /* ‘한 일’ = 텃밭 일지(journal:<날짜>) 그대로. 달력에서 적고 고치고 지운다 */
@@ -7704,9 +7747,9 @@ function openTodoEditor(t){
   $('#todoHint').textContent = t.entryId
     ? '이름을 고쳐서 저장하면 달력·오늘 목록에 같이 반영돼요.'
     : (editing ? '고쳐서 저장하면 달력에도 바로 반영돼요.'
-               : dayLabel(t.date) + '에 할 일을 적어 두면 달력에 표시돼요.');
+               : (t.crop ? t.crop + ' · ' : '') + dayLabel(t.date) + '에 할 일을 적어 두면 달력에 표시돼요.');
   const keep = t.id ? todosOf(t.date).find(z => z.id === t.id) : null;
-  todoDraft = {type:(keep && keep.type) || 'etc', crop:(keep && keep.crop) || '', title:''};
+  todoDraft = {type:(keep && keep.type) || 'etc', crop:(keep && keep.crop) || t.crop || '', title:''};
   $('#todoText').value = todoTitleOf(t);
   const auto = !!t.entryId;                       /* 자동 일정 이름 고치기일 때는 종류·작물을 숨긴다 */
   $('#todoTypeField').hidden = auto;
@@ -8331,6 +8374,13 @@ document.addEventListener('click', ev => {
   /* 달력 날짜 아래: 할 일·한 일 추가/수정/지우기 */
   const tdAdd = ev.target.closest('[data-todoadd]');
   if (tdAdd){ openTodoEditor({date:selectedDay}); return; }
+  /* 심은 작물 카드의 「＋ 할 일 추가」 — 그 작물이 이미 골라진 채로 시트가 열린다 */
+  const cropAdd = ev.target.closest('[data-cropadd]');
+  if (cropAdd){
+    const en = loadEntries().find(x => x.id === cropAdd.dataset.cropadd);
+    openTodoEditor({date:selectedDay, crop: en ? en.crop : ''});
+    return;
+  }
   const qTodo = ev.target.closest('[data-quicktodo]');
   if (qTodo){
     const typeId = qTodo.dataset.quicktodo;
@@ -9629,12 +9679,23 @@ function toastAction(msg, label, fn, ms){
    이 값을 예약 알림(scheduled-actions/🌱-텃밭-오늘-할일-알림, 📅-텃밭-이번-주말-할일-알림)이 읽어
    고른 날·며칠 전·시각에만 채팅으로 알린다. 저장할 때만 쓴다.(불러올 때 쓰지 않는다) */
 const ALARM_KEY = 'alarm:settings';
-const ALARM_KINDS = ['med','harv','fert','weekend','water'];
-const ALARM_KIND_NAME = {med:'약', harv:'수확', fert:'웃거름', weekend:'주말', water:'물주기'};
+/* 알림 종류 = 달력 「할 일」 종류(TODO_TYPES)와 같은 이름을 쓴다.
+   자동 일정의 kind(med·fert·water·harv·work)는 KIND_ALARM 으로 옮겨 같은 말로 맞춘다.
+   weekend 는 「이번 주말 할 일 모음」 알림을 켜 둘지 — 화면에는 따로 보여 주지 않는다. */
+const ALARM_KINDS = ['water','weed','spray','fert','trim','harv','etc','weekend'];
+const ALARM_KIND_NAME = {water:'물주기', weed:'김매기', spray:'약 치기', fert:'비료주기',
+                         trim:'손질·솎기', harv:'수확', etc:'기타', weekend:'주말 모음'};
+const ALARM_KIND_EMOJI = {water:'💧', weed:'🌿', spray:'🧴', fert:'🌱', trim:'✂️', harv:'🧺', etc:'📝'};
+/* 화면에 켜고 끄는 칸으로 보여 줄 종류 — 이용자가 고른 순서 */
+const ALARM_TOGGLE_KINDS = ['water','fert','spray','trim','harv','weed','etc'];
+/* 앱 일정 종류 → 알림 종류. 손질(work)은 '손질·솎기', 약(med)은 '약 치기' */
+const KIND_ALARM = {med:'spray', fert:'fert', water:'water', harv:'harv', work:'trim', weed:'weed'};
+/* 예전에 저장한 이름(med·work)을 새 이름으로 옮긴다 */
+const ALARM_KIND_ALIAS = {med:'spray', work:'trim'};
 const ALARM_HOURS = [7,8,9,19];
 
 function alarmDefaults(){
-  return {enabled:true, kinds:['med','harv','fert','weekend'], leadDays:1, hour:7};
+  return {enabled:true, kinds:ALARM_KINDS.slice(), leadDays:1, hour:7};
 }
 function loadAlarm(){
   const base = alarmDefaults();
@@ -9646,7 +9707,15 @@ function loadAlarm(){
   if (!v || typeof v !== 'object') return base;
   const out = {enabled: (typeof v.enabled === 'boolean' ? v.enabled : base.enabled),
                kinds: base.kinds.slice(), leadDays: base.leadDays, hour: base.hour};
-  if (Array.isArray(v.kinds)) out.kinds = v.kinds.filter(k => ALARM_KINDS.includes(k));
+  if (Array.isArray(v.kinds)){
+    /* 예전 이름(med·work)을 새 이름으로 바꿔 읽는다 — 저장값은 그대로 둔다 */
+    const seen = [];
+    v.kinds.forEach(k => {
+      const kk = ALARM_KIND_ALIAS[k] || k;
+      if (ALARM_KINDS.includes(kk) && seen.indexOf(kk) < 0) seen.push(kk);
+    });
+    out.kinds = ALARM_KINDS.filter(k => seen.includes(k));
+  }
   const lead = Number(v.leadDays);
   if (lead === 0 || lead === 1 || lead === 3) out.leadDays = lead;
   const hour = Number(v.hour);
@@ -9678,17 +9747,26 @@ function renderAlarmSettings(){
   if (!alarmDraft) return;
   document.querySelectorAll('[data-alarm-on]').forEach(b =>
     b.classList.toggle('on', (b.dataset.alarmOn === '1') === alarmDraft.enabled));
-  document.querySelectorAll('[data-alarm-kind]').forEach(b => {
-    const on = alarmDraft.kinds.includes(b.dataset.alarmKind);
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+  renderAlarmKindChips();
   document.querySelectorAll('[data-alarm-lead]').forEach(b =>
     b.classList.toggle('on', Number(b.dataset.alarmLead) === alarmDraft.leadDays));
   document.querySelectorAll('[data-alarm-hour]').forEach(b =>
     b.classList.toggle('on', Number(b.dataset.alarmHour) === alarmDraft.hour));
   renderIcsDesc();
   $('#alarmMsg').hidden = true;
+}
+/* 알림 받을 일 — 종류마다 켜고 끄는 칸. 누를 때마다 이 함수가 다시 그린다. */
+function renderAlarmKindChips(){
+  const box = $('#alarmKinds');
+  if (!box || !alarmDraft) return;
+  box.innerHTML = ALARM_TOGGLE_KINDS.map(id => {
+    const on = alarmDraft.kinds.includes(id);
+    return '<button type="button" class="kbtn' + (on ? ' on' : '') + '" data-alarm-kind="' + id +
+      '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="ke" aria-hidden="true">' + (ALARM_KIND_EMOJI[id] || '') + '</span>' +
+      '<span class="kt">' + ALARM_KIND_NAME[id] + '</span>' +
+      '<span class="ks">' + (on ? '켜짐' : '꺼짐') + '</span></button>';
+  }).join('');
 }
 /* 캘린더 카드의 설명을 고른 시각에 맞춰 바꿔 쓴다 — "... 넣어 오전 9시에 울리게 해요." */
 function renderIcsDesc(){
@@ -9760,16 +9838,15 @@ document.addEventListener('click', ev => {
 });
 $('#saveAlarm').addEventListener('click', () => {
   if (!alarmDraft) return;
-  /* 웹사이트에서는 캘린더·브라우저 알림만 쓰므로 「알림 받을 날」 고르기가 없다.
-     저장은 시각·며칠 전만 반영하고, 예전 저장값의 종류는 그대로 둔다. */
+  /* 고른 종류(켜 둔 것만)를 그대로 저장한다 — 모두 끄면 알림이 오지 않는다.
+     weekend(주말 모음)는 화면에 칸이 없으므로 예전 값을 그대로 지킨다. */
   alarm = {enabled:true,
-           kinds:(alarmDraft.kinds.length ? ALARM_KINDS.filter(k => alarmDraft.kinds.includes(k))
-                                          : alarmDefaults().kinds.slice()),
+           kinds:ALARM_KINDS.filter(k => alarmDraft.kinds.includes(k)),
            leadDays:alarmDraft.leadDays, hour:alarmDraft.hour};
   localStorage.setItem(ALARM_KEY, JSON.stringify(alarm));
   renderAlarmEntry();
   closeSheet();
-  toast('알림 설정을 저장했어요');
+  toast(alarm.kinds.length ? '알림 설정을 저장했어요' : '알림을 모두 껐어요 — 다시 켜려면 눌러 주세요');
 });
 
 /* ==== 내 기록 백업·복구 =====================================================
@@ -9962,9 +10039,10 @@ function icsNowUtc(){
 function hourText(h){ return Number(h) === 19 ? '저녁 7시' : '오전 ' + h + '시'; }
 function icsPlan(){
   const cfg = alarmDraft || alarm;
-  /* 캘린더에는 물주기·약·비료·수확을 모두 넣는다(이름 바꾸기·숨김은 이미 자동 일정에 반영됨).
-     채팅 알림의 종류 설정과는 따로 둔다 — 캘린더는 "언제 밭에 가면 되는지"를 한 번에 보여 주는 용도다. */
-  const kinds = ['med', 'fert', 'water', 'harv'];
+  /* 알림 설정에서 켜 둔 종류만 캘린더에 넣는다(끈 종류는 .ics 에서 빠진다).
+     자동 일정은 KIND_ALARM 으로, 달력에서 적은 할 일은 그 type 그대로 맞춘다. */
+  const on = (cfg && Array.isArray(cfg.kinds)) ? cfg.kinds : alarmDefaults().kinds;
+  const kinds = ALARM_TOGGLE_KINDS.filter(k => on.includes(k));
   const hour = Number(cfg && cfg.hour) || 7;
   const lead = Number(cfg && cfg.leadDays) || 0;
   const evs = [];
@@ -9973,7 +10051,7 @@ function icsPlan(){
       if (isDone(e.id, it.key)) return;
       const dd = dayDiff(TODAY, it.date);
       if (dd < 0 || dd > 60) return;
-      if (kinds.indexOf(it.kind) === -1) return;
+      if (kinds.indexOf(KIND_ALARM[it.kind] || it.kind) === -1) return;
       evs.push({id:e.id, key:it.key, date:it.date, kind:it.kind,
         title:'🌱 ' + e.crop + ' — ' + it.label,
         desc:regionNameOr() + ' · ' + e.crop + ' ' + (e.count || '') + unitOf(e) +
@@ -9985,6 +10063,7 @@ function icsPlan(){
     const dd = dayDiff(TODAY, date);
     if (dd < 0 || dd > 60) return;
     if (isTodoDone(date, t.id)) return;
+    if (kinds.indexOf((t && t.type) || 'etc') === -1) return;   /* 끈 종류는 캘린더에서도 뺀다 */
     evs.push({id:'my', key:'todo' + t.id, date:date, kind:todoKindOf(t), todo:t,
       title:'📝 ' + (t.crop ? t.crop + ' — ' : '') + todoTypeName(t) +
              (t.title && t.title !== todoTypeName(t) && String(t.title).indexOf(t.crop || '') !== 0
@@ -10044,7 +10123,9 @@ function downloadIcs(){
     return;
   }
   downloadFile('chorokharu-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
-  icsNote('앞으로 60일 일정 ' + built.count + '개(물주기·약·비료·수확)를 담았어요 · 알림 ' + hourText(built.plan.hour) +
+  icsNote('앞으로 60일 일정 ' + built.count + '개(' +
+    ALARM_TOGGLE_KINDS.filter(k => built.plan.kinds.indexOf(k) >= 0).map(k => ALARM_KIND_NAME[k]).join('·') +
+    ')를 담았어요 · 알림 ' + hourText(built.plan.hour) +
     (built.plan.lead > 0 ? ' · ' + built.plan.lead + '일 전에도' : '') +
     ' — 내려받은 파일을 눌러 캘린더에 추가하세요.', 'ok');
 }
@@ -10067,9 +10148,18 @@ function renderNotifState(){
 }
 function todayHomework(){
   const out = [];
+  const on = alarm.kinds || [];
   activeEntries().forEach(e => scheduleOf(e).forEach(it => {
-    if (it.date === TODAY && !isDone(e.id, it.key)) out.push(e.crop + ' — ' + it.label);
+    if (it.date !== TODAY || isDone(e.id, it.key)) return;
+    if (on.indexOf(KIND_ALARM[it.kind] || it.kind) < 0) return;   /* 꺼 둔 종류는 알리지 않는다 */
+    out.push(e.crop + ' — ' + it.label);
   }));
+  todosOf(TODAY).forEach(t => {
+    if (isTodoDone(TODAY, t.id)) return;
+    const tk = (t && t.type) || 'etc';
+    if (on.indexOf(tk) < 0) return;
+    out.push(t.crop ? t.crop + ' — ' + todoTypeName(t) : todoTypeName(t));
+  });
   return out;
 }
 function showTodayNotif(){
