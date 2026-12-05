@@ -8476,6 +8476,7 @@ function closeTopOverlay(){
   const it = overlayStack.pop();
   if (!it) return false;
   if (it.sel === '#bundlePage') bundleKind = null;
+  if (it.sel === '#regionSheet') pendingWeekOpen = false;
   if (it.el){
     it.el.classList.remove('show');
     if (it.sel === '#bundlePage') it.el.style.zIndex = '';
@@ -8495,6 +8496,8 @@ function closeSheet(){
   const removed = overlayStack.splice(keep >= 0 ? keep + 1 : 0);
   removed.forEach(it => { if (it.el) it.el.classList.remove('show'); });
   SHEETS.forEach(s => { const el = $(s); if (el) el.classList.remove('show'); });
+  /* 지역 시트를 그냥 닫았다면(고르지 않고) 주말 카드에서 온 대기 표시도 지운다 */
+  if (pendingWeekOpen && !overlayStack.some(it => it.sel === '#regionSheet')) pendingWeekOpen = false;
   paintOverlayStack();
   if (!overlayStack.length) document.body.classList.remove('locked');
   backSettle();
@@ -10162,6 +10165,8 @@ function openRegionSheet(){
   showSheet('#regionSheet');
 }
 function chooseRegion(r){
+  const openWeekAfter = pendingWeekOpen;   /* 주말 카드에서 지역을 고르러 왔는지 */
+  pendingWeekOpen = false;
   region = r;
   try {
     localStorage.setItem('지역', r.label);
@@ -10173,7 +10178,7 @@ function chooseRegion(r){
   setWxNote('날씨를 불러오는 중이에요', '');
   loadWeather(false);
   /* 이번 주말 카드에서 지역을 고르러 왔으면, 고른 지역으로 이번 주 날씨 페이지를 연다 */
-  if (pendingWeekOpen){ pendingWeekOpen = false; openWeekPage(); }
+  if (openWeekAfter) openWeekPage();
   refreshPlans();          // 새 지역 권역 기준으로 일정·D-day를 다시 계산한다
   toast(regionDisplay(r) + ' 날씨를 불러옵니다');
 }
