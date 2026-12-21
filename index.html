@@ -2,17 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<!-- 확대 방지: 손가락 두 개로 벌리거나 두 번 탭해 화면이 커지지 않게 한다 -->
-<script>
-(function () {
-  var stop = function (e) { if (e.cancelable) e.preventDefault(); };
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (name) {
-    document.addEventListener(name, stop, { passive: false });
-  });
-  document.addEventListener('dblclick', stop, { passive: false });
-})();
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- 어르신용: 화면 확대(핀치 줌·두 번 탭)를 막지 않는다 -->
 <meta name="theme-color" content="#2F7A46">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -35,10 +26,9 @@
   html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
     font-family:Pretendard,system-ui,-apple-system,sans-serif;font-size:19px;-webkit-text-size-adjust:100%;
     width:100%;max-width:100%;overflow-x:hidden;
-    touch-action:pan-x pan-y;overscroll-behavior-x:none}
-  /* 확대 방지: 모든 요소에서 두 번 탭 확대를 끄고 한 손가락 스크롤은 그대로 둔다.
-     (버튼·입력칸은 touch-action:manipulation 이라도 탭이 그대로 먹는다) */
-  *,*::before,*::after{touch-action:manipulation}
+    overscroll-behavior-x:none}
+  /* 어르신용: 화면 확대(핀치 줌·두 번 탭)를 막지 않는다.
+     touch-action 을 막는 값(pan-x pan-y·manipulation)으로 덮지 않는다. */
   /* iOS 사파리는 입력칸 글자가 16px 보다 작으면 포커스할 때 화면을 확대한다 — 최소 16px 보장 */
   input,select,textarea{font-size:max(16px,1em)}
   body.locked{overflow:hidden}
@@ -462,6 +452,7 @@
     font-family:Pretendard,system-ui;font-size:17px;padding:0 16px;min-height:48px}
   .ai-pop-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
     border-top:1px solid var(--line);padding-top:8px}
+  .ap-priv{font-size:12.5px;line-height:1.45;color:#7A8874;word-break:keep-all}
   .ap-link{border:0;background:none;padding:6px 2px;color:var(--green-dark);
     font-family:Pretendard,system-ui;font-size:15px;font-weight:700;text-decoration:underline;
     text-underline-offset:2px}
@@ -678,6 +669,25 @@
   .sp-cau .sp-list li{color:#4A3B35}
   #spraySheet .sp-src{margin:12px 0 0;font-size:14px;line-height:1.55;color:#A29B8C;word-break:keep-all}
 
+  /* 농약안전정보시스템(PSIS) 안내 배너 — 약 화면·상세 공통 */
+  .psisban{margin:0 0 14px;padding:13px 15px;border:2px solid #E5C76B;border-radius:18px;
+    background:#FFF9E6;color:#5C4710;word-break:keep-all}
+  .psisban .psb-t{font-family:Jua,system-ui;font-size:20px;line-height:1.3;color:#6B4E08}
+  .psisban p{margin:6px 0 0;font-size:16.5px;line-height:1.55}
+  .psisban .psb-s{font-size:15px;line-height:1.5;color:#7A6425}
+  .psisban a{display:inline-block;margin-top:7px;font-size:16px;font-weight:800;color:#2F5A3E;
+    text-decoration:underline;text-underline-offset:2px;word-break:keep-all}
+  #spraySheet .sp-src a,.footnote a,.hsrc a,.healthban a{color:#3C7350;text-decoration:underline;
+    text-underline-offset:2px;font-weight:700}
+
+  /* 건강 도감 참고정보 고지 — 목록·상세 공통 */
+  .healthban{margin:0 0 14px;padding:13px 15px;border:2px solid #BFD8C2;border-radius:18px;
+    background:#F1F8EE;color:#2F4A34;word-break:keep-all}
+  .healthban .hb-t{font-family:Jua,system-ui;font-size:20px;line-height:1.3;color:#2F5A3E}
+  .healthban p{margin:6px 0 0;font-size:16px;line-height:1.55}
+  .healthban .hb-s{font-size:14.5px;line-height:1.5;color:#5E6F58}
+  #healthSheet .healthban{margin:12px 0 2px}
+
   /* ===== 건강 도감 — 작물 도감(네모 카드)과 겹치지 않는 ‘책 인덱스’ 결 ===== */
   #segHealth .hh{padding:2px 2px 14px;border-bottom:1px solid #DDD5C3;margin:0 0 14px}
   #segHealth .hh-k{font-size:12px;font-weight:800;letter-spacing:.2em;color:#9A9482}
@@ -884,6 +894,13 @@
   .icscard .optbtn.on{background:#2F7A46;border-color:#2F7A46;color:#fff}
   .icscard .bigbtn{margin-top:16px;background:#2F7A46;box-shadow:0 6px 18px rgba(47,122,70,.28)}
   .icscard .icn{font-size:15px;color:#57755E;line-height:1.5;margin:10px 0 0;word-break:keep-all}
+  .icscard .icn + .icn{margin-top:4px}
+  .alarm-honest{margin:0 0 14px;padding:13px 15px;border:2px solid #E8A24A;border-radius:18px;
+    background:#FFF6E6;color:#5A3D10;word-break:keep-all;font-size:16px;line-height:1.55}
+  .alarm-honest > b{display:block;font-family:Jua,system-ui;font-weight:400;font-size:20px;
+    line-height:1.3;color:#8A4B00;margin-bottom:4px}
+  .alarm-honest span b{display:inline;font-weight:800;color:#8A4B00}
+  .alarm-honest span{display:block}
   /* 홈 화면에 추가 팁 · 사이트 하단 */
   .homescreen{display:flex;align-items:flex-start;gap:10px;background:#F7F3E8;border:1px solid #EFE6D2;
     border-radius:16px;padding:12px 14px;margin:16px 0 0;font-size:16px;line-height:1.5;color:#6C6350;
@@ -1569,27 +1586,32 @@
       </div>
 
       <button class="bigbtn" id="openPhoto2" type="button">📷 사진 올려서 바로 진단하기</button>
-      <p class="footnote">사진은 휴대폰 밖으로 올라가지 않아요. 사진에서 보이는 증상을 함께 눌러 주세요.<br>약을 칠 때는 그 작물에 등록된 약만, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요.</p>
+      <p class="footnote">사진은 휴대폰 밖으로 올라가지 않아요. 사진에서 보이는 증상을 함께 눌러 주세요.<br>약을 칠 때는 반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요. (<a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농약안전정보시스템</a>)</p>
     </div>
 
-    <!-- 건강 도감 (작물 기준 · 표로 보는 효능/주의/궁합) -->
+    <!-- 건강 도감 (작물 기준 · 영양성분·참고 정보/주의/궁합) -->
     <div id="segHealth" hidden>
       <div class="hh">
         <div class="hh-k">작물 43가지</div>
         <h2>건강 도감</h2>
-        <p>작물 이름이나 효능(변비·혈압·눈 건강…)으로 찾아 <b>효능 · 주의할 점 · 나쁜 궁합</b>을 표로 봐요.</p>
+        <p>작물 이름이나 영양성분(변비·혈압·눈 건강…)으로 찾아 <b>영양성분 · 주의할 점 · 나쁜 궁합</b>을 표로 봐요.</p>
+      </div>
+      <div class="healthban" role="note">
+        <div class="hb-t">ℹ️ 참고 정보예요 — 의료·질병 치료 목적이 아니에요</div>
+        <p>작물에 함유된 영양성분과 일반적으로 알려진 내용을 정리한 참고 정보예요. 질병의 치료·예방을 위한 의학적 조언이 아니며, 질환이 있거나 약을 복용 중이면 의사·약사와 상담하세요.</p>
+        <p class="hb-s">자료 참고: <a href="https://www.nongsaro.go.kr" target="_blank" rel="noopener">농촌진흥청 농사로</a> · 국가표준식품성분표 · <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식약처 식품안전나라</a></p>
       </div>
       <div class="searchwrap">
         <div class="srch">
           <span class="srch-ic" aria-hidden="true">🔍</span>
           <input type="text" id="healthSearch" inputmode="text" autocomplete="off" autocorrect="off"
-            spellcheck="false" placeholder="작물·효능으로 찾기 (변비, 혈압)" aria-label="건강 도감에서 작물 이름이나 효능으로 찾기">
+            spellcheck="false" placeholder="작물·영양성분으로 찾기 (변비, 혈압)" aria-label="건강 도감에서 작물 이름이나 영양성분으로 찾기">
           <button type="button" class="srch-x" id="healthSearchX" aria-label="검색어 지우기" hidden>✕</button>
         </div>
       </div>
       <p class="srch-count" id="healthCount" hidden></p>
       <div id="healthGroups"></div>
-      <p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr)·국가표준식품성분표·식품의약품안전처 자료를 초보 텃밭 기준으로 줄여 썼어요. 참고용 정보이며, 질환이 있거나 약을 복용 중이면 전문가와 상담하세요.</p>
+      <p class="footnote">자료 참고: <a href="https://www.nongsaro.go.kr" target="_blank" rel="noopener">농촌진흥청 농사로</a> · 국가표준식품성분표 · <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식약처 식품안전나라</a>. 영양성분·참고 정보이며 의료·질병 치료 목적이 아니에요. 질환이 있거나 약을 복용 중이면 전문가와 상담하세요.</p>
     </div>
 
     <!-- 시기별 약·방제 (작물을 고르면 초기·중기·후기 방제를 한 화면에서) -->
@@ -1597,7 +1619,13 @@
       <div class="sph">
         <div class="sph-k">작물 43가지</div>
         <h2>시기별 약·방제</h2>
-        <p>작물을 고르면 <b>초기 → 중기 → 후기</b>에 조심할 벌레·병과 달력에 잡힌 약 날짜를 한 화면에서 봐요. 벌레·병 이름으로도 찾을 수 있어요.</p>
+        <p>작물을 고르면 <b>초기 → 중기 → 후기</b>에 조심할 벌레·병과 달력에 잡힌 병해충 살펴보기 날짜를 한 화면에서 봐요. 벌레·병 이름으로도 찾을 수 있어요.</p>
+      </div>
+      <div class="psisban" role="note">
+        <div class="psb-t">⚠️ 약은 이 정보만 보고 정하지 마세요</div>
+        <p><b>반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.</b></p>
+        <p class="psb-s">수확 전 금지 기간 등 숫자는 ※ 일반 참고용 (작물·제품별 상이)이에요. 달력의 약 일정은 ‘병해충 살펴보기’ 안내예요.</p>
+        <a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농촌진흥청 농약안전정보시스템(PSIS) 공식 기준 확인 →</a>
       </div>
       <div class="searchwrap">
         <div class="srch">
@@ -1611,7 +1639,7 @@
       <div class="chips spf" id="sprayChips"></div>
       <div class="spquick" id="sprayQuick"></div>
       <div id="sprayList"></div>
-      <p class="footnote">농촌진흥청 농사로·국가농작물병해충관리시스템(NCPMS)·농약안전정보시스템의 안전사용기준을 초보 텃밭 기준으로 줄여 썼어요. 약 이름·사용량은 그 약 라벨을 따르세요.</p>
+      <p class="footnote">농촌진흥청 농사로·국가농작물병해충관리시스템(NCPMS)·<a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농약안전정보시스템(PSIS)</a>의 안전사용기준을 초보 텃밭 기준으로 줄여 썼어요. 숫자는 ※ 일반 참고용 (작물·제품별 상이)이며, 등록 작물·수확 전 사용 가능 일수·사용 횟수는 해당 제품 라벨을 따르세요.</p>
     </div>
   </section>
 
@@ -1655,6 +1683,7 @@
 <div class="ai-pop" id="aiPop" role="dialog" aria-label="AI 텃밭 상담" hidden>
   <div class="ai-pop-top"><span class="ap-t">🌱 AI 텃밭 상담</span></div>
   <div class="ai-pop-body" id="aiPopBody" aria-live="polite"></div>
+  <div class="ap-priv">📤 보내면 질문 · 등록 작물 · 선택 지역 · 날짜가 상담 서버(Google Gemini)로 전송돼요. 사진을 붙여 물으면 사진도 함께 전송돼요.</div>
   <div class="ai-pop-foot">
     <button type="button" class="ap-link" data-ap="photo">📷 사진 붙여 물어보기</button>
     <button type="button" class="ap-link ap-say" id="aiPopSpeak" data-ap="speak" hidden>🔊 읽어주기</button>
@@ -1725,7 +1754,7 @@
   <button type="button" class="addbtn custom-open" id="customOpen">✏️ 도감에 없는 작물 직접 적기</button>
 
   <div id="customForm" hidden>
-    <p class="hint" style="margin-top:0">도감에 없는 작물은 이름·단위·재배 기간만 적으면 돼요. 물 주기·약 일정은 만들지 않고 수확 예정일만 계산해요.</p>
+    <p class="hint" style="margin-top:0">도감에 없는 작물은 이름·단위·재배 기간만 적으면 돼요. 물 주기·약 일정은 만들지 않고 수확 예정일만 계산해요. 평수로 넣으면 평당 약 10주로 대략 계산하며 실제 심는 간격과 다를 수 있어요.</p>
     <div class="field">
       <label>작물 이름</label>
       <input type="text" id="ccName" maxlength="12" autocomplete="off" placeholder="예: 생강, 도라지, 양배추">
@@ -2129,9 +2158,14 @@
     <p class="hd-line" id="hsLine"></p>
     <div class="hd-tags" id="hsTags"></div>
   </div>
+  <div class="healthban" role="note">
+    <div class="hb-t">ℹ️ 참고 정보예요 — 의료·질병 치료 목적이 아니에요</div>
+    <p>영양성분 함량과 일반적으로 알려진 내용을 정리했어요. 질환이 있거나 약을 복용 중이면 의사·약사와 상담하세요.</p>
+    <p class="hb-s">자료 참고: <a href="https://www.nongsaro.go.kr" target="_blank" rel="noopener">농촌진흥청 농사로</a> · 국가표준식품성분표 · <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식약처 식품안전나라</a></p>
+  </div>
   <table class="htab" id="hsTab"><tbody id="hsBody"></tbody></table>
-  <div class="hnote">참고용 정보예요. 질환이 있거나 약을 복용 중이면 의사·약사와 상담하세요.</div>
-  <div class="hsrc">자료: 농촌진흥청 농사로(https://www.nongsaro.go.kr) · 국가표준식품성분표 · 식품의약품안전처</div>
+  <div class="hnote"><b>참고 정보예요 — 의료·질병 치료 목적이 아니에요.</b> 영양성분 함량과 일반적으로 알려진 내용을 정리했어요. 질환이 있거나 약을 복용 중이면 의사·약사와 상담하세요.</div>
+  <div class="hsrc">자료 참고: <a href="https://www.nongsaro.go.kr" target="_blank" rel="noopener">농촌진흥청 농사로</a> · 국가표준식품성분표 · <a href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식약처 식품안전나라</a></div>
   <div class="det-foot">
     <button class="bigbtn ghost" id="hsCloseBottom">닫기</button>
   </div>
@@ -2154,8 +2188,14 @@
       <span>① 초기</span><i>→</i><span>② 중기</span><i>→</i><span>③ 후기</span>
     </div>
   </div>
+  <div class="psisban" role="note">
+    <div class="psb-t">⚠️ 약은 이 정보만 보고 정하지 마세요</div>
+    <p><b>반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.</b></p>
+    <p class="psb-s">수확 전 금지 기간 등 숫자는 ※ 일반 참고용 (작물·제품별 상이)이에요.</p>
+    <a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농촌진흥청 농약안전정보시스템(PSIS) 공식 기준 확인 →</a>
+  </div>
   <div id="spBody"></div>
-  <p class="sp-src">자료: 농촌진흥청 농사로 「작목별 농작업일정·병해충 방제」 · 국가농작물병해충관리시스템(NCPMS) · 농약안전정보시스템 안전사용기준</p>
+  <p class="sp-src">자료: 농촌진흥청 농사로 「작목별 농작업일정·병해충 방제」 · 국가농작물병해충관리시스템(NCPMS) · <a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농약안전정보시스템(PSIS)</a> 안전사용기준. 수확 전 금지 기간 등 숫자는 ※ 일반 참고용 (작물·제품별 상이)이며, 등록 작물·수확 전 사용 가능 일수·사용 횟수는 해당 제품 라벨을 확인하세요.</p>
   <div class="det-foot">
     <button class="bigbtn ghost" id="spCloseBottom">닫기</button>
   </div>
@@ -2191,7 +2231,7 @@
     <button class="backbtn" id="phClose" type="button">← 뒤로</button>
     <h2>🌱 AI 텃밭 상담</h2>
   </div>
-  <p class="hint">사진을 찍어 올리고 궁금한 것을 글로 쓰거나 말해 보세요. 「AI에게 물어보기」를 누를 때만 사진·질문이 상담 서버(Google Gemini)로 전송돼요. 올리기만 하면 이 화면에서만 보여요.</p>
+  <p class="hint">사진을 찍어 올리고 궁금한 것을 글로 쓰거나 말해 보세요. 「AI에게 물어보기」를 누를 때만 <b>사진 · 질문 · 등록 작물 · 선택 지역 · 날짜</b>가 상담 서버(Cloudflare Worker → Google Gemini)로 전송돼요. 올리기만 하면 이 화면에서만 보여요.</p>
   <input type="file" id="phFile" accept="image/*" hidden>
   <button class="bigbtn photobtn" id="phPick" type="button">📷 사진 찍기 / 앨범에서 고르기</button>
   <div class="phbox" id="phBox" hidden><img id="phImg" alt="올린 사진 미리보기"></div>
@@ -2220,7 +2260,11 @@
     <button class="backbtn" id="closeAlarm">← 뒤로</button>
     <h2>🔔 알림 설정</h2>
   </div>
-  <p class="hint" id="alarmTopHint">필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.</p>
+  <div class="alarm-honest" id="alarmHonest" role="note">
+    <b>이 웹사이트(독립 웹판)는 매일 자동으로 푸시 알림을 보내지 않아요.</b>
+    <span>① 아래 <b>테스트 알림</b> 버튼을 눌러 바로 한 번 알림을 확인하거나, ② <b>폰 캘린더(.ics)</b>로 휴대폰 기본 캘린더에 일정을 넣어 알림을 받는 방식이에요.</span>
+  </div>
+  <p class="hint" id="alarmTopHint">필요한 날에만 알려드려요. 아래 「폰 캘린더(.ics)에 일정 넣기」가 가장 확실한 방법이에요.</p>
 
   <div class="icscard">
     <div class="ict"><span class="ice">📅</span>폰 캘린더에 일정 넣기</div>
@@ -2243,23 +2287,24 @@
 
     <button class="bigbtn" id="icsBtn" type="button">📅 폰 캘린더(.ics)에 일정 넣기</button>
     <p class="icn">내려받은 파일을 누르면 캘린더에 추가돼요. 앱을 닫아 두어도 휴대폰이 알려 줘요.</p>
+    <p class="icn" id="icsRangeNote">※ 앞으로 60일 일정만 담기며, 작물·일정을 바꾸면 다시 내보내야 반영돼요.</p>
   </div>
   <div class="warnbox" id="icsMsg" hidden></div>
 
   <h3 class="set-sec">🔔 어떤 일을 알려드릴까요?</h3>
-  <p class="hint" style="margin-top:0">하나씩 눌러 켜고 끄세요. 꺼 둔 종류는 폰 캘린더(<b>.ics</b>)와 채팅 알림에서 빠져요.</p>
+  <p class="hint" style="margin-top:0">하나씩 눌러 켜고 끄세요. 꺼 둔 종류는 폰 캘린더(<b>.ics</b>) 일정에서 빠져요.</p>
   <div class="kinds" id="alarmKinds"></div>
   <p class="footnote" style="margin-top:8px">끄고 나서 위의 「📅 폰 캘린더에 일정 넣기」를 다시 눌러야 캘린더에도 반영돼요.</p>
 
   <div id="notifBlock">
-    <h3 class="set-sec">브라우저 알림</h3>
-    <p class="hint" style="margin-top:0">안드로이드 크롬처럼 웹 알림을 지원하는 브라우저에서만 쓸 수 있어요. 권한을 허용하면 오늘 할 일을 화면에 띄워 드려요.</p>
-    <button class="setrow" type="button" id="notifBtn" aria-label="브라우저 알림 켜기">
-      <span class="se">🔔</span><span class="sb">브라우저 알림<span class="ss" id="notifState">눌러서 알림 권한을 허용해 주세요</span></span><span class="ac">›</span>
+    <h3 class="set-sec">🔔 테스트 알림 (브라우저)</h3>
+    <p class="hint" style="margin-top:0">안드로이드 크롬처럼 웹 알림을 지원하는 브라우저에서만 쓸 수 있어요. 이 버튼은 <b>그 자리에서 알림을 한 번 띄워 확인하는 테스트</b>예요. 매일 자동으로 푸시가 오지 않으니, 매일 받으려면 위의 폰 캘린더(.ics)를 써 주세요.</p>
+    <button class="setrow" type="button" id="notifBtn" aria-label="테스트 알림 권한 허용하기">
+      <span class="se">🔔</span><span class="sb">알림 권한 허용<span class="ss" id="notifState">눌러서 알림 권한을 허용해 주세요</span></span><span class="ac">›</span>
     </button>
-    <button class="bigbtn ghost" id="notifTest" type="button" hidden style="margin-top:10px">오늘 할 일 알림 미리 받기</button>
+    <button class="bigbtn ghost" id="notifTest" type="button" hidden style="margin-top:10px">🔔 지금 테스트 알림 받기</button>
   </div>
-  <p class="footnote" id="notifIos" hidden>아이폰 사파리는 브라우저 알림을 지원하지 않아요 — 위의 「📅 폰 캘린더에 일정 넣기」로 캘린더에 넣어 주세요.</p>
+  <p class="footnote" id="notifIos" hidden>아이폰 사파리는 브라우저 알림을 지원하지 않아요 — 위의 「📅 폰 캘린더(.ics)에 일정 넣기」로 캘린더에 넣어 주세요.</p>
 
   <div class="homescreen"><span class="hse">📱</span><span><b>아이폰</b>: Safari 공유 버튼(□↑) → 「홈 화면에 추가」를 누르면 앱처럼 아이콘이 생겨요.</span></div>
 
@@ -2299,151 +2344,151 @@
 <script>
 const CROPS = [
   {name:'배추', emoji:'🥬', group:'잎채소', unit:'포기', harv:[60,70],
-   tasks:[{d:0,label:'1차 약 (뿌리혹병 관주)',kind:'med'},{d:7,label:'2차 약 (진딧물·벼룩잎벌레)',kind:'med'},
+   tasks:[{d:0,label:'병해충 살펴보기 — 뿌리혹병 (필요 시 제품 라벨 확인)',kind:'med'},{d:7,label:'병해충 살펴보기 — 진딧물·벼룩잎벌레 (필요 시 제품 라벨 확인)',kind:'med'},
           {d:15,label:'웃거름 1차 (요소)',kind:'fert'},{d:30,label:'웃거름 2차',kind:'fert'},{d:45,label:'웃거름 3차',kind:'fert'}]},
   {name:'상추', emoji:'🥬', group:'잎채소', unit:'포기', harv:[30,45],
-   tasks:[{d:7,label:'1차 약 (진딧물·달팽이)',kind:'med'},{d:14,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:7,label:'병해충 살펴보기 — 진딧물·달팽이 (필요 시 제품 라벨 확인)',kind:'med'},{d:14,label:'웃거름 주기',kind:'fert'}]},
   {name:'시금치', emoji:'🌿', group:'잎채소', unit:'개', harv:[40,50],
-   tasks:[{d:10,label:'1차 약 (진딧물)',kind:'med'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'깻잎', emoji:'🌿', group:'잎채소', unit:'포기', harv:[45,60],
-   tasks:[{d:10,label:'1차 약 (진딧물·총채벌레)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 진딧물·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'부추', emoji:'🌱', group:'잎채소', unit:'포기', harv:[60,70],
    tasks:[{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'대파', emoji:'🧅', group:'잎채소', unit:'개', harv:[120,150],
-   tasks:[{d:10,label:'1차 약 (파총채벌레·굴파리)',kind:'med'},{d:40,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 파총채벌레·굴파리 (필요 시 제품 라벨 확인)',kind:'med'},{d:40,label:'웃거름 주기',kind:'fert'}]},
   {name:'열무', emoji:'🌿', group:'잎채소', unit:'개', harv:[25,35],
-   tasks:[{d:7,label:'1차 약 (벼룩잎벌레·진딧물)',kind:'med'}]},
+   tasks:[{d:7,label:'병해충 살펴보기 — 벼룩잎벌레·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'쑥갓', emoji:'🌿', group:'잎채소', unit:'개', harv:[30,40],
-   tasks:[{d:10,label:'1차 약 (진딧물)',kind:'med'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'고추', emoji:'🌶️', group:'열매채소', unit:'그루', harv:[60,90],
-   tasks:[{d:14,label:'1차 약 (진딧물·총채벌레)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'},{d:50,label:'웃거름 2차',kind:'fert'}]},
+   tasks:[{d:14,label:'병해충 살펴보기 — 진딧물·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'},{d:50,label:'웃거름 2차',kind:'fert'}]},
   {name:'토마토', emoji:'🍅', group:'열매채소', unit:'그루', harv:[60,80],
-   tasks:[{d:10,label:'1차 약 (역병·잎곰팡이)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 역병·잎곰팡이 (필요 시 제품 라벨 확인)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'오이', emoji:'🥒', group:'열매채소', unit:'그루', harv:[40,50],
-   tasks:[{d:7,label:'1차 약 (노균병·진딧물)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:7,label:'병해충 살펴보기 — 노균병·진딧물 (필요 시 제품 라벨 확인)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'호박', emoji:'🎃', group:'열매채소', unit:'그루', harv:[45,60],
-   tasks:[{d:10,label:'1차 약 (진딧물·흰가루병)',kind:'med'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 진딧물·흰가루병 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'가지', emoji:'🍆', group:'열매채소', unit:'그루', harv:[60,80],
-   tasks:[{d:14,label:'1차 약 (진딧물·총채벌레)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:14,label:'병해충 살펴보기 — 진딧물·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'콩', emoji:'🫘', group:'열매채소', unit:'개', harv:[90,110],
-   tasks:[{d:20,label:'1차 약 (노린재·진딧물)',kind:'med'}]},
+   tasks:[{d:20,label:'병해충 살펴보기 — 노린재·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'옥수수', emoji:'🌽', group:'열매채소', unit:'그루', harv:[80,95],
-   tasks:[{d:20,label:'1차 약 (조명나방·진딧물)',kind:'med'}]},
+   tasks:[{d:20,label:'병해충 살펴보기 — 조명나방·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'감자', emoji:'🥔', group:'뿌리·기타', unit:'개', harv:[80,100],
-   tasks:[{d:15,label:'1차 약 (역병 예방)',kind:'med'},{d:30,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:15,label:'병해충 살펴보기 — 역병 (필요 시 제품 라벨 확인)',kind:'med'},{d:30,label:'웃거름 주기',kind:'fert'}]},
   {name:'고구마', emoji:'🍠', group:'뿌리·기타', unit:'개', harv:[120,150],
    tasks:[{d:20,label:'덩굴 유인·잡초 제거',kind:'work'}]},
   {name:'무', emoji:'🥬', group:'뿌리·기타', unit:'개', harv:[60,75],
-   tasks:[{d:10,label:'1차 약 (벼룩잎벌레·무름병)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 벼룩잎벌레·무름병 (필요 시 제품 라벨 확인)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'당근', emoji:'🥕', group:'뿌리·기타', unit:'개', harv:[80,100],
-   tasks:[{d:14,label:'1차 약 (뿌리파리)·잡초 제거',kind:'med'}]},
+   tasks:[{d:14,label:'병해충 살펴보기 — 뿌리파리 (필요 시 제품 라벨 확인) · 잡초 제거',kind:'med'}]},
   {name:'양파', emoji:'🧅', group:'뿌리·기타', unit:'개', harv:[200,240],
-   tasks:[{d:25,label:'1차 약 (노균병·고자리파리)',kind:'med'},{d:90,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:25,label:'병해충 살펴보기 — 노균병·고자리파리 (필요 시 제품 라벨 확인)',kind:'med'},{d:90,label:'웃거름 주기',kind:'fert'}]},
   {name:'마늘', emoji:'🧄', group:'뿌리·기타', unit:'개', harv:[200,240],
-   tasks:[{d:30,label:'1차 약 (흑색썩음균핵병)',kind:'med'},{d:120,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:30,label:'병해충 살펴보기 — 흑색썩음균핵병 (필요 시 제품 라벨 확인)',kind:'med'},{d:120,label:'웃거름 주기',kind:'fert'}]},
   {name:'참깨', emoji:'🌾', group:'뿌리·기타', unit:'개', harv:[90,110],
-   tasks:[{d:25,label:'1차 약 (잎마름병·진딧물)',kind:'med'}]},
+   tasks:[{d:25,label:'병해충 살펴보기 — 잎마름병·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'들깨', emoji:'🌾', group:'뿌리·기타', unit:'개', harv:[90,110],
-   tasks:[{d:25,label:'1차 약 (담배나방·진딧물)',kind:'med'}]},
+   tasks:[{d:25,label:'병해충 살펴보기 — 담배나방·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
 
   /* ---- 과수·나무: 심은 날 기준이 아니라 달 기준 연간 일정 ---- */
   {name:'감', emoji:'🟠', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정·거친껍질 벗기기',kind:'work',span:'2월'},
            {m:5,label:'적과(꽃따기)',kind:'work',span:'5월'},
-           {m:6,label:'1차 약 (깍지벌레·진딧물)',kind:'med',span:'6월'},
-           {m:7,label:'2차 약 (탄저병·깍지벌레)',kind:'med',span:'7~8월'},
+           {m:6,label:'병해충 살펴보기 — 깍지벌레·진딧물 (필요 시 제품 라벨 확인)',kind:'med',span:'6월'},
+           {m:7,label:'병해충 살펴보기 — 탄저병·깍지벌레 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'},
            {m:10,label:'수확',kind:'harv',span:'10~11월'},
-           {m:9,label:'3차 약 (수확 전 탄저병)',kind:'med',span:'9~10월'}]},
+           {m:9,label:'수확 전 병해충 살펴보기 — 탄저병 (필요 시 제품 라벨 확인)',kind:'med',span:'9~10월'}]},
   {name:'대추', emoji:'🟤', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2~3월'},
            {m:5,label:'적과',kind:'work',span:'5월'},
-           {m:6,label:'1차 약 (응애·심식나방)',kind:'med',span:'6~7월'},
+           {m:6,label:'병해충 살펴보기 — 응애·심식나방 (필요 시 제품 라벨 확인)',kind:'med',span:'6~7월'},
            {m:9,label:'수확',kind:'harv',span:'9~10월'},
-           {m:8,label:'2차 약 (수확 전 탄저병)',kind:'med',span:'8~9월'}]},
+           {m:8,label:'수확 전 병해충 살펴보기 — 탄저병 (필요 시 제품 라벨 확인)',kind:'med',span:'8~9월'}]},
   {name:'사과', emoji:'🍎', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:1,label:'전정',kind:'work',span:'1~2월'},
            {m:4,label:'꽃따기·적과',kind:'work',span:'4월'},
-           {m:5,label:'1차 약 (검은별무늬병·진딧물)',kind:'med',span:'5~6월'},
+           {m:5,label:'병해충 살펴보기 — 검은별무늬병·진딧물 (필요 시 제품 라벨 확인)',kind:'med',span:'5~6월'},
            {m:9,label:'수확',kind:'harv',span:'9~10월'},
-           {m:7,label:'2차 약 (응애·심식나방)',kind:'med',span:'7~8월'},
-           {m:8,label:'3차 약 (수확 전 탄저병)',kind:'med',span:'8~9월'}]},
+           {m:7,label:'병해충 살펴보기 — 응애·심식나방 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'},
+           {m:8,label:'수확 전 병해충 살펴보기 — 탄저병 (필요 시 제품 라벨 확인)',kind:'med',span:'8~9월'}]},
   {name:'배', emoji:'🍐', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2월'},
            {m:4,label:'적과',kind:'work',span:'4~5월'},
-           {m:6,label:'1차 약 (검은별무늬병·꼬마배나무이)',kind:'med',span:'6월'},
+           {m:6,label:'병해충 살펴보기 — 검은별무늬병·꼬마배나무이 (필요 시 제품 라벨 확인)',kind:'med',span:'6월'},
            {m:9,label:'수확',kind:'harv',span:'9~10월'},
-           {m:7,label:'2차 약 (응애·심식나방)',kind:'med',span:'7~8월'},
-           {m:8,label:'3차 약 (수확 전 검은별무늬병)',kind:'med',span:'8~9월'}]},
+           {m:7,label:'병해충 살펴보기 — 응애·심식나방 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'},
+           {m:8,label:'수확 전 병해충 살펴보기 — 검은별무늬병 (필요 시 제품 라벨 확인)',kind:'med',span:'8~9월'}]},
   {name:'포도', emoji:'🍇', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:1,label:'전정',kind:'work',span:'1~2월'},
            {m:5,label:'솎기·봉지 씌우기',kind:'work',span:'5~6월'},
-           {m:6,label:'1차 약 (노균병·새눈가지나방)',kind:'med',span:'6월'},
+           {m:6,label:'병해충 살펴보기 — 노균병·새눈가지나방 (필요 시 제품 라벨 확인)',kind:'med',span:'6월'},
            {m:8,label:'수확',kind:'harv',span:'8~9월'},
-           {m:7,label:'2차 약 (노균병·흰가루병)',kind:'med',span:'7~8월'}]},
+           {m:7,label:'병해충 살펴보기 — 노균병·흰가루병 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'}]},
   {name:'매실', emoji:'🟢', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:12,label:'전정',kind:'work',span:'12~2월'},
-           {m:4,label:'1차 약 (깍지벌레·씨살나무)',kind:'med',span:'4월'},
+           {m:4,label:'병해충 살펴보기 — 깍지벌레·씨살나무 (필요 시 제품 라벨 확인)',kind:'med',span:'4월'},
            {m:6,label:'수확',kind:'harv',span:'6월'},
-           {m:5,label:'2차 약 (수확 전 탄저병·잿빛곰팡이)',kind:'med',span:'5월'}]},
+           {m:5,label:'수확 전 병해충 살펴보기 — 탄저병·잿빛곰팡이 (필요 시 제품 라벨 확인)',kind:'med',span:'5월'}]},
   /* ---- 2026-12-04 추가: 과수·나무 5종 (달 기준 한 해 일정) ---- */
   {name:'블루베리', emoji:'🫐', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:1,label:'전정·마른가지 정리',kind:'work',span:'1~2월'},
            {m:3,label:'산성 흙 점검·비료 주기',kind:'fert',span:'3월'},
-           {m:4,label:'1차 약 (잿빛곰팡이)·물주기 시작',kind:'med',span:'4~5월'},
-           {m:5,label:'2차 약 (블루베리혹파리)',kind:'med',span:'5~6월'},
+           {m:4,label:'병해충 살펴보기 — 잿빛곰팡이 (필요 시 제품 라벨 확인) · 물주기 시작',kind:'med',span:'4~5월'},
+           {m:5,label:'병해충 살펴보기 — 블루베리혹파리 (필요 시 제품 라벨 확인)',kind:'med',span:'5~6월'},
            {m:6,label:'수확',kind:'harv',span:'6~8월'},
-           {m:7,label:'3차 약 (수확 후 응애·깍지벌레)',kind:'med',span:'7~8월'}]},
+           {m:7,label:'수확 후 병해충 살펴보기 — 응애·깍지벌레 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'}]},
   {name:'복숭아', emoji:'🍑', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2월'},
            {m:5,label:'적과·봉지 씌우기',kind:'work',span:'5월'},
-           {m:6,label:'1차 약 (탄저병·심식나방)',kind:'med',span:'6~7월'},
+           {m:6,label:'병해충 살펴보기 — 탄저병·심식나방 (필요 시 제품 라벨 확인)',kind:'med',span:'6~7월'},
            {m:7,label:'수확',kind:'harv',span:'7~9월'},
-           {m:7,label:'2차 약 (수확 전 탄저병·응애)',kind:'med',span:'7~8월'}]},
+           {m:7,label:'수확 전 병해충 살펴보기 — 탄저병·응애 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'}]},
   {name:'자두', emoji:'🟣', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2월'},
            {m:5,label:'적과',kind:'work',span:'5월'},
-           {m:6,label:'2차 약 (검은점무늬병·심식나방)',kind:'med',span:'6월'},
+           {m:6,label:'병해충 살펴보기 — 검은점무늬병·심식나방 (필요 시 제품 라벨 확인)',kind:'med',span:'6월'},
            {m:7,label:'수확',kind:'harv',span:'7~8월'},
-           {m:5,label:'1차 약 (꽃 진 뒤 잿빛곰팡이)',kind:'med',span:'5월'}]},
+           {m:5,label:'병해충 살펴보기 — 꽃 진 뒤 잿빛곰팡이 (필요 시 제품 라벨 확인)',kind:'med',span:'5월'}]},
   {name:'무화과', emoji:'🍈', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2~3월'},
            {m:5,label:'순지르기·가지 유인',kind:'work',span:'5~6월'},
            {m:6,label:'웃거름 주기',kind:'fert',span:'6월'},
            {m:8,label:'수확',kind:'harv',span:'8~10월'},
-           {m:6,label:'1차 약 (탄저병·끝마름병)',kind:'med',span:'6월'},
-           {m:7,label:'2차 약 (수확 전 탄저병·깍지벌레)',kind:'med',span:'7~8월'}]},
+           {m:6,label:'병해충 살펴보기 — 탄저병·끝마름병 (필요 시 제품 라벨 확인)',kind:'med',span:'6월'},
+           {m:7,label:'수확 전 병해충 살펴보기 — 탄저병·깍지벌레 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'}]},
   {name:'밤', emoji:'🌰', group:'과수·나무', unit:'그루', tree:true,
    months:[{m:2,label:'전정',kind:'work',span:'2~3월'},
            {m:5,label:'거름·풀베기',kind:'work',span:'5~6월'},
-           {m:7,label:'1차 약 (밤바구미·복숭아명나방)',kind:'med',span:'7~8월'},
+           {m:7,label:'병해충 살펴보기 — 밤바구미·복숭아명나방 (필요 시 제품 라벨 확인)',kind:'med',span:'7~8월'},
            {m:9,label:'수확',kind:'harv',span:'9~10월'},
-           {m:8,label:'2차 약 (수확 전 밤바구미)',kind:'med',span:'8~9월'}]},
+           {m:8,label:'수확 전 병해충 살펴보기 — 밤바구미 (필요 시 제품 라벨 확인)',kind:'med',span:'8~9월'}]},
 
   /* ---- 2026-12-04 추가: 열매채소 4종 ---- */
   {name:'딸기', emoji:'🍓', group:'열매채소', unit:'포기', harv:[60,90],
    tasks:[{d:20,label:'런너·묵은잎 제거',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:35,label:'2차 약 (잿빛곰팡이·진딧물)',kind:'med'}]},
+          {d:35,label:'병해충 살펴보기 — 잿빛곰팡이·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'수박', emoji:'🍉', group:'열매채소', unit:'그루', harv:[80,100],
    tasks:[{d:15,label:'덩굴 유인·인공수정',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:30,label:'2차 약 (진딧물·흰가루병)',kind:'med'}]},
+          {d:30,label:'병해충 살펴보기 — 진딧물·흰가루병 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'참외', emoji:'🍈', group:'열매채소', unit:'그루', harv:[70,90],
    tasks:[{d:20,label:'아들줄기·손자줄기 순지르기',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:30,label:'2차 약 (흰가루병·진딧물)',kind:'med'}]},
+          {d:30,label:'병해충 살펴보기 — 흰가루병·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}]},
   {name:'피망·파프리카', emoji:'🫑', group:'열매채소', unit:'그루', harv:[70,90],
    tasks:[{d:15,label:'지지대 세우기',kind:'work'},{d:25,label:'웃거름 주기',kind:'fert'},
-          {d:30,label:'1차 약 (진딧물·담배나방)',kind:'med'}]},
+          {d:30,label:'병해충 살펴보기 — 진딧물·담배나방 (필요 시 제품 라벨 확인)',kind:'med'}]},
 
   /* ---- 2026-12-04 추가: 잎채소 5종 ---- */
   {name:'쪽파', emoji:'🧅', group:'잎채소', unit:'개', harv:[50,70],
-   tasks:[{d:10,label:'1차 약 (파총채벌레·노균병)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 파총채벌레·노균병 (필요 시 제품 라벨 확인)',kind:'med'},{d:25,label:'웃거름 주기',kind:'fert'}]},
   {name:'청경채', emoji:'🥬', group:'잎채소', unit:'포기', harv:[35,45],
-   tasks:[{d:7,label:'1차 약 (벼룩잎벌레·좀나방)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:7,label:'병해충 살펴보기 — 벼룩잎벌레·좀나방 (필요 시 제품 라벨 확인)',kind:'med'},{d:20,label:'웃거름 주기',kind:'fert'}]},
   {name:'케일', emoji:'🥬', group:'잎채소', unit:'포기', harv:[45,60],
-   tasks:[{d:10,label:'1차 약 (배추흰나비·진딧물)',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 배추흰나비·진딧물 (필요 시 제품 라벨 확인)',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
   {name:'근대', emoji:'🥬', group:'잎채소', unit:'포기', harv:[40,55],
-   tasks:[{d:10,label:'1차 약 (진딧물)',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
+   tasks:[{d:10,label:'병해충 살펴보기 — 진딧물 (필요 시 제품 라벨 확인)',kind:'med'},{d:21,label:'웃거름 주기',kind:'fert'}]},
   {name:'아욱', emoji:'🌿', group:'잎채소', unit:'포기', harv:[35,50],
-   tasks:[{d:10,label:'1차 약 (진딧물·흰가루병)',kind:'med'},{d:18,label:'웃거름 주기',kind:'fert'}]}
+   tasks:[{d:10,label:'병해충 살펴보기 — 진딧물·흰가루병 (필요 시 제품 라벨 확인)',kind:'med'},{d:18,label:'웃거름 주기',kind:'fert'}]}
 ];
 const GROUPS = ['잎채소','열매채소','뿌리·기타','과수·나무'];
 
@@ -2607,135 +2652,135 @@ CROPS.forEach(c => { if (EXTRA_TASKS[c.name]) c.tasks = (c.tasks || []).concat(E
    저장된 완료 체크(done:<id>:t0, t1 …)와 이름 고치기(todoedit)가 꼬이지 않는다. */
 const PEST_ROUNDS = {
   '배추': [
-    {d:28,label:'3차 약 (좀나방·파밤나방·무름병)',kind:'med'},
-    {d:50,label:'수확 전 약 금지 (7~14일)',kind:'med'}
+    {d:28,label:'병해충 살펴보기 — 좀나방·파밤나방·무름병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:50,label:'수확 전 사용 금지일수 확인 — 7~14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '상추': [
-    {d:20,label:'2차 약 (진딧물·잿빛곰팡이)',kind:'med'},
-    {d:26,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+    {d:20,label:'병해충 살펴보기 — 진딧물·잿빛곰팡이 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:26,label:'약 뿌렸다면 수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '시금치': [
-    {d:26,label:'2차 약 (진딧물·잎굴파리)',kind:'med'},
-    {d:38,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:26,label:'병해충 살펴보기 — 진딧물·잎굴파리 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:38,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '깻잎': [
-    {d:28,label:'2차 약 (담배나방·총채벌레)',kind:'med'},
-    {d:40,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+    {d:28,label:'병해충 살펴보기 — 담배나방·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:40,label:'약 뿌렸다면 수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '부추': [
-    {d:18,label:'1차 약 (진딧물·잎벌레)',kind:'med'},
-    {d:45,label:'2차 약 (진딧물·잿빛곰팡이)',kind:'med'},
-    {d:58,label:'약 뿌린 뒤 7일은 베지 않기',kind:'med'}
+    {d:18,label:'병해충 살펴보기 — 진딧물·잎벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:45,label:'병해충 살펴보기 — 진딧물·잿빛곰팡이 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:58,label:'약 뿌렸다면 수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '대파': [
-    {d:45,label:'2차 약 (파밤나방·총채벌레)',kind:'med'},
-    {d:90,label:'3차 약 (노균병·녹병)',kind:'med'},
-    {d:110,label:'수확 전 약 금지 (14일)',kind:'med'}
+    {d:45,label:'병해충 살펴보기 — 파밤나방·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:90,label:'병해충 살펴보기 — 노균병·녹병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:110,label:'수확 전 사용 금지일수 확인 — 14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '열무': [
-    {d:18,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:18,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '쑥갓': [
-    {d:22,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:22,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '고추': [
-    {d:35,label:'2차 약 (담배나방·탄저병)',kind:'med'},
-    {d:55,label:'3차 약 (탄저병·역병)',kind:'med'}
+    {d:35,label:'병해충 살펴보기 — 담배나방·탄저병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:55,label:'병해충 살펴보기 — 탄저병·역병 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '토마토': [
-    {d:30,label:'2차 약 (역병·흰가루병)',kind:'med'},
-    {d:52,label:'3차 약 (잿빛곰팡이·담배나방)',kind:'med'}
+    {d:30,label:'병해충 살펴보기 — 역병·흰가루병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:52,label:'병해충 살펴보기 — 잿빛곰팡이·담배나방 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '오이': [
-    {d:22,label:'2차 약 (노균병·흰가루병)',kind:'med'},
-    {d:34,label:'3차 약 (노균병·응애)',kind:'med'}
+    {d:22,label:'병해충 살펴보기 — 노균병·흰가루병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:34,label:'병해충 살펴보기 — 노균병·응애 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '호박': [
-    {d:30,label:'2차 약 (흰가루병·노균병)',kind:'med'},
-    {d:42,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:30,label:'병해충 살펴보기 — 흰가루병·노균병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:42,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '가지': [
-    {d:35,label:'2차 약 (담배나방·겹무늬병)',kind:'med'},
-    {d:55,label:'3차 약 (담배나방·진딧물)',kind:'med'}
+    {d:35,label:'병해충 살펴보기 — 담배나방·겹무늬병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:55,label:'병해충 살펴보기 — 담배나방·진딧물 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '콩': [
-    {d:55,label:'2차 약 (노린재·콩나방)',kind:'med'},
-    {d:85,label:'3차 약 (노린재)',kind:'med'},
-    {d:88,label:'수확 전 약 금지 (14일)',kind:'med'}
+    {d:55,label:'병해충 살펴보기 — 노린재·콩나방 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:85,label:'병해충 살펴보기 — 노린재 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:88,label:'수확 전 사용 금지일수 확인 — 14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '옥수수': [
-    {d:45,label:'2차 약 (조명나방·담배나방)',kind:'med'},
-    {d:70,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:45,label:'병해충 살펴보기 — 조명나방·담배나방 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:70,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '감자': [
-    {d:40,label:'2차 약 (역병·겹둥근무늬병)',kind:'med'},
-    {d:65,label:'3차 약 (역병)',kind:'med'},
-    {d:78,label:'수확 전 약 금지 (7~14일)',kind:'med'}
+    {d:40,label:'병해충 살펴보기 — 역병·겹둥근무늬병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:65,label:'병해충 살펴보기 — 역병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:78,label:'수확 전 사용 금지일수 확인 — 7~14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '고구마': [
-    {d:35,label:'1차 약 (땅강아지·잎벌레)',kind:'med'},
-    {d:85,label:'2차 약 (잎벌레·뿌리혹선충)',kind:'med'},
-    {d:115,label:'수확 전 약 금지 (14일)',kind:'med'}
+    {d:35,label:'병해충 살펴보기 — 땅강아지·잎벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:85,label:'병해충 살펴보기 — 잎벌레·뿌리혹선충 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:115,label:'수확 전 사용 금지일수 확인 — 14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '무': [
-    {d:30,label:'2차 약 (좀나방·무름병)',kind:'med'},
-    {d:55,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:30,label:'병해충 살펴보기 — 좀나방·무름병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:55,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '당근': [
-    {d:40,label:'2차 약 (뿌리파리·잎마름병)',kind:'med'},
-    {d:70,label:'수확 전 약 금지 (10일)',kind:'med'}
+    {d:40,label:'병해충 살펴보기 — 뿌리파리·잎마름병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:70,label:'수확 전 사용 금지일수 확인 — 10일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '양파': [
-    {d:60,label:'2차 약 (노균병·고자리파리)',kind:'med'},
-    {d:110,label:'3차 약 (노균병·총채벌레)',kind:'med'},
-    {d:170,label:'수확 전 약 금지 (14일)',kind:'med'}
+    {d:60,label:'병해충 살펴보기 — 노균병·고자리파리 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:110,label:'병해충 살펴보기 — 노균병·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:170,label:'수확 전 사용 금지일수 확인 — 14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '마늘': [
-    {d:120,label:'2차 약 (녹병·고자리파리)',kind:'med'},
-    {d:165,label:'3차 약 (녹병)',kind:'med'},
-    {d:195,label:'수확 전 약 금지 (14일)',kind:'med'}
+    {d:120,label:'병해충 살펴보기 — 녹병·고자리파리 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:165,label:'병해충 살펴보기 — 녹병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:195,label:'수확 전 사용 금지일수 확인 — 14일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '참깨': [
-    {d:55,label:'2차 약 (잎마름병·담배나방)',kind:'med'},
-    {d:80,label:'수확 전 약 금지 (10일)',kind:'med'}
+    {d:55,label:'병해충 살펴보기 — 잎마름병·담배나방 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:80,label:'수확 전 사용 금지일수 확인 — 10일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '들깨': [
-    {d:55,label:'2차 약 (담배나방·잎마름병)',kind:'med'},
-    {d:80,label:'수확 전 약 금지 (10일)',kind:'med'}
+    {d:55,label:'병해충 살펴보기 — 담배나방·잎마름병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:80,label:'수확 전 사용 금지일수 확인 — 10일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '딸기': [
-    {d:15,label:'1차 약 (진딧물·점박이응애)',kind:'med'},
-    {d:50,label:'3차 약 (잿빛곰팡이·응애)',kind:'med'}
+    {d:15,label:'병해충 살펴보기 — 진딧물·점박이응애 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:50,label:'병해충 살펴보기 — 잿빛곰팡이·응애 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '수박': [
-    {d:12,label:'1차 약 (진딧물·총채벌레)',kind:'med'},
-    {d:60,label:'3차 약 (흰가루병·노균병)',kind:'med'}
+    {d:12,label:'병해충 살펴보기 — 진딧물·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:60,label:'병해충 살펴보기 — 흰가루병·노균병 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '참외': [
-    {d:12,label:'1차 약 (진딧물·총채벌레)',kind:'med'},
-    {d:55,label:'3차 약 (흰가루병·노균병)',kind:'med'}
+    {d:12,label:'병해충 살펴보기 — 진딧물·총채벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:55,label:'병해충 살펴보기 — 흰가루병·노균병 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '피망·파프리카': [
-    {d:50,label:'2차 약 (담배나방·탄저병)',kind:'med'},
-    {d:65,label:'3차 약 (탄저병·응애)',kind:'med'}
+    {d:50,label:'병해충 살펴보기 — 담배나방·탄저병 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:65,label:'병해충 살펴보기 — 탄저병·응애 (필요 시 제품 라벨 확인)',kind:'med'}
   ],
   '쪽파': [
-    {d:30,label:'2차 약 (노균병·파밤나방)',kind:'med'},
-    {d:48,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:30,label:'병해충 살펴보기 — 노균병·파밤나방 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:48,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '청경채': [
-    {d:25,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:25,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '케일': [
-    {d:30,label:'2차 약 (좀나방·진딧물)',kind:'med'},
-    {d:42,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+    {d:30,label:'병해충 살펴보기 — 좀나방·진딧물 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:42,label:'약 뿌렸다면 수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '근대': [
-    {d:28,label:'2차 약 (진딧물·잎벌레)',kind:'med'},
-    {d:38,label:'약 뿌린 뒤 7일은 따지 않기',kind:'med'}
+    {d:28,label:'병해충 살펴보기 — 진딧물·잎벌레 (필요 시 제품 라벨 확인)',kind:'med'},
+    {d:38,label:'약 뿌렸다면 수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ],
   '아욱': [
-    {d:28,label:'수확 전 약 금지 (7일)',kind:'med'}
+    {d:28,label:'수확 전 사용 금지일수 확인 — 7일 ※ 일반 참고용 (작물·제품별 상이)',kind:'med'}
   ]
 };
 CROPS.forEach(c => { if (PEST_ROUNDS[c.name]) c.tasks = (c.tasks || []).concat(PEST_ROUNDS[c.name]); });
@@ -3740,7 +3785,7 @@ const GUIDE = {
     water:'겉흙이 마르면 아침에 흠뻑. 잎이 말릴 때(결구) 물이 모자라면 벌어져요.',
     fert:'심기 전 퇴비와 복합비료. 심고 15일·30일 뒤 요소 웃거름.',
     pest:'배추좀나방·진딧물 — 심을 때 방충망을 덮고, 잎 뒤 알과 애벌레를 손으로 잡으세요.',
-    caution:'뿌리혹병이 생긴 밭은 3년 쉬어 주세요. 약은 수확 전 사용 금지 일수를 꼭 지키세요.'},
+    caution:'뿌리혹병이 생긴 밭은 3년 쉬어 주세요. 약은 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.'},
   '상추':{level:'쉬움', days:'30~45일',
     south:'봄 3~5월 / 가을 8월 하순~9월 모종·씨앗', mid:'봄 4~5월 / 가을 8월 중순~9월 초',
     water:'겉흙이 마르면 아침에 흠뻑. 잎에 물이 묻으면 무름병이 생기니 흙에만 주세요.',
@@ -4123,218 +4168,218 @@ const COMPANION_KEYS = Object.keys(COMPANION);
 const PEST_GUIDE = {
   '배추': {stages: [
       ['심기 전 ~ 초기(1~2주)', ['벼룩잎벌레·진딧물 — 잎 뒤 알·애벌레는 손으로 잡기', '심을 때 토양살충제 관주 또는 한랭사·방충망 덮기', '진딧물은 바이러스(모자이크병)를 옮기니 초기에 잡기']],
-      ['중기(잎 자람 ~ 결구 전)', ['배추좀나방·파밤나방 — 7~10일 간격 2~3회, 성분 바꿔서', '무름병 — 비 온 뒤 물 고인 곳 빼고 병든 포기는 뽑기', '노균병 — 아랫잎 노란 얼룩이 보이면 잎 뒷면까지 뿌리기']],
-      ['후기(수확 전)', ['수확 전 사용 금지일수(보통 7~14일) 꼭 지키기', '비 온 직후·이슬 젖은 때는 수확 피하기']]
+      ['중기(잎 자람 ~ 결구 전)', ['배추좀나방·파밤나방 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이) 2~3회, 성분 바꿔서', '무름병 — 비 온 뒤 물 고인 곳 빼고 병든 포기는 뽑기', '노균병 — 아랫잎 노란 얼룩이 보이면 잎 뒷면까지 뿌리기']],
+      ['후기(수확 전)', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7~14일 · 작물·제품별 상이)', '비 온 직후·이슬 젖은 때는 수확 피하기']]
     ], tip: '좀나방 애벌레는 잎 속에 들어가면 약이 잘 안 닿아요. 어린 벌레일 때 잡으세요.'},
   '상추': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 새순·잎 뒤를 살피고 비누물로 씻기', '달팽이·민달팽이 — 저녁에 재·상추 잎으로 유인해 잡기']],
       ['중기(잎이 겹칠 때)', ['진딧물이 많아지면 성분 다른 약으로 1~2회만', '잿빛곰팡이 — 잎끼리 닿지 않게 솎고 바람 통하게']],
-      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기 (연속 수확 채소)', '낙엽·잡초를 치워 달팽이 알 없애기']]
+      ['수확 전', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (연속 수확 채소 · ※ 일반 참고용 7일, 작물·제품별 상이)', '낙엽·잡초를 치워 달팽이 알 없애기']]
     ], tip: '상추는 잎을 바로 먹으니 약보다 잎 뒤 벌레 잡기와 통풍이 먼저예요.'},
   '시금치': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 잎 뒤를 살피고 초기에 잡기', '뿌리마디벌레(선충) — 심기 전 돌려짓기로 막기']],
       ['중기(잎 4~5장)', ['잎굴파리 — 잎에 흰 줄이 보이면 그 잎 따서 버리기', '노균병 — 잎 노란 얼룩, 비 온 뒤 통풍과 물 빠짐']],
-      ['수확 전', ['수확 전 사용 금지일수(7일 안팎) 지키기', '비 온 뒤 흙 묻은 잎은 수확 전에 털어내기']]
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 안팎 · 작물·제품별 상이)', '비 온 뒤 흙 묻은 잎은 수확 전에 털어내기']]
     ], tip: '진딧물은 바이러스를 옮겨요. 한 포기라도 잎이 오그라들면 바로 뽑아 버리세요.'},
   '깻잎': {stages: [
       ['심기 전 ~ 초기', ['진딧물·총채벌레 — 새순과 잎 뒤 살피기', '한랭사·방충망을 덮어 초기 해충 막기']],
-      ['중기(잎을 따기 시작할 때)', ['담배나방·잎벌레 — 7~10일 간격, 성분 바꿔서', '잿빛곰팡이 — 잎이 촘촘하면 솎아서 바람 통하게']],
-      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기', '따 먹는 잎은 약 뿌린 날짜를 적어 두고 피하기']]
-    ], tip: '잎을 따 먹는 작물이라 뿌린 뒤 7일은 따지 말고, 잎 뒤 위주로 뿌리세요.'},
+      ['중기(잎을 따기 시작할 때)', ['담배나방·잎벌레 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이), 성분 바꿔서', '잿빛곰팡이 — 잎이 촘촘하면 솎아서 바람 통하게']],
+      ['수확 전', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '따 먹는 잎은 약 뿌린 날짜를 적어 두고 피하기']]
+    ], tip: '잎을 따 먹는 작물이라 약을 뿌렸다면 제품 라벨의 수확 전 사용 금지일수를 확인하세요. (※ 일반 참고용 7일 · 작물·제품별 상이)'},
   '부추': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 새 잎에 붙으면 물을 세게 뿌리거나 비누물', '심을 때 밑거름·퇴비 위주로 (질소는 적게)']],
       ['중기(여름 장마 뒤)', ['잿빛곰팡이·무름 — 물 고인 곳 빼고 베어 낸 뒤 통풍', '뿌리응애 — 잎이 누렇게 시들면 뿌리를 캐서 보기']],
-      ['수확 전', ['뿌린 뒤 7일은 베지 않기', '베어 낸 뒤 웃거름과 물로 다음 잎 키우기']]
+      ['수확 전', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '베어 낸 뒤 웃거름과 물로 다음 잎 키우기']]
     ], tip: '부추는 약을 거의 안 써도 돼요. 베어 낸 뒤 웃거름과 물이 더 중요해요.'},
   '대파': {stages: [
       ['심기 전 ~ 초기(2~3주)', ['파총채벌레 — 잎에 흰 점이 보이면 파랑 끈끈이트랩', '파굴파리 — 잎 속 흰 줄, 그 잎은 따서 버리기']],
-      ['중기(잎이 길게 자랄 때)', ['파밤나방 — 잎 속으로 들어가기 전 7~10일 간격 2~3회', '노균병·녹병 — 비 온 뒤 잎 끝부터 살피기']],
-      ['수확 전', ['수확 전 사용 금지일수(14일 안팎) 지키기', '수확 전 물 주기 줄여 저장성 높이기']]
+      ['중기(잎이 길게 자랄 때)', ['파밤나방 — 잎 속으로 들어가기 전 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이) 2~3회', '노균병·녹병 — 비 온 뒤 잎 끝부터 살피기']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 14일 안팎 · 작물·제품별 상이)', '수확 전 물 주기 줄여 저장성 높이기']]
     ], tip: '파밤나방은 잎 속으로 들어가면 약이 안 닿아요. 잎 끝이 하얗게 마르면 바로 보세요.'},
   '열무': {stages: [
       ['심기 전 ~ 초기(1주)', ['벼룩잎벌레 — 잎에 잔 구멍, 한랭사·방충망 덮기', '진딧물 — 초기에 잡아 바이러스 막기']],
       ['중기(잎이 펴질 때)', ['좀나방·청벌레 — 잎 뒤 알과 애벌레 손으로 잡기', '무름병 — 비 온 뒤 물 빠짐 확인, 병든 포기 뽑기']],
-      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '비 온 직후 뽑으면 무름병이 퍼지니 맑은 날 수확']]
-    ], tip: '25~30일이면 다 자라요. 약을 한 번만 뿌려도 되니 수확 전 7일은 꼭 비우세요.'},
+      ['수확 전', ['수확 전에는 약 뿌리지 않기 (※ 일반 참고용 7일 · 작물·제품별 상이)', '비 온 직후 뽑으면 무름병이 퍼지니 맑은 날 수확']]
+    ], tip: '25~30일이면 다 자라요. 약을 뿌렸다면 제품 라벨의 수확 전 사용 금지일수를 확인하세요. (※ 일반 참고용 7일 · 작물·제품별 상이)'},
   '쑥갓': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 잎 뒤를 살짝 씻기, 적으면 그냥 두기', '심을 때 밑거름만으로 충분 (웃거름 거의 필요 없음)']],
       ['중기(잎이 무성할 때)', ['통풍이 안 되면 잿빛곰팡이 — 솎아서 바람 통하게', '잎이 겹치면 물을 잎 위에 주지 않기']],
-      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '씨앗 떨어지기 전 30~40일에 수확']]
+      ['수확 전', ['수확 전에는 약 뿌리지 않기 (※ 일반 참고용 7일 · 작물·제품별 상이)', '씨앗 떨어지기 전 30~40일에 수확']]
     ], tip: '진딧물이 적으면 그냥 두세요. 쑥갓은 자라는 속도가 빨라 약이 필요할 일이 적어요.'},
   '고추': {stages: [
       ['초기(심은 뒤 ~ 6월)', ['진딧물·총채벌레 — 바이러스(칼라병)를 옮기니 아주 초기에 잡기', '한랭사·끈끈이트랩으로 초기 벌레 수를 낮추기']],
-      ['중기(6월 ~ 8월)', ['담배나방 — 6월 중순·7월 하순·9월 초 발생, 알·어린 벌레 때', '비 온 뒤 탄저병 — 열매 검은 반점, 7~10일 간격 성분 바꿔서']],
-      ['후기(8월 ~ 수확 끝)', ['역병 — 포기째 축 시들면 뽑아 밭 밖에 버리기', '뿌린 뒤 7~10일은 따지 않기 (수확 전 금지일수 확인)']]
+      ['중기(6월 ~ 8월)', ['담배나방 — 6월 중순·7월 하순·9월 초 발생, 알·어린 벌레 때', '비 온 뒤 탄저병 — 열매 검은 반점, 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이) 성분 바꿔서']],
+      ['후기(8월 ~ 수확 끝)', ['역병 — 포기째 축 시들면 뽑아 밭 밖에 버리기', '약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7~10일 · 작물·제품별 상이)']]
     ], tip: '총채벌레가 옮기는 칼라병은 약이 없어요. 초기에 벌레를 잡는 게 유일한 방법이에요.'},
   '토마토': {stages: [
       ['초기(심은 뒤 ~ 꽃 피기 전)', ['진딧물·총채벌레 — 바이러스 매개, 초기에 잡기', '잎곰팡이 — 아랫잎 따고 통풍, 잎에는 물 주지 않기']],
-      ['중기(첫 열매 ~ 수확)', ['역병·잿빛곰팡이 — 비 온 뒤 성분 바꿔 7~10일 간격', '담배나방 — 열매에 구멍이 뚫리면 이미 늦어요']],
-      ['후기(수확 중)', ['뿌린 뒤 7일은 따지 않기', '비 온 뒤 수확 미루고 열매 물기 말리기']]
+      ['중기(첫 열매 ~ 수확)', ['역병·잿빛곰팡이 — 비 온 뒤 성분 바꿔 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '담배나방 — 열매에 구멍이 뚫리면 이미 늦어요']],
+      ['후기(수확 중)', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '비 온 뒤 수확 미루고 열매 물기 말리기']]
     ], tip: '잎에 물이 오래 젖으면 잎곰팡이가 와요. 저녁 물 주기를 피하고 아랫잎을 따 주세요.'},
   '오이': {stages: [
       ['초기(심은 뒤 ~ 덩굴 오르기 전)', ['진딧물·총채벌레 — 새순과 잎 뒤 살피기', '덩굴쪼김병 — 접목 묘를 쓰고 박과 연작 피하기']],
-      ['중기(열매가 달릴 때)', ['노균병 — 잎에 노란 얼룩이 다각형으로, 7~10일 간격', '흰가루병 — 잎이 하얗게, 아랫잎 따고 통풍']],
-      ['후기(수확 중)', ['뿌린 뒤 2~3일은 따지 않기 (오이는 금지일수가 짧아요)', '수확은 이슬 마른 뒤 오전에']]
+      ['중기(열매가 달릴 때)', ['노균병 — 잎에 노란 얼룩이 다각형으로, 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '흰가루병 — 잎이 하얗게, 아랫잎 따고 통풍']],
+      ['후기(수확 중)', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (오이는 짧은 편 · ※ 일반 참고용 2~3일, 작물·제품별 상이)', '수확은 이슬 마른 뒤 오전에']]
     ], tip: '노균병은 비 온 뒤 하루 이틀 사이에 퍼져요. 비 그친 다음 날 잎 뒷면부터 보세요.'},
   '호박': {stages: [
       ['초기(심은 뒤 ~ 덩굴 뻗기 전)', ['진딧물 — 바이러스를 옮기니 초기에 잡기', '한랭사·끈끈이트랩으로 초기 벌레 수 줄이기']],
       ['중기(열매가 맺을 때)', ['흰가루병 — 잎이 하얗게, 아랫잎 따고 통풍', '노균병 — 비 온 뒤 잎 뒷면까지 골고루 뿌리기']],
-      ['수확 전', ['수확 전 사용 금지일수 지키기', '애호박은 자주 따 주면 계속 달려요']]
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '애호박은 자주 따 주면 계속 달려요']]
     ], tip: '흰가루병은 잎이 하얗게 덮이면 늦어요. 아랫잎을 따 통풍을 먼저 만들어 주세요.'},
   '가지': {stages: [
       ['초기(심은 뒤 ~ 첫 열매)', ['진딧물·총채벌레 — 잎 뒤·새순, 바이러스 매개', '지지대를 세우고 아랫잎을 정리해 통풍']],
-      ['중기(열매가 달릴 때)', ['담배나방 — 7~10일 간격, 성분 바꿔서', '겹무늬병 — 잎에 마른 반점, 비 온 뒤 살피기']],
-      ['후기(수확 중)', ['뿌린 뒤 7일은 따지 않기', '늙은 열매·낙엽 치워 병원 줄이기']]
+      ['중기(열매가 달릴 때)', ['담배나방 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이), 성분 바꿔서', '겹무늬병 — 잎에 마른 반점, 비 온 뒤 살피기']],
+      ['후기(수확 중)', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '늙은 열매·낙엽 치워 병원 줄이기']]
     ], tip: '가지과는 이어 심으면 역병·풋마름병이 쌓여요. 3년은 자리를 바꿔 주세요.'},
   '콩': {stages: [
       ['심기 전 ~ 초기', ['종자 소독하고 새싹 때 진딧물·잎벌레 보기', '콩과는 2년 넘게 이어 심지 않기']],
-      ['중기(꽃 ~ 꼬투리)', ['노린재 — 콩알을 쏘기 전에 잡기 (가장 중요)', '콩나방 — 꽃 핀 뒤 7~10일 간격, 성분 바꿔서']],
-      ['수확 전', ['수확 전 사용 금지일수 지키기', '꼬투리가 마르면 늦지 않게 수확']]
+      ['중기(꽃 ~ 꼬투리)', ['노린재 — 콩알을 쏘기 전에 잡기 (가장 중요)', '콩나방 — 꽃 핀 뒤 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이), 성분 바꿔서']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '꼬투리가 마르면 늦지 않게 수확']]
     ], tip: '콩은 노린재가 콩알을 쏘면 쭈그러져요. 꼬투리가 찰 때가 가장 중요해요.'},
   '옥수수': {stages: [
       ['초기(싹 ~ 키 1m)', ['조명나방 — 잎 속 붉은 톱밥이 보이면 그 포기만 벌려 잡기', '진딧물 — 초기에 잡기']],
-      ['중기(이삭 나오기 전 ~ 수염)', ['멸강나방·담배나방 — 이삭 나오기 전 7~10일 간격', '수염이 나올 때 한 번이 가장 효과적']],
-      ['수확 전', ['수확 전 사용 금지일수 지키기', '수염 마르고 알이 차면 수확']]
+      ['중기(이삭 나오기 전 ~ 수염)', ['멸강나방·담배나방 — 이삭 나오기 전 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '수염이 나올 때 한 번이 가장 효과적']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '수염 마르고 알이 차면 수확']]
     ], tip: '조명나방은 잎 속에 붉은 톱밥을 남겨요. 그 포기만 잎을 벌려 벌레를 잡아도 돼요.'},
   '감자': {stages: [
       ['심기 전 ~ 초기', ['고자리파리 — 심기 전 토양 살충제', '진딧물 — 바이러스를 옮기니 싹 틀 때 잡기']],
-      ['중기(꽃 필 때 ~ 장마)', ['역병 — 장마 뒤 잎이 검게, 예방 위주 7일 간격', '겹둥근무늬병 — 잎 반점, 비 온 뒤 살피기']],
-      ['수확 전', ['캐기 7~14일 전 약 끊기', '잎이 마르면 빨리 캐서 썩지 않게']]
+      ['중기(꽃 필 때 ~ 장마)', ['역병 — 장마 뒤 잎이 검게, 예방 위주 7일 간격(※ 일반 참고용 · 작물·제품별 상이)', '겹둥근무늬병 — 잎 반점, 비 온 뒤 살피기']],
+      ['수확 전', ['캐기 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7~14일 · 작물·제품별 상이)', '잎이 마르면 빨리 캐서 썩지 않게']]
     ], tip: '역병은 장마 뒤 잎이 검게 마르며 하루 만에 번져요. 비 보기 전 예방이 가장 중요해요.'},
   '고구마': {stages: [
       ['심기 전 ~ 초기', ['뿌리혹선충·땅강아지 — 돌려짓기로 먼저 막기', '심은 직후만 물 주고 그 뒤엔 거의 필요 없음']],
       ['중기(덩굴이 뻗을 때)', ['잎벌레·굼벵이 — 잎이 먹혔을 때만 잡기', '덩굴이 뿌리 내리지 않게 들춰 주기']],
-      ['수확 전', ['캐기 전에는 약을 뿌리지 않기', '서리 오기 전에 캐서 10~15도에 저장']]
+      ['수확 전', ['캐기 전에는 약을 뿌리지 않기 (제품 라벨의 수확 전 사용 가능 일수 확인)', '서리 오기 전에 캐서 10~15도에 저장']]
     ], tip: '고구마는 약을 거의 안 써요. 돌려짓기와 물 빠짐만 잘 봐 주세요.'},
   '무': {stages: [
       ['심기 전 ~ 초기(1~2주)', ['벼룩잎벌레 — 잔 구멍, 한랭사·방충망 덮기', '진딧물 — 초기에 잡기']],
       ['중기(뿌리가 굵어질 때)', ['좀나방·청벌레 — 잎 속 애벌레 손으로 잡기', '무름병·검은썩음병 — 물 빠짐, 병든 포기 뽑기']],
-      ['수확 전', ['수확 전 7~14일은 약 끊기', '비 온 직후 뽑으면 무르니 맑은 날 수확']]
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7~14일 · 작물·제품별 상이)', '비 온 직후 뽑으면 무르니 맑은 날 수확']]
     ], tip: '무름병은 비 온 뒤 뽑으면 더 퍼져요. 맑은 날 오전에 수확하세요.'},
   '당근': {stages: [
       ['심기 전 ~ 초기', ['뿌리혹선충 — 돌려짓기, 마리골드를 사이에 심기', '진딧물 — 초기에 잡기']],
-      ['중기(뿌리가 뻗을 때)', ['잎마름병 — 잎이 검게 마르면 7~10일 간격 성분 바꿔', '솎아내기로 포기 사이를 띄워 통풍']],
-      ['수확 전', ['수확 전 10일 안팎은 약 끊기', '뿌리 굵기가 2cm 넘으면 늦지 않게 수확']]
+      ['중기(뿌리가 뻗을 때)', ['잎마름병 — 잎이 검게 마르면 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이) 성분 바꿔', '솎아내기로 포기 사이를 띄워 통풍']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 10일 안팎 · 작물·제품별 상이)', '뿌리 굵기가 2cm 넘으면 늦지 않게 수확']]
     ], tip: '당근은 뿌리혹선충이 무서워요. 마리골드를 사이에 심으면 줄어요.'},
   '양파': {stages: [
       ['심기 전 ~ 초기', ['고자리파리 — 심기 전 토양 살충제', '진딧물·총채벌레 — 초기에 잡기']],
-      ['중기(3~4월 잎이 클 때)', ['노균병 — 비 많고 서늘할 때 흰 얼룩, 7~10일 간격', '파총채벌레 — 잎 흰 점, 끈끈이트랩']],
-      ['후기(5월 ~ 수확)', ['수확 전 14일 안팎은 약 끊기', '잎이 쓰러지면 비 맞히지 말고 말려서 저장']]
+      ['중기(3~4월 잎이 클 때)', ['노균병 — 비 많고 서늘할 때 흰 얼룩, 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '파총채벌레 — 잎 흰 점, 끈끈이트랩']],
+      ['후기(5월 ~ 수확)', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 14일 안팎 · 작물·제품별 상이)', '잎이 쓰러지면 비 맞히지 말고 말려서 저장']]
     ], tip: '노균병은 서늘하고 비 잦은 3~4월에 와요. 잎에 흰 얼룩이 보이면 바로 뿌리세요.'},
   '마늘': {stages: [
       ['심기 전 ~ 초기', ['흑색썩음균핵병 — 물 고이는 자리 피하고 관주로 예방', '종구는 한 번 소독하고 심기']],
-      ['중기(3~4월 잎이 클 때)', ['녹병 — 잎 노란 반점, 성분 바꿔 7~10일 간격', '고자리파리 — 뿌리가 검게 썩으면 그 포기 뽑기']],
-      ['후기(5월 ~ 수확)', ['수확 전 14일 안팎은 약 끊기', '비 맞으면 벌레집이 생기니 비 피해 말리기']]
+      ['중기(3~4월 잎이 클 때)', ['녹병 — 잎 노란 반점, 성분 바꿔 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '고자리파리 — 뿌리가 검게 썩으면 그 포기 뽑기']],
+      ['후기(5월 ~ 수확)', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 14일 안팎 · 작물·제품별 상이)', '비 맞으면 벌레집이 생기니 비 피해 말리기']]
     ], tip: '흑색썩음균핵병은 물이 고이는 자리에서 시작해요. 두둑을 높이고 돌려짓기하세요.'},
   '참깨': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 초기에 잡기 (바이러스 매개)', '참깨는 이어 심으면 역병이 커서 2년 이상 돌려짓기']],
       ['중기(꽃 ~ 꼬투리)', ['잎마름병·역병 — 포기째 시들면 뽑아 버리기', '담배나방 — 꽃과 꼬투리 살피기']],
-      ['수확 전', ['수확 전 10일 안팎은 약 끊기', '아랫 꼬투리부터 익으면 베어 말리기']]
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 10일 안팎 · 작물·제품별 상이)', '아랫 꼬투리부터 익으면 베어 말리기']]
     ], tip: '참깨는 이어 심으면 역병이 크게 와요. 2년 이상 다른 작물을 심어 주세요.'},
   '들깨': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 새순·잎 뒤 살피기', '옮겨 심을 때 뿌리를 다치지 않게']],
-      ['중기(꽃 필 때)', ['담배나방 — 잎 구멍·꽃 속 벌레, 7~10일 간격', '잎마름병 — 잎 반점, 통풍과 물 빠짐']],
-      ['수확 전', ['수확 전 10일 안팎은 약 끊기', '잎을 따 먹을 때는 뿌린 날짜 피하기']]
+      ['중기(꽃 필 때)', ['담배나방 — 잎 구멍·꽃 속 벌레, 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '잎마름병 — 잎 반점, 통풍과 물 빠짐']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 10일 안팎 · 작물·제품별 상이)', '잎을 따 먹을 때는 뿌린 날짜 피하기']]
     ], tip: '담배나방은 꽃 속에 숨어요. 꽃 필 때 잎 구멍을 보면 그때가 방제 적기예요.'},
   '감': {stages: [
       ['5~6월 (새순·꽃)', ['깍지벌레·감꼭지나방 — 꽃 피기 전후에 한 번', '진딧물 — 새순 끝 살피기']],
       ['7~8월 (장마 뒤)', ['탄저병 — 비 잦은 장마 뒤 열매 검은 반점, 성분 바꿔', '감꼭지나방 — 열매 꼭지 먹은 자리 떨어진 것 줍기']],
-      ['9~10월 (수확 전)', ['수확 전 사용 금지일수 지키기 (과수는 깁니다)', '떨어진 과일은 밭 밖으로 치우기']]
+      ['9~10월 (수확 전)', ['수확 전 사용 금지일수는 제품 라벨 확인 (과수는 긴 편 · ※ 일반 참고용, 작물·제품별 상이)', '떨어진 과일은 밭 밖으로 치우기']]
     ], tip: '깍지벌레는 가지에 하얀 껍질로 붙어요. 겨울 전정 때 거친 껍질을 벗겨 주세요.'},
   '대추': {stages: [
       ['5~6월 (새순·꽃)', ['응애 — 잎에 흰 점, 성분 다른 약으로 번갈아', '빗자루병 — 마름무늬매미충 잡기, 이상 가지 잘라 버리기']],
       ['7월 (열매가 달릴 때)', ['심식나방 — 열매 속으로 들어가기 전에 방제', '탄저병 — 비 온 뒤 열매 반점 살피기']],
-      ['8~9월 (수확 전)', ['수확 전 사용 금지일수 지키기', '떨어진 대추는 모아 태우기']]
+      ['8~9월 (수확 전)', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '떨어진 대추는 모아 태우기']]
     ], tip: '빗자루병은 약이 없어요. 빗자루처럼 자란 가지는 잘라 태우세요.'},
   '사과': {stages: [
-      ['4월 (꽃 피기 전·적과)', ['병든 잎·가지 정리하고 적과하며 열매 솎기', '석회유황 예방은 라벨의 사용 시기·횟수 확인']],
+      ['4월 (꽃 피기 전·적과)', ['병든 잎·가지 정리하고 적과하며 열매 솎기', '석회유황은 제품 라벨의 등록 작물·사용 시기·사용 횟수 확인']],
       ['5~6월 (새잎·열매)', ['검은별무늬병·진딧물 — 비 잦으면 격주로', '응애 — 잎 흰 점, 성분 바꿔서']],
-      ['7~8월 (열매가 커질 때)', ['복숭아심식나방·탄저병 — 열매 살피기', '수확 전 금지일수 지키기 (과수는 14일 이상 많아요)']]
+      ['7~8월 (열매가 커질 때)', ['복숭아심식나방·탄저병 — 열매 살피기', '수확 전 사용 금지일수는 제품 라벨 확인 (과수는 14일 이상인 경우 많음 · ※ 일반 참고용, 작물·제품별 상이)']]
     ], tip: '검은별무늬병은 비 많고 서늘한 봄에 크게 와요. 새잎이 나올 때부터 격주로 보세요.'},
   '배': {stages: [
       ['2월 (전정 뒤)', ['꼬마배나무이 — 껍질 밑에서 겨울을 나니 전정 뒤 한 번', '거친 껍질 벗겨 태우기']],
       ['5~6월 (새잎·열매)', ['검은별무늬병 — 비 온 뒤 새잎·열매 살피기', '응애 — 잎 흰 점, 성분 바꿔서']],
-      ['7~8월 (열매가 커질 때)', ['심식나방·탄저병 — 열매 살피기', '수확 전 금지일수 지키기']]
+      ['7~8월 (열매가 커질 때)', ['심식나방·탄저병 — 열매 살피기', '수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)']]
     ], tip: '꼬마배나무이는 겨울에 껍질 밑에서 겨울을 나요. 2월 전정 뒤 한 번이 가장 효과적이에요.'},
   '포도': {stages: [
       ['5~6월 (새순·꽃)', ['노균병 — 비 온 뒤 잎 앞 노란 점·뒤 하얀 곰팡이', '새눈가지나방 — 새순 갉는 벌레, 손으로 잡기']],
-      ['7~8월 (열매가 익을 때)', ['흰가루병·갈색무늬병 — 성분 바꿔 7~10일 간격', '봉지를 씌운 뒤엔 자주 열지 않기']],
-      ['수확 전', ['수확 전 금지일수 지키기', '비 온 뒤 열매 물기 마르면 수확']]
+      ['7~8월 (열매가 익을 때)', ['흰가루병·갈색무늬병 — 성분 바꿔 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '봉지를 씌운 뒤엔 자주 열지 않기']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '비 온 뒤 열매 물기 마르면 수확']]
     ], tip: '노균병은 잎 앞면 노란 점·뒷면 하얀 곰팡이예요. 비 온 뒤 앞뒷면 골고루 뿌리세요.'},
   '매실': {stages: [
       ['3~4월 (꽃 피기 전·진 뒤)', ['깍지벌레·씨살나무 — 꽃 진 뒤 한 번', '잿빛곰팡이 — 꽃 필 때 비 오면 살피기']],
-      ['5월 (열매가 커질 때)', ['탄저병·잿빛곰팡이 — 성분 바꿔서', '수확 전 금지일수 지키기']],
+      ['5월 (열매가 커질 때)', ['탄저병·잿빛곰팡이 — 성분 바꿔서', '수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)']],
       ['6월 (수확 뒤)', ['수확 뒤 나무 세력 회복 비료 주기', '병든 열매·가지 치워 두기']]
-    ], tip: '매실은 꽃 필 때와 수확 전 두 번이 핵심이에요. 열매가 커지면 약을 끊으세요.'},
+    ], tip: '매실은 꽃 필 때와 수확 전 두 번이 핵심이에요. 열매가 커질 때부터는 제품 라벨의 수확 전 사용 금지일수를 확인하세요.'},
   '블루베리': {stages: [
       ['4~5월 (꽃 필 때)', ['잿빛곰팡이 — 꽃 필 때 비 오면 통풍부터', '산성 흙(pH 4.5~5.2)이 마르지 않게 물 주기']],
       ['5~6월 (새순·열매)', ['블루베리혹파리 — 꽃 진 뒤 새순 꺾이면 이미 늦어요', '응애·깍지벌레 — 잎 뒤·가지 살피기']],
-      ['7~8월 (수확 뒤)', ['수확 끝난 뒤 응애·깍지벌레 한 번', '수확 중에는 뿌린 뒤 7일은 따지 않기']]
+      ['7~8월 (수확 뒤)', ['수확 끝난 뒤 응애·깍지벌레 한 번', '수확 중에는 약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)']]
     ], tip: '블루베리혹파리는 꽃 진 뒤 새순이 꺾이면 이미 늦어요. 그 전에 한 번 뿌리세요.'},
   '복숭아': {stages: [
       ['4~5월 (꽃·적과)', ['잿빛곰팡이 — 꽃 필 때 비 오면', '적과하며 병든 열매·가지 정리']],
-      ['6~7월 (열매가 커질 때)', ['탄저병 — 비 잦을 때 열매 검은 반점, 7~10일 간격', '심식나방 — 열매 구멍, 떨어진 열매 치우기']],
-      ['수확 전', ['수확 전 금지일수 지키기 (약마다 3~14일로 달라요)', '봉지 씌운 열매는 약이 덜 닿으니 상태 확인']]
+      ['6~7월 (열매가 커질 때)', ['탄저병 — 비 잦을 때 열매 검은 반점, 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '심식나방 — 열매 구멍, 떨어진 열매 치우기']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (약마다 3~14일로 다름 · ※ 일반 참고용, 작물·제품별 상이)', '봉지 씌운 열매는 약이 덜 닿으니 상태 확인']]
     ], tip: '탄저병은 비 잦은 6~7월에 열매를 검게 해요. 떨어진 열매는 꼭 치우세요.'},
   '자두': {stages: [
       ['5월 (꽃 진 뒤)', ['잿빛곰팡이 — 꽃 진 뒤 비 오면', '진딧물 — 새순 끝 살피기']],
-      ['6월 (열매가 익을 때)', ['검은점무늬병·심식나방 — 7~10일 간격 성분 바꿔', '떨어진 열매는 모아 버리기']],
-      ['수확 전', ['수확 전 금지일수 지키기', '비 온 뒤 열매 터짐 확인']]
+      ['6월 (열매가 익을 때)', ['검은점무늬병·심식나방 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이) 성분 바꿔', '떨어진 열매는 모아 버리기']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '비 온 뒤 열매 터짐 확인']]
     ], tip: '검은점무늬병은 잎에 검은 점이 생기고 열매에 옮아요. 비 온 뒤 바로 보세요.'},
   '무화과': {stages: [
       ['5~6월 (새순이 자랄 때)', ['끝마름병 — 신초 끝이 물러지면 그 가지 잘라 버리기', '깍지벌레 — 가지에 붙으면 솔로 긁어 떼기']],
-      ['7~8월 (열매가 달릴 때)', ['탄저병 — 열매 반점, 비 온 뒤 성분 바꿔서', '수확 중에는 뿌린 뒤 7일은 따지 않기']],
+      ['7~8월 (열매가 달릴 때)', ['탄저병 — 열매 반점, 비 온 뒤 성분 바꿔서', '수확 중에는 약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)']],
       ['10월 (수확 뒤)', ['잎·열매 떨어진 것 치우기', '겨울 전정은 2~3월에']]
     ], tip: '끝마름병은 가지 끝이 물러지는 병이에요. 그 가지는 잘라 버리는 게 가장 확실해요.'},
   '밤': {stages: [
       ['6~7월 (새순·꽃)', ['밤나무혹벌 — 혹이 생긴 가지는 잘라 태우기', '진딧물 — 새순 살피기']],
       ['7~8월 (알 밤이 클 때)', ['밤바구미 — 알 밤 세는 때가 방제 적기 (가장 중요)', '복숭아명나방 — 근처 참나무도 함께 보기']],
-      ['9~10월 (수확 전)', ['수확 전 금지일수 지키기', '떨어진 밤은 모아 태워 바구미 줄이기']]
+      ['9~10월 (수확 전)', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '떨어진 밤은 모아 태워 바구미 줄이기']]
     ], tip: '밤바구미는 알 밤을 세는 7월 하순~8월이 방제 적기예요. 떨어진 밤은 모아 태우세요.'},
   '딸기': {stages: [
       ['초기(심은 뒤 ~ 한 달)', ['진딧물·점박이응애 — 새 잎·잎 뒤 살피기', '런너와 묵은잎을 제거해 통풍']],
       ['중기(꽃 ~ 열매)', ['잿빛곰팡이 — 습할 때, 잎 정리하고 물은 흙에만', '응애 — 성분 다른 약으로 번갈아 (견디는 힘이 세요)']],
-      ['수확 전', ['뿌린 뒤 7일은 딸기를 따지 않기', '비닐 멀칭으로 흙이 열매에 안 튀게']]
+      ['수확 전', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (딸기 · ※ 일반 참고용 7일, 작물·제품별 상이)', '비닐 멀칭으로 흙이 열매에 안 튀게']]
     ], tip: '점박이응애는 약을 견디는 힘이 세요. 성분을 바꿔 뿌리고 잎 뒤를 자주 보세요.'},
   '수박': {stages: [
       ['초기(유인 전)', ['진딧물·총채벌레 — 새순, 바이러스 매개', '덩굴쪼김병 — 접목 묘로 예방, 박과 연작 피하기']],
-      ['중기(열매가 달릴 때)', ['흰가루병·노균병 — 7~10일 간격, 성분 바꿔서', '잎 뒤 응애·진딧물 확인']],
-      ['수확 전', ['수확 전 사용 금지일수 지키기', '수확 전 물을 줄여 당도를 높이기']]
+      ['중기(열매가 달릴 때)', ['흰가루병·노균병 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이), 성분 바꿔서', '잎 뒤 응애·진딧물 확인']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '수확 전 물을 줄여 당도를 높이기']]
     ], tip: '덩굴쪼김병은 약이 없어요. 접목 묘를 쓰고 박과를 이어 심지 마세요.'},
   '참외': {stages: [
       ['초기(유인 전)', ['진딧물·총채벌레 — 바이러스를 옮기니 초기에', '덩굴쪼김병 — 3년 돌려짓기']],
-      ['중기(열매가 굵을 때)', ['흰가루병·노균병 — 성분 바꿔 7~10일 간격', '잎 마름이 심하면 물 주기부터 확인']],
-      ['수확 전', ['수확 전 사용 금지일수 지키기', '수확 전 물 줄여 당도 올리기']]
+      ['중기(열매가 굵을 때)', ['흰가루병·노균병 — 성분 바꿔 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '잎 마름이 심하면 물 주기부터 확인']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 · 작물·제품별 상이)', '수확 전 물 줄여 당도 올리기']]
     ], tip: '흰가루병은 잎이 하얗게 덮이면 늦어요. 이른 아침 잎 뒤를 보세요.'},
   '피망·파프리카': {stages: [
       ['초기(심은 뒤 ~ 첫 꽃)', ['진딧물·총채벌레 — 바이러스 매개, 초기에 잡기', '지지대를 세우고 곁순을 정리해 통풍']],
-      ['중기(열매가 달릴 때)', ['담배나방·탄저병 — 7~10일 간격, 성분 바꿔서', '칼슘결핍 — 열매 끝이 무르면 석회 엽면시비·물 일정하게']],
-      ['후기(수확 중)', ['뿌린 뒤 7일은 따지 않기', '한 포기에서 너무 많이 달리면 솎아 주기']]
+      ['중기(열매가 달릴 때)', ['담배나방·탄저병 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이), 성분 바꿔서', '칼슘결핍 — 열매 끝이 무르면 석회 엽면시비·물 일정하게']],
+      ['후기(수확 중)', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '한 포기에서 너무 많이 달리면 솎아 주기']]
     ], tip: '칼슘결핍은 열매 끝이 무르는 병이에요. 물을 일정하게 주고 석회를 잎에 뿌려 주세요.'},
   '쪽파': {stages: [
       ['심기 전 ~ 초기', ['씨쪽파 소독하고 파총채벌레 끈끈이트랩 달기', '심은 뒤 붙을 때까지 물을 자주 주기']],
-      ['중기(잎이 클 때)', ['노균병 — 서늘하고 습할 때 잎에 흰 얼룩, 7~10일 간격', '파밤나방 — 잎 속으로 들어가기 전에 방제']],
-      ['수확 전', ['수확 전 7~14일은 약 끊기', '비 온 뒤 뽑으면 무르니 맑은 날 뽑기']]
+      ['중기(잎이 클 때)', ['노균병 — 서늘하고 습할 때 잎에 흰 얼룩, 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)', '파밤나방 — 잎 속으로 들어가기 전에 방제']],
+      ['수확 전', ['수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7~14일 · 작물·제품별 상이)', '비 온 뒤 뽑으면 무르니 맑은 날 뽑기']]
     ], tip: '파총채벌레는 잎에 흰 점을 남겨요. 파랑 끈끈이를 세워 두면 훨씬 줄어요.'},
   '청경채': {stages: [
       ['심기 전 ~ 초기(1주)', ['벼룩잎벌레 — 한랭사·방충망 덮기', '진딧물 — 초기에 잡기']],
       ['중기(잎이 겹칠 때)', ['좀나방·청벌레 — 잎 뒤 애벌레 손으로 잡기', '무름병 — 비 온 뒤 물 빠짐, 병든 포기 뽑기']],
-      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '35~45일이면 다 자라니 늦지 않게 수확']]
-    ], tip: '35~45일이면 다 자라요. 한 번만 뿌려도 되니 수확 전 7일을 비우세요.'},
+      ['수확 전', ['수확 전에는 약 뿌리지 않기 (※ 일반 참고용 7일 · 작물·제품별 상이)', '35~45일이면 다 자라니 늦지 않게 수확']]
+    ], tip: '35~45일이면 다 자라요. 약을 뿌렸다면 제품 라벨의 수확 전 사용 금지일수를 확인하세요. (※ 일반 참고용 7일 · 작물·제품별 상이)'},
   '케일': {stages: [
       ['심기 전 ~ 초기', ['배추흰나비 알·청벌레 — 잎 뒤 알을 손으로 으깨기', '한랭사·방충망을 덮어 나비가 못 오게']],
-      ['중기(잎이 커질 때)', ['좀나방·진딧물 — 7~10일 간격, 성분 바꿔서', '겉잎부터 따면 통풍이 좋아져 병이 줄어요']],
-      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기', '따 먹을 잎은 약 뿌린 날짜를 피해 고르기']]
+      ['중기(잎이 커질 때)', ['좀나방·진딧물 — 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이), 성분 바꿔서', '겉잎부터 따면 통풍이 좋아져 병이 줄어요']],
+      ['수확 전', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '따 먹을 잎은 약 뿌린 날짜를 피해 고르기']]
     ], tip: '배추흰나비 알은 잎 뒤 노란 알이에요. 손으로 으깨면 청벌레를 미리 막아요.'},
   '근대': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 잎 뒤·새순 살피기', '잎벌레 — 잔 구멍, 손으로 잡아 떼기']],
       ['중기(잎을 따기 시작할 때)', ['진딧물이 많아지면 성분 다른 약 1~2회', '잿빛곰팡이 — 잎 반점, 통풍과 겉잎 정리']],
-      ['수확 전', ['뿌린 뒤 7일은 잎을 따지 않기', '베어 낸 뒤 웃거름 주면 다시 잎이 올라와요']]
+      ['수확 전', ['약을 뿌렸다면 수확 전 사용 금지일수는 제품 라벨 확인 (※ 일반 참고용 7일 · 작물·제품별 상이)', '베어 낸 뒤 웃거름 주면 다시 잎이 올라와요']]
     ], tip: '잎을 계속 따 먹는 작물이라 약은 잎 뒤 벌레 잡기로 대신하세요.'},
   '아욱': {stages: [
       ['심기 전 ~ 초기', ['진딧물 — 새순·잎 뒤 살피기', '밑거름이면 충분, 질소는 적게']],
       ['중기(잎 15~20cm)', ['흰가루병 — 잎이 하얗게 덮이면 통풍부터', '잎벌레 — 잎 구멍, 손으로 잡기']],
-      ['수확 전', ['수확 전 7일은 약 뿌리지 않기', '겉잎부터 베어 먹으면 늦가을까지 계속 나요']]
+      ['수확 전', ['수확 전에는 약 뿌리지 않기 (※ 일반 참고용 7일 · 작물·제품별 상이)', '겉잎부터 베어 먹으면 늦가을까지 계속 나요']]
     ], tip: '아욱은 아주 빨라요. 잎 15~20cm면 베어 먹고, 약은 거의 필요 없어요.'}
 };
 
@@ -4368,7 +4413,11 @@ function pestRoundsOf(name){
 function pestGuideHTML(name){
   const g = PEST_GUIDE[name];
   if (!g) return '';
-  let h = '<div class="gsec"><div class="glabel">🐛 시기별 약·방제 안내</div><div class="pg">';
+  let h = '<div class="gsec"><div class="glabel">🐛 시기별 약·방제 안내</div>' +
+    '<div class="psisban" role="note"><div class="psb-t">⚠️ 약은 이 정보만 보고 정하지 마세요</div>' +
+    '<p><b>반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.</b></p>' +
+    '<p class="psb-s">수확 전 금지 기간 등 숫자는 ※ 일반 참고용 (작물·제품별 상이)이에요.</p>' +
+    '<a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농촌진흥청 농약안전정보시스템(PSIS) 공식 기준 확인 →</a></div><div class="pg">';
   g.stages.forEach((st, i) => {
     h += '<div class="pg-step"><div class="pg-h"><span class="pg-no">' + (i + 1) + '</span>' + esc(st[0]) + '</div>' +
       '<ul class="pg-list">' + st[1].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
@@ -4376,12 +4425,13 @@ function pestGuideHTML(name){
   h += '</div>';
   const rounds = pestRoundsOf(name);
   if (rounds.length){
-    h += '<div class="pg-when"><b>🗓 달력에 잡힌 약 일정</b>' +
+    h += '<div class="pg-when"><b>🗓 달력에 잡힌 병해충 살펴보기 일정</b>' +
       rounds.map(r => '<span class="pg-chip">' + esc(r.label) + '<i>' + esc(r.when) + '</i></span>').join('') + '</div>';
   }
   if (g.tip) h += '<div class="pg-tip">💡 ' + esc(g.tip) + '</div>';
-  h += '<div class="pg-src">같은 성분 약만 계속 쓰면 벌레가 견뎌요. 계통(성분)을 바꿔 뿌리고, ' +
-    '약마다 정한 수확 전 사용 금지일수와 사용 횟수를 꼭 지켜 주세요. (농촌진흥청 농사로·NCPMS·농약안전정보시스템)</div>';
+  h += '<div class="pg-src">같은 성분 약만 계속 쓰면 벌레가 견뎌요. 계통(성분)을 바꿔 가며 ' +
+    '수확 전 사용 가능 일수와 사용 횟수는 제품 라벨을 확인하세요. (농촌진흥청 농사로·NCPMS·' +
+    '<a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농약안전정보시스템(PSIS)</a>)</div>';
   h += '</div>';
   return h;
 }
@@ -4510,10 +4560,10 @@ function sprayDetailHTML(name){
   if (g.tip) h += '<div class="sp-tip">💡 ' + esc(g.tip) + '</div>';
   const rounds = pestRoundsOf(name);
   if (rounds.length){
-    h += '<div class="sp-when"><div class="sp-wh">🗓 달력에 잡힌 약 일정</div>' +
+    h += '<div class="sp-when"><div class="sp-wh">🗓 달력에 잡힌 병해충 살펴보기 일정</div>' +
       rounds.map(r => '<div class="sp-wrow"><span class="sp-ww">' + esc(r.when) + '</span>' +
         '<span class="sp-wl">' + esc(r.label) + '</span></div>').join('') +
-      '<div class="sp-wnote">내 텃밭에 이 작물을 심으면 이 날짜가 달력에 약 일정으로 잡혀요.</div></div>';
+      '<div class="sp-wnote">내 텃밭에 이 작물을 심으면 이 날짜가 달력에 ‘병해충 살펴보기’ 일정으로 잡혀요. 실제로 약을 칠지는 그때 병해충을 살펴보고 정하세요.</div></div>';
   }
   h += '<div class="sp-cau"><div class="sp-ch">⚠️ 교호살포 · 안전사용 주의사항</div>' +
     '<ul class="sp-list">' + SPRAY_CAUTION.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
@@ -5239,7 +5289,7 @@ const GUIDE_DETAIL_MID = {
   '양파':{
     family:'백합과', intro:'가을에 심어 이듬해 초여름에 캐는, 겨울을 나는 작물이에요.',
     sowNote:'8월 중~9월 중에 씨앗을 뿌리고, 10월 중~11월 중에 모종을 심어요.',
-    water:'심은 직후와 4~5월 줄기 굵어질 때 7~10일 간격으로 충분히.',
+    water:'심은 직후와 4~5월 줄기 굵어질 때 7~10일 간격(※ 일반 참고용 · 작물·제품별 상이)으로 충분히.',
     fert:'3월과 4월, 두 번 웃거름.',
     varieties:['조생종(남부)','중만생종(중부)'],
     steps:[
@@ -5828,7 +5878,7 @@ const SYMPTOMS = [
    fix:['잎 뒤에 붙은 알과 애벌레는 장갑을 끼고 손으로 잡는 게 가장 확실해요.',
         '달팽이는 저녁에 흙 위에 상추 잎이나 재를 깔아 유인해 모아 주세요.',
         '심을 때 방충망·한랭사를 덮으면 처음부터 막을 수 있어요.',
-        '많아졌을 때만 등록 약을 쓰고, 수확 전 사용 금지 일수를 꼭 지키세요.']},
+        '많아졌을 때만 등록 약을 쓰고, 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.']},
   {id:'rot', emoji:'🍅', q:'열매 끝이 썩어요 (토마토·고추·가지)',
    cause:['배꼽썩음병이에요. 칼슘이 모자라거나, 물 주기가 들쭉날쭉해 생겨요.',
           '흙이 너무 건조하거나 많이 젖을 때 생기기 쉬워요.'],
@@ -5893,7 +5943,7 @@ const PESTS = [
    now:['노란 얼룩이 진 잎은 따서 밭 밖에 버려요.',
         '저녁 물 주기를 멈추고 아침에만 줘요.',
         '포기 사이를 벌려 바람이 통하게 해요.',
-        '퍼지면 등록 약을 라벨대로 뿌려요. 수확 전 사용 금지 일수를 꼭 지켜요.'],
+        '퍼지면 등록 약을 라벨대로 뿌려요. 수확 전 사용 가능 일수와 사용 횟수는 제품 라벨을 확인하세요.'],
    prevent:['배추과가 아닌 작물로 돌려짓기.',
             '짚이나 비닐로 흙을 덮어 물이 튀지 않게 하기.',
             '잎이 젖은 채 밤을 넘기지 않게 저녁 물 주기 피하기.',
@@ -6238,7 +6288,7 @@ const PESTS = [
    now:['회색 곰팡이가 붙은 꽃·열매·잎은 따서 밭 밖에 버려요.',
         '저녁 물 주기를 멈추고 아침에만 줘요.',
         '포기 사이를 벌려 바람이 통하게 하고, 열매가 땅에 닿지 않게 짚을 깔아요.',
-        '퍼지면 등록 약을 라벨대로 뿌려요. 수확 전 사용 금지 일수를 지켜요.'],
+        '퍼지면 등록 약을 라벨대로 뿌려요. 수확 전 사용 가능 일수와 사용 횟수는 제품 라벨을 확인하세요.'],
    prevent:['포기 사이를 넓히고 오래된 잎을 따 주기.',
             '물은 흙에만 주고, 잎이 젖은 채 밤을 넘기지 않기.',
             '꽃이 필 때 통풍을 좋게 하고 열매를 바로 따기.']},
@@ -6460,7 +6510,7 @@ function openPest(id){
     sec('🌧 왜 생겨요', p.cause) +
     sec('✋ 지금 당장 할 일', p.now) +
     sec('🌱 내년에는 이렇게', p.prevent) +
-    '<div class="pnote">약은 그 작물에 등록된 것만 쓰고, 라벨의 사용량과 ‘수확 전 사용 금지 일수’를 꼭 지켜 주세요. 같은 약만 계속 쓰지 말고 번갈아 쓰면 약이 듣지 않는 벌레가 덜 생겨요.</div>' +
+    '<div class="pnote">약은 그 작물에 등록된 것만 쓰고, 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 꼭 확인하세요. 같은 약만 계속 쓰지 말고 번갈아 쓰면 약이 듣지 않는 벌레가 덜 생겨요. <a href="https://psis.rda.go.kr" target="_blank" rel="noopener">농촌진흥청 농약안전정보시스템(PSIS)</a></div>' +
     '<p class="footnote">농촌진흥청 농사로(https://www.nongsaro.go.kr) 자료를 초보 텃밭 기준으로 줄여 썼어요. 지역·품종·그해 날씨에 따라 다를 수 있어요.</p>';
   showSheet('#pestSheet');
 }
@@ -6476,9 +6526,9 @@ const HEALTH = {
     line:'식이섬유와 비타민C가 많은 겨울 잎채소',
     tags:['식이섬유','변비','비타민C','혈압'],
     good:[
-      '식이섬유가 많아 변비 예방과 장 건강에 좋아요.',
-      '비타민C가 들어 있어 피로 회복과 면역 관리에 도움을 줘요.',
-      '칼륨이 나트륨을 몸 밖으로 내보내는 것을 도와 혈압 관리와 부기 완화에 좋아요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '비타민C가 함유돼 있어 피로 회복과 면역 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 나트륨 배출을 도와 혈압 관리와 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
       '열량이 낮아 밥상에 자주 올려도 부담이 적어요.'
     ],
     care:[
@@ -6488,12 +6538,12 @@ const HEALTH = {
     avoid:[]
   },
   '상추': {
-    line:'눈 건강과 긴장 완화에 좋은 쌈 채소',
+    line:'비타민A·칼륨이 함유된 쌈 채소',
     tags:['비타민A','눈 건강','칼륨','수면'],
     good:[
-      '비타민A가 들어 있어 눈 건강과 피부 관리에 좋아요.',
-      '칼륨이 있어 혈압 관리와 부기 완화에 도움을 줘요.',
-      '줄기의 우유빛 즙에 락투카리움이라는 성분이 있어 긴장을 덜어 주고 잠이 오는 느낌을 줘요.',
+      '비타민A가 함유돼 있어 눈 건강과 피부 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 나트륨 배출을 도와 혈압 관리와 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
+      '줄기의 우유빛 즙에는 락투카리움이라는 성분이 있어 긴장 완화에 도움이 될 수 있다고 알려져 있어요.',
       '열량이 낮아 쌈으로 많이 먹어도 부담이 적어요.'
     ],
     care:[
@@ -6505,13 +6555,13 @@ const HEALTH = {
     ]
   },
   '시금치': {
-    line:'철분·엽산이 많아 빈혈 예방에 좋은 잎채소',
+    line:'철분·엽산이 함유된 잎채소',
     tags:['철분','빈혈','엽산','눈 건강'],
     good:[
-      '철분이 많아 빈혈 예방에 좋아요. 엽산도 함께 들어 있어요.',
-      '비타민A와 루테인이 들어 있어 눈 건강과 눈 피로 관리에 도움을 줘요.',
-      '식이섬유가 있어 변비 예방과 장 건강에 좋아요.',
-      '칼륨이 있어 혈압 관리와 부기 완화에 도움을 줘요.'
+      '철분과 엽산이 함유돼 있어 빈혈 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '비타민A와 루테인이 함유돼 있어 눈 건강과 눈 피로 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 나트륨 배출을 도와 혈압 관리와 부기 완화에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '옥살산이 많아 생으로 많이 먹으면 결석이 걱정될 수 있어요. 끓는 물에 살짝 데치면 옥살산이 30~50% 줄어요.',
@@ -6522,11 +6572,11 @@ const HEALTH = {
     ]
   },
   '깻잎': {
-    line:'눈 건강과 뼈에 좋은 향긋한 쌈 채소',
+    line:'베타카로틴·칼슘이 함유된 향긋한 쌈 채소',
     tags:['베타카로틴','눈 건강','칼슘','뼈'],
     good:[
-      '짙은 녹색 잎에 베타카로틴이 많아 눈 건강에 좋아요.',
-      '칼슘과 철분이 들어 있어 뼈 건강과 빈혈 예방에 도움을 줘요.',
+      '짙은 녹색 잎에 베타카로틴이 함유돼 있어 눈 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼슘과 철분이 함유돼 있어 뼈 건강과 빈혈 관리에 도움이 될 수 있다고 알려져 있어요.',
       '향이 좋아 고기와 함께 먹을 때 느끼함을 덜어 줘요.'
     ],
     care:[
@@ -6538,8 +6588,8 @@ const HEALTH = {
     line:'식이섬유와 비타민C가 있는 향긋한 잎채소',
     tags:['식이섬유','변비','비타민C','피로'],
     good:[
-      '식이섬유가 들어 있어 변비 예방과 장 건강에 좋아요.',
-      '비타민C가 있어 피로 회복과 면역 관리에 도움을 줘요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '비타민C가 함유돼 있어 피로 회복과 면역 관리에 도움이 될 수 있다고 알려져 있어요.',
       '향이 강해 국·전에 넣으면 부족하기 쉬운 채소를 채울 수 있어요.'
     ],
     care:[
@@ -6548,11 +6598,11 @@ const HEALTH = {
     avoid:[]
   },
   '대파': {
-    line:'국·찌개에 향을 내는 파, 피로 회복에 좋아요',
+    line:'국·찌개에 향을 내는 파, 비타민C 함유',
     tags:['비타민C','피로','식이섬유','칼륨'],
     good:[
-      '비타민C가 들어 있어 피로 회복과 면역 관리에 도움을 줘요.',
-      '식이섬유가 있어 장 건강에 좋아요.',
+      '비타민C가 함유돼 있어 피로 회복과 면역 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '매운 향 성분이 요리의 비린내를 줄여 줘요.'
     ],
     care:[
@@ -6564,9 +6614,9 @@ const HEALTH = {
     line:'비타민C와 칼슘이 있는 여름 잎채소',
     tags:['비타민C','칼슘','뼈','변비'],
     good:[
-      '잎에 비타민C가 많아 피로 회복에 도움을 줘요.',
-      '칼슘이 들어 있어 뼈 건강에 좋아요.',
-      '식이섬유가 있어 변비 예방에 좋아요.'
+      '잎에 비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.',
+      '칼슘이 함유돼 있어 뼈 건강에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '열무김치·물김치는 나트륨이 높아요. 국물은 적게 드세요.'
@@ -6574,11 +6624,11 @@ const HEALTH = {
     avoid:[]
   },
   '쑥갓': {
-    line:'눈 건강과 뼈에 좋은 향긋한 잎채소',
+    line:'비타민A·칼슘이 함유된 향긋한 잎채소',
     tags:['비타민A','눈 건강','칼슘','뼈'],
     good:[
-      '비타민A가 들어 있어 눈 건강에 좋아요.',
-      '칼슘이 들어 있어 뼈 건강과 골다공증 예방에 도움을 줘요.',
+      '비타민A가 함유돼 있어 눈 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼슘이 함유돼 있어 뼈 건강과 골다공증 관리에 도움이 될 수 있다고 알려져 있어요.',
       '향이 부드러워 국·나물에 잘 어울려요.'
     ],
     care:[
@@ -6590,8 +6640,8 @@ const HEALTH = {
     line:'실파라고도 부르는 작은 파',
     tags:['비타민C','피로','식이섬유','칼륨'],
     good:[
-      '비타민C가 들어 있어 피로 회복에 도움을 줘요.',
-      '식이섬유가 있어 장 건강에 좋아요.',
+      '비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '김장과 파김치에 넣는 향신 채소예요.'
     ],
     care:[
@@ -6603,9 +6653,9 @@ const HEALTH = {
     line:'칼슘과 비타민C가 있는 아삭한 잎채소',
     tags:['칼슘','뼈','비타민C','변비'],
     good:[
-      '칼슘이 들어 있어 뼈 건강에 좋아요.',
-      '비타민C가 있어 피로 회복에 도움을 줘요.',
-      '식이섬유가 있어 변비 예방에 좋아요.'
+      '칼슘이 함유돼 있어 뼈 건강에 도움이 될 수 있다고 알려져 있어요.',
+      '비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '생으로 많이 먹으면 배에 가스가 찰 수 있어요.'
@@ -6613,12 +6663,12 @@ const HEALTH = {
     avoid:[]
   },
   '케일': {
-    line:'눈과 뼈에 좋은 짙은 녹색 잎',
+    line:'비타민K·베타카로틴이 함유된 짙은 녹색 잎',
     tags:['비타민K','베타카로틴','눈 건강','뼈'],
     good:[
-      '비타민K가 많아 뼈 건강과 혈액 응고에 도움을 줘요.',
-      '베타카로틴과 루테인이 있어 눈 건강에 좋아요.',
-      '식이섬유가 많아 변비 예방과 장 건강에 좋아요.'
+      '비타민K가 함유돼 있어 뼈 건강과 혈액 응고에 도움이 될 수 있다고 알려져 있어요.',
+      '베타카로틴과 루테인이 함유돼 있어 눈 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '옥살산이 있는 편이라 결석이 걱정되면 데쳐서 드세요.',
@@ -6632,9 +6682,9 @@ const HEALTH = {
     line:'철분과 비타민A가 많은 녹색 채소',
     tags:['철분','빈혈','비타민A','눈 건강'],
     good:[
-      '철분이 들어 있어 빈혈 예방에 도움을 줘요.',
-      '비타민A가 많아 눈 건강에 좋아요.',
-      '식이섬유가 있어 장 건강에 좋아요.'
+      '철분이 함유돼 있어 빈혈 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '비타민A가 함유돼 있어 눈 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '옥살산이 많은 편이라 데쳐서 먹는 게 좋아요. 데치면 30~50% 줄어요.'
@@ -6647,8 +6697,8 @@ const HEALTH = {
     line:'칼슘이 많은 국용 잎채소',
     tags:['칼슘','뼈','식이섬유','변비'],
     good:[
-      '칼슘이 들어 있어 뼈 건강에 좋아요.',
-      '식이섬유가 있어 변비 예방에 좋아요.',
+      '칼슘이 함유돼 있어 뼈 건강에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.',
       '국으로 끓이면 부드러워 먹기 좋아요.'
     ],
     care:[
@@ -6659,12 +6709,12 @@ const HEALTH = {
 
   /* ---------- 열매채소 ---------- */
   '고추': {
-    line:'비타민C가 많아 피로 회복에 좋은 열매',
+    line:'비타민C가 함유된 열매',
     tags:['비타민C','피로','베타카로틴','식욕'],
     good:[
-      '빨간 고추에는 비타민C가 많아 피로 회복과 면역 관리에 도움을 줘요.',
-      '베타카로틴이 들어 있어 눈 건강에 좋아요.',
-      '매운맛이 입맛과 소화를 돋워 줘요.'
+      '빨간 고추에는 비타민C가 함유돼 있어 피로 회복과 면역 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '베타카로틴이 함유돼 있어 눈 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '매운맛 성분이 입맛을 돋우는 데 도움이 될 수 있어요.'
     ],
     care:[
       '매운맛 성분 캡사이신은 위 점막을 자극할 수 있어요. 위가 약하거나 속쓰림이 잦으면 많이 먹지 마세요.',
@@ -6679,7 +6729,7 @@ const HEALTH = {
     tags:['라이코펜','칼륨','혈압','부기'],
     good:[
       '빨간색을 내는 라이코펜은 항산화 성분으로 알려져 있어요.',
-      '칼륨이 많아 혈압 관리와 부기 완화에 도움을 줘요.',
+      '칼륨이 함유돼 있어 나트륨 배출을 도와 혈압 관리와 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
       '비타민C가 들어 있고 열량은 낮아요.',
       '라이코펜은 기름과 함께 살짝 익혀 먹으면 몸에 더 잘 흡수돼요.'
     ],
@@ -6692,11 +6742,11 @@ const HEALTH = {
     ]
   },
   '오이': {
-    line:'수분이 많아 부기 완화에 좋은 여름 채소',
+    line:'수분이 많은 여름 채소',
     tags:['수분','부기','칼륨','혈압'],
     good:[
-      '수분이 95%쯤이라 더운 날 수분 보충과 부기 완화에 좋아요.',
-      '칼륨이 들어 있어 혈압 관리에 도움을 줘요.',
+      '수분이 95%쯤이라 더운 날 수분 보충과 부기 관리에 도움이 될 수 있어요.',
+      '칼륨이 함유돼 있어 혈압 관리에 도움이 될 수 있다고 알려져 있어요.',
       '열량이 낮아 다이어트 식단에 넣기 좋아요.'
     ],
     care:[
@@ -6711,9 +6761,9 @@ const HEALTH = {
     line:'베타카로틴과 칼륨이 많은 열매채소',
     tags:['베타카로틴','눈 건강','칼륨','변비'],
     good:[
-      '베타카로틴이 많아 눈 건강과 피부 관리에 좋아요.',
-      '칼륨이 있어 혈압 관리와 부기 완화에 도움을 줘요.',
-      '식이섬유가 있어 변비 예방에 좋아요.'
+      '베타카로틴이 함유돼 있어 눈 건강과 피부 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 나트륨 배출을 도와 혈압 관리와 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '단호박은 단맛이 있어 당을 관리한다면 양을 조절하세요.'
@@ -6724,8 +6774,8 @@ const HEALTH = {
     line:'식이섬유가 있는 보랏빛 열매채소',
     tags:['식이섬유','장 건강','칼륨','안토시아닌'],
     good:[
-      '식이섬유가 들어 있어 변비 예방과 장 건강에 좋아요.',
-      '칼륨이 있어 부기 완화에 도움을 줘요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
       '보랏빛 껍질에 안토시아닌 색소가 있어요.'
     ],
     care:[
@@ -6737,9 +6787,9 @@ const HEALTH = {
     line:'단백질과 식이섬유가 많은 콩과 작물',
     tags:['단백질','식이섬유','콜레스테롤','변비'],
     good:[
-      '단백질이 많아 기력 회복과 근육 관리에 좋아요.',
-      '식이섬유가 많아 변비 예방과 장 건강에 좋아요.',
-      '콩 단백질은 콜레스테롤 관리에 도움을 줘요.',
+      '단백질이 함유돼 있어 기력 회복과 근육 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '콩 단백질은 콜레스테롤 관리에 도움이 될 수 있다고 알려져 있어요.',
       '발효시키면 된장·청국장이 돼요.'
     ],
     care:[
@@ -6754,7 +6804,7 @@ const HEALTH = {
     tags:['탄수화물','식이섬유','변비','에너지'],
     good:[
       '탄수화물이 많아 에너지를 내고 든든해요.',
-      '식이섬유가 들어 있어 변비 예방에 좋아요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.',
       '수염을 말려 차로 우려 먹기도 해요.'
     ],
     care:[
@@ -6763,11 +6813,11 @@ const HEALTH = {
     avoid:[]
   },
   '딸기': {
-    line:'비타민C가 많아 피로 회복에 좋은 과일',
+    line:'비타민C가 함유된 과일',
     tags:['비타민C','피로','면역','식이섬유'],
     good:[
-      '비타민C가 많이 들어 있어 피로 회복과 면역 관리에 좋아요.',
-      '식이섬유가 있어 장 건강에 도움을 줘요.',
+      '비타민C가 함유돼 있어 피로 회복과 면역 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '열량이 낮아 간식으로 좋아요.'
     ],
     care:[
@@ -6777,11 +6827,11 @@ const HEALTH = {
     avoid:[]
   },
   '수박': {
-    line:'수분과 칼륨이 많아 부기 완화에 좋은 과일',
+    line:'수분과 칼륨이 함유된 과일',
     tags:['수분','부기','칼륨','혈압'],
     good:[
-      '수분이 많아 수분 보충과 부기 완화에 좋아요.',
-      '칼륨이 들어 있어 혈압 관리에 도움을 줘요.',
+      '수분이 많아 수분 보충과 부기 관리에 도움이 될 수 있어요.',
+      '칼륨이 함유돼 있어 혈압 관리에 도움이 될 수 있다고 알려져 있어요.',
       '라이코펜이 들어 있고 열량이 낮은 편이에요.'
     ],
     care:[
@@ -6794,8 +6844,8 @@ const HEALTH = {
     line:'비타민C와 칼륨이 있는 여름 과일',
     tags:['비타민C','칼륨','부기','피로'],
     good:[
-      '비타민C가 있어 피로 회복에 도움을 줘요.',
-      '칼륨이 들어 있어 부기 완화와 혈압 관리에 좋아요.',
+      '비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화와 혈압 관리에 도움이 될 수 있다고 알려져 있어요.',
       '향이 좋아 입맛을 돋워 줘요.'
     ],
     care:[
@@ -6808,8 +6858,8 @@ const HEALTH = {
     line:'비타민C가 많은 색깔 고추',
     tags:['비타민C','피로','눈 건강','베타카로틴'],
     good:[
-      '색깔 피망·파프리카는 비타민C가 많아 피로 회복에 좋아요.',
-      '빨간 파프리카에는 베타카로틴이 있어 눈 건강에 도움을 줘요.',
+      '색깔 피망·파프리카에는 비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.',
+      '빨간 파프리카에는 베타카로틴이 함유돼 있어 눈 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '생으로 먹거나 살짝 볶아 먹어요.'
     ],
     care:[
@@ -6820,10 +6870,10 @@ const HEALTH = {
 
   /* ---------- 뿌리·기타 ---------- */
   '감자': {
-    line:'칼륨이 많아 혈압 관리에 좋은 뿌리 작물',
+    line:'칼륨이 함유된 뿌리 작물',
     tags:['칼륨','혈압','부기','비타민C'],
     good:[
-      '칼륨이 많아 나트륨을 내보내는 것을 도와 혈압 관리와 부기 완화에 좋아요.',
+      '칼륨이 함유돼 있어 나트륨 배출을 도와 혈압 관리와 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
       '탄수화물이 많아 에너지를 내고 밥 대신 먹어도 든든해요.',
       '비타민C는 껍질 가까운 부분에 많아요.'
     ],
@@ -6834,10 +6884,10 @@ const HEALTH = {
     avoid:[]
   },
   '고구마': {
-    line:'식이섬유가 많아 변비에 좋은 뿌리',
+    line:'식이섬유가 함유된 뿌리',
     tags:['식이섬유','변비','베타카로틴','에너지'],
     good:[
-      '식이섬유가 많아 변비 예방과 장 건강에 좋아요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '탄수화물이 많아 에너지를 내고 간식으로 든든해요.',
       '주황색 속에는 베타카로틴이 들어 있어요.'
     ],
@@ -6848,12 +6898,12 @@ const HEALTH = {
     avoid:[]
   },
   '무': {
-    line:'소화를 돕는 매운맛의 뿌리채소',
+    line:'매운맛 성분이 있는 뿌리채소',
     tags:['소화','식이섬유','비타민C','변비'],
     good:[
-      '매운맛 성분이 소화를 돕는 것으로 알려져 있어요.',
-      '식이섬유가 있어 변비 예방에 좋아요.',
-      '비타민C가 들어 있어 피로 회복에 도움을 줘요.'
+      '매운맛 성분이 소화에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '생무를 많이 먹으면 속이 쓰릴 수 있어요.',
@@ -6862,12 +6912,12 @@ const HEALTH = {
     avoid:[]
   },
   '당근': {
-    line:'베타카로틴이 많아 눈 건강에 좋은 뿌리',
+    line:'베타카로틴이 함유된 뿌리',
     tags:['베타카로틴','눈 건강','식이섬유','변비'],
     good:[
-      '베타카로틴이 많아 눈 건강과 피부 관리에 좋아요.',
-      '식이섬유가 있어 변비 예방에 도움을 줘요.',
-      '기름과 함께 익혀 먹으면 베타카로틴 흡수가 좋아져요.'
+      '베타카로틴이 함유돼 있어 눈 건강과 피부 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '기름과 함께 익혀 먹으면 베타카로틴 흡수를 도울 수 있어요.'
     ],
     care:[
       '당근을 아주 많이 오래 먹으면 손바닥이 노랗게 보일 수 있어요(카로틴혈증). 건강에는 문제가 없고 양을 줄이면 돌아와요.'
@@ -6879,7 +6929,7 @@ const HEALTH = {
     tags:['황화합물','식이섬유','비타민C','혈당'],
     good:[
       '매운 향 성분이 들어 있어요.',
-      '식이섬유가 있어 장 건강에 좋아요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '생으로 먹으면 비타민C를 챙길 수 있어요.'
     ],
     care:[
@@ -6889,10 +6939,10 @@ const HEALTH = {
     avoid:[]
   },
   '마늘': {
-    line:'알리신이 있는 향신 뿌리, 콜레스테롤 관리',
+    line:'알리신이 있는 향신 뿌리',
     tags:['알리신','콜레스테롤','면역','비타민B6'],
     good:[
-      '마늘은 혈중 콜레스테롤 개선에 도움을 줄 수 있는 원료로 인정돼 있어요.',
+      '마늘에는 알리신 등이 함유돼 있고, 혈중 콜레스테롤 관리에 도움이 될 수 있다고 알려져 있어요.',
       '눌러 으깨면 알리신이 생겨 향이 강해져요.',
       '국·양념에 넣어 맛을 내요.'
     ],
@@ -6905,11 +6955,11 @@ const HEALTH = {
     ]
   },
   '참깨': {
-    line:'칼슘이 많아 뼈에 좋은 씨앗 작물',
+    line:'칼슘이 함유된 씨앗 작물',
     tags:['칼슘','뼈','불포화지방','철분'],
     good:[
-      '칼슘과 철분이 들어 있어 뼈 건강과 빈혈 예방에 도움을 줘요.',
-      '불포화지방이 많아 콜레스테롤 관리에 좋아요.',
+      '칼슘과 철분이 함유돼 있어 뼈 건강과 빈혈 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '불포화지방이 함유돼 있어 콜레스테롤 관리에 도움이 될 수 있다고 알려져 있어요.',
       '볶아서 깨소금으로 쓰면 향이 좋아요.'
     ],
     care:[
@@ -6921,8 +6971,8 @@ const HEALTH = {
     line:'고소한 기름을 내는 씨앗 작물',
     tags:['불포화지방','콜레스테롤','식이섬유','피부'],
     good:[
-      '들기름에는 불포화지방산이 많아 콜레스테롤 관리에 도움을 줘요.',
-      '피부를 촉촉하게 하는 데 도움을 줘요.',
+      '들기름에는 불포화지방산이 함유돼 있어 콜레스테롤 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '피부를 촉촉하게 하는 데 도움이 될 수 있다고 알려져 있어요.',
       '잎(깻잎)도 함께 먹어요.'
     ],
     care:[
@@ -6937,9 +6987,9 @@ const HEALTH = {
     line:'비타민C와 식이섬유가 있는 가을 과일',
     tags:['비타민C','변비','식이섬유','칼륨'],
     good:[
-      '비타민C가 많아 피로 회복과 면역 관리에 좋아요.',
-      '단감은 식이섬유가 있어 변비 예방에 도움을 줘요.',
-      '칼륨이 들어 있어 부기 완화에 좋아요.'
+      '비타민C가 함유돼 있어 피로 회복과 면역 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '단감에는 식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '덜 익은 떫은감·곶감을 공복에 많이 먹으면 위에 돌(위석)이 생길 수 있어요. 위 수술을 받았거나 소화가 느리면 특히 조심하세요.',
@@ -6953,8 +7003,8 @@ const HEALTH = {
     line:'단맛이 강한 가을 열매',
     tags:['칼륨','식이섬유','에너지','부기'],
     good:[
-      '칼륨이 들어 있어 부기 완화에 도움을 줘요.',
-      '식이섬유가 있어 장 건강에 좋아요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '말려서 차·간식으로 먹어요.'
     ],
     care:[
@@ -6963,11 +7013,11 @@ const HEALTH = {
     avoid:[]
   },
   '사과': {
-    line:'펙틴이 많아 변비와 콜레스테롤 관리에 좋은 과일',
+    line:'펙틴(식이섬유)이 함유된 과일',
     tags:['식이섬유','변비','콜레스테롤','혈당'],
     good:[
-      '펙틴 같은 수용성 식이섬유가 많아 변비 예방과 장 건강에 좋아요.',
-      '수용성 식이섬유는 콜레스테롤 관리와 혈당 조절에 도움을 줘요.',
+      '펙틴 같은 수용성 식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '수용성 식이섬유는 콜레스테롤 관리와 혈당 조절에 도움이 될 수 있다고 알려져 있어요.',
       '껍질에 색소와 섬유가 많아 잘 씻어 껍질째 먹으면 좋아요.'
     ],
     care:[
@@ -6976,12 +7026,12 @@ const HEALTH = {
     avoid:[]
   },
   '배': {
-    line:'수분이 많아 부기 완화에 좋은 가을 과일',
+    line:'수분이 많은 가을 과일',
     tags:['수분','식이섬유','변비','칼륨'],
     good:[
       '수분이 많아 목이 마를 때 좋아요.',
-      '식이섬유가 있어 변비 예방에 도움을 줘요.',
-      '칼륨이 들어 있어 부기 완화에 좋아요.'
+      '식이섬유가 함유돼 있어 변비 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '과당과 소르비톨이 있어 많이 먹으면 배가 부글거릴 수 있어요.'
@@ -6992,8 +7042,8 @@ const HEALTH = {
     line:'당과 색소가 많은 여름 과일',
     tags:['에너지','안토시아닌','칼륨','피로'],
     good:[
-      '당이 있어 피로할 때 에너지를 내는 데 도움을 줘요.',
-      '칼륨이 들어 있어 부기 완화에 좋아요.',
+      '당이 함유돼 있어 피로할 때 에너지를 내는 데 도움이 될 수 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
       '껍질 색소에 안토시아닌이 들어 있어요.'
     ],
     care:[
@@ -7002,11 +7052,11 @@ const HEALTH = {
     avoid:[]
   },
   '매실': {
-    line:'신맛이 강해 소화와 입맛에 좋은 열매',
+    line:'신맛이 강한 열매',
     tags:['유기산','소화','식욕','칼륨'],
     good:[
-      '유기산이 들어 있어 소화를 돕고 입맛을 돋워 줘요.',
-      '칼륨이 들어 있어 부기 완화에 도움을 줘요.',
+      '유기산이 함유돼 있어 소화와 입맛에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
       '매실청·장아찌로 만들어요.'
     ],
     care:[
@@ -7020,8 +7070,8 @@ const HEALTH = {
     line:'보랏빛 색소가 많은 여름 베리',
     tags:['안토시아닌','눈 건강','식이섬유','피로'],
     good:[
-      '안토시아닌이 많아 눈 피로를 덜어 주는 것으로 알려져 있어요.',
-      '식이섬유가 있어 장 건강에 좋아요.',
+      '안토시아닌이 함유돼 있어 눈 피로 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '비타민C가 들어 있고 열량이 낮아요.'
     ],
     care:[
@@ -7033,9 +7083,9 @@ const HEALTH = {
     line:'향과 단맛이 좋은 여름 과일',
     tags:['비타민C','식이섬유','칼륨','피로'],
     good:[
-      '비타민C가 있어 피로 회복에 도움을 줘요.',
-      '식이섬유가 있어 장 건강에 좋아요.',
-      '칼륨이 들어 있어 부기 완화에 좋아요.'
+      '비타민C가 함유돼 있어 피로 회복에 도움이 될 수 있다고 알려져 있어요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.'
     ],
     care:[
       '복숭아 알레르기가 있으면 입술·목이 가려울 수 있어요.',
@@ -7044,12 +7094,12 @@ const HEALTH = {
     avoid:[]
   },
   '자두': {
-    line:'식이섬유가 많아 변비에 좋은 여름 과일',
+    line:'식이섬유가 함유된 여름 과일',
     tags:['식이섬유','변비','칼륨','피로'],
     good:[
-      '식이섬유가 많아 변비 예방과 장 건강에 좋아요.',
-      '칼륨이 들어 있어 부기 완화에 도움을 줘요.',
-      '말려서 푸룬으로 먹으면 변비에 더 좋아요.'
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼륨이 함유돼 있어 부기 완화에 도움이 될 수 있다고 알려져 있어요.',
+      '말려서 푸룬으로 먹으면 식이섬유를 더 챙길 수 있어요.'
     ],
     care:[
       '소르비톨이 있어 많이 먹으면 배가 부글거리거나 무를 수 있어요.'
@@ -7057,11 +7107,11 @@ const HEALTH = {
     avoid:[]
   },
   '무화과': {
-    line:'식이섬유가 많아 변비에 좋은 열매',
+    line:'식이섬유가 함유된 열매',
     tags:['식이섬유','변비','칼슘','뼈'],
     good:[
-      '식이섬유가 많아 변비 예방과 장 건강에 좋아요.',
-      '칼슘이 들어 있어 뼈 건강에 도움을 줘요.',
+      '식이섬유가 함유돼 있어 변비·장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
+      '칼슘이 함유돼 있어 뼈 건강에 도움이 될 수 있다고 알려져 있어요.',
       '껍질째 먹을 수 있어요.'
     ],
     care:[
@@ -7075,7 +7125,7 @@ const HEALTH = {
     tags:['탄수화물','에너지','식이섬유','비타민C'],
     good:[
       '탄수화물이 많아 에너지를 내고 간식으로 든든해요.',
-      '식이섬유가 들어 있어 장 건강에 좋아요.',
+      '식이섬유가 함유돼 있어 장 건강 관리에 도움이 될 수 있다고 알려져 있어요.',
       '비타민C가 들어 있고 껍질이 두꺼워 구워도 덜 없어져요.'
     ],
     care:[
@@ -7118,7 +7168,7 @@ function renderHealth(){
   if (!total){
     $('#healthGroups').innerHTML = '<div class="srch-empty">' +
       '<div class="se-ic" aria-hidden="true">🔍</div>' +
-      '<div class="se-t">찾는 작물이나 효능이 없어요.<br>다른 이름·증상으로 찾아보세요.</div>' +
+      '<div class="se-t">찾는 작물이나 영양성분이 없어요.<br>다른 이름·증상으로 찾아보세요.</div>' +
       '<div class="se-s">이 작물은 어때요?</div>' +
       '<div class="chips">' + QUICK_CROPS.filter(n => HEALTH[n]).map(n =>
         '<button type="button" class="chip" data-hquick="' + n + '">' + n + '</button>').join('') +
@@ -7151,7 +7201,7 @@ function openHealth(name){
     '<tr class="' + cls + '"><th>' + label + '</th><td><ul>' +
       lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul></td></tr>';
   $('#hsBody').innerHTML =
-    row('g', '효능', h.good) + row('c', '주의할 점', h.care) + row('a', '나쁜 궁합', h.avoid);
+    row('g', '영양성분·참고', h.good) + row('c', '주의할 점', h.care) + row('a', '나쁜 궁합', h.avoid);
   showSheet('#healthSheet');
 }
 
@@ -7643,8 +7693,8 @@ function growDetailHtml(entry, s, isTree){
   }
   s.items.forEach(it => {
     const t = splitTask(it.label);
-    /* 약을 끊으라는 줄(수확 전 금지·뿌린 뒤 7일)에는 '골고루 뿌리기' 안내를 붙이지 않는다 */
-    const caution = /수확 전 약 금지|약 뿌린 뒤/.test(it.label);
+    /* 수확 전 주의·병해충 살펴보기 줄에는 '골고루 뿌리기' 안내를 붙이지 않는다 */
+    const caution = /수확 전 사용 금지일수 확인|약 뿌렸다면|병해충 살펴보기/.test(it.label);
     const tip = t.tip || (caution ? '' : (KIND_TIP[it.kind] || ''));
     const done = isDone(entry.id, it.key);
     const when = isTree ? (it.span || (it.month + '월')) : mdDow(it.date);
@@ -8313,16 +8363,25 @@ function setEeMode(mode, keep){
   }
   renderEePreview();
 }
+function isKnownPyeongCrop(name){
+  return !!(name && Object.prototype.hasOwnProperty.call(PER_PYEONG, name));
+}
+function perPyeongNote(name){
+  if (!isKnownPyeongCrop(name))
+    return '평당 약 10주 (대략 계산 · 실제 심는 간격과 다를 수 있음)';
+  const per = perPyeongOf(name);
+  const u = cropUnit(name) || '개';
+  return '1평당 약 ' + per + u + (per < 1 ? ' (1' + u + '에 ' + perPyeongSpan(per) + ')' : '');
+}
 function renderEePyConv(){
   const box = $('#eePyConv');
   if (!box) return;
   const e = loadEntries().find(x => x.id === eeTarget);
   const u = e ? unitOf(e) : '개';
-  const per = perPyeongOf(e ? e.crop : null);
+  const cropName = e ? e.crop : null;
   const auto = eeAutoCount();
   let h = '<div class="big">' + pyeongLabel(eePyeong) + ' → 약 ' + auto + u + '</div>';
-  h += '<div class="per">1평당 약 ' + per + u +
-    (per < 1 ? ' (1' + u + '에 ' + perPyeongSpan(per) + ')' : '') + '</div>';
+  h += '<div class="per">' + perPyeongNote(cropName) + '</div>';
   if (eeAdj) h += '<div class="note">자동 계산 ' + auto + u + '에서 ' + eeCount + u + '로 직접 조정했어요.</div>';
   box.innerHTML = h;
 }
@@ -9029,14 +9088,12 @@ function setPickMode(mode){
 function renderPyConv(){
   const box = $('#pyConv');
   if (!box) return;
-  const per = perPyeongOf(pick.crop);
   const auto = pickAutoCount();
   const u = pick.crop ? cropUnit(pick.crop) : '개';
   let h = '<div class="big">' + pyeongLabel(pick.pyeong) + ' → 약 ' + auto + u + '</div>';
-  h += '<div class="per">1평당 약 ' + per + u +
-    (per < 1 ? ' (1' + u + '에 ' + perPyeongSpan(per) + ')' : '') + '</div>';
+  h += '<div class="per">' + (pick.crop ? perPyeongNote(pick.crop) : '평당 약 10주 (도감 외 작물 기본값 · 대략 계산)') + '</div>';
   if (!pick.crop){
-    h += '<div class="note">작물을 먼저 고르면 그 작물에 맞춰 다시 계산해요. (도감에 없는 작물은 1평당 10개로 봐요)</div>';
+    h += '<div class="note">작물을 먼저 고르면 그 작물에 맞춰 다시 계산해요. (도감에 없는 작물은 평당 약 10주로 대략 계산하며 실제 심는 간격과 다를 수 있어요)</div>';
   } else if (pick.adj){
     h += '<div class="note">자동 계산 ' + auto + u + '에서 ' + pick.count + u + '로 직접 조정했어요.</div>';
   }
@@ -10322,7 +10379,7 @@ const ALARM_KEY = 'alarm:settings';
    자동 일정의 kind(med·fert·water·harv·work)는 KIND_ALARM 으로 옮겨 같은 말로 맞춘다.
    weekend 는 「이번 주말 할 일 모음」 알림을 켜 둘지 — 화면에는 따로 보여 주지 않는다. */
 const ALARM_KINDS = ['water','weed','spray','fert','trim','harv','etc','weekend'];
-const ALARM_KIND_NAME = {water:'물주기', weed:'김매기', spray:'약 치기', fert:'비료주기',
+const ALARM_KIND_NAME = {water:'물주기', weed:'김매기', spray:'병해충 살펴보기', fert:'비료주기',
                          trim:'손질·솎기', harv:'수확', etc:'기타', weekend:'주말 모음'};
 const ALARM_KIND_EMOJI = {water:'💧', weed:'🌿', spray:'🧴', fert:'🌱', trim:'✂️', harv:'🧺', etc:'📝'};
 /* 화면에 켜고 끄는 칸으로 보여 줄 종류 — 이용자가 고른 순서 */
@@ -10412,7 +10469,7 @@ function renderIcsDesc(){
   const el = $('#icsDesc');
   if (!el || !alarmDraft) return;
   const h = Number(alarmDraft.hour) === 19 ? '저녁 7시' : '오전 ' + Number(alarmDraft.hour) + '시';
-  el.innerHTML = '아이폰·안드로이드 기본 캘린더에 심은 작물 일정을 넣어 <b>' + h + '</b>에 울리게 해요.';
+  el.innerHTML = '아이폰·안드로이드 기본 캘린더에 앞으로 60일 일정을 넣어 <b>' + h + '</b>에 울리게 해요. (매일 자동 푸시가 아니에요)';
 }
 /* 아이폰·아이패드는 브라우저 알림을 쓸 수 없다 — 그 부분을 숨기고 폰 캘린더(.ics) 안내만 남긴다.
    (버튼을 보여 주고 ‘지원하지 않아요’ 경고를 띄우던 모순을 없앤다) */
@@ -10441,10 +10498,19 @@ function renderAlarmPlatform(){
   }
   const hint = $('#alarmTopHint');
   if (hint) hint.textContent = app
-    ? '필요한 날에만 알려드려요. 아래 「폰 캘린더에 일정 넣기」로 폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
+    ? '필요한 날에만 알려드려요. 아래 「폰 캘린더(.ics)에 일정 넣기」로 폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
     : (ios
-      ? '필요한 날에만 알려드려요. 아래 「폰 캘린더에 일정 넣기」로 아이폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
-      : '필요한 날에만 알려드려요. 웹사이트에서는 ① 폰 캘린더에 일정을 넣는 방법이 가장 확실하고, ② 브라우저 알림은 지원하는 기기에서만 쓸 수 있어요.');
+      ? '필요한 날에만 알려드려요. 아래 「폰 캘린더(.ics)에 일정 넣기」로 아이폰 기본 캘린더에 넣으면 고른 시각에 알림이 울려요.'
+      : '필요한 날에만 알려드려요. 아래 「폰 캘린더(.ics)에 일정 넣기」가 가장 확실한 방법이고, 브라우저 알림은 지원하는 기기에서 한 번 테스트해 보는 정도예요.');
+  const honest = $('#alarmHonest');
+  if (honest) honest.innerHTML = app
+    ? '<b>이 앱은 매일 자동으로 푸시 알림을 보내지 않아요.</b>' +
+      '<span>아래 <b>폰 캘린더(.ics)</b>로 휴대폰 기본 캘린더에 일정을 넣어 알림을 받는 방식이에요.</span>'
+    : (ios
+      ? '<b>이 웹사이트(독립 웹판)는 매일 자동으로 푸시 알림을 보내지 않아요.</b>' +
+        '<span>아이폰 사파리는 브라우저 알림을 지원하지 않아 <b>폰 캘린더(.ics)</b>로 휴대폰 기본 캘린더에 일정을 넣어 알림을 받는 방식이에요. (안드로이드 크롬 등 지원 기기에서는 ① 테스트 알림 버튼으로 바로 한 번 띄워 볼 수 있어요.)</span>'
+      : '<b>이 웹사이트(독립 웹판)는 매일 자동으로 푸시 알림을 보내지 않아요.</b>' +
+        '<span>① 아래 <b>테스트 알림</b> 버튼을 눌러 바로 한 번 알림을 확인하거나, ② <b>폰 캘린더(.ics)</b>로 휴대폰 기본 캘린더에 일정을 넣어 알림을 받는 방식이에요.</span>');
 }
 function openAlarm(){
   alarmDraft = {enabled:alarm.enabled, kinds:alarm.kinds.slice(),
@@ -10764,11 +10830,11 @@ function downloadIcs(){
     return;
   }
   downloadFile('chorokharu-calendar-' + TODAY + '.ics', built.text, 'text/calendar;charset=utf-8');
-  icsNote('앞으로 60일 일정 ' + built.count + '개(' +
+  icsNote('앞으로 60일 일정만 ' + built.count + '개(' +
     ALARM_TOGGLE_KINDS.filter(k => built.plan.kinds.indexOf(k) >= 0).map(k => ALARM_KIND_NAME[k]).join('·') +
     ')를 담았어요 · 알림 ' + hourText(built.plan.hour) +
     (built.plan.lead > 0 ? ' · ' + built.plan.lead + '일 전에도' : '') +
-    ' — 내려받은 파일을 눌러 캘린더에 추가하세요.', 'ok');
+    ' — 내려받은 파일을 눌러 캘린더에 추가하세요. 작물·일정을 바꾸면 다시 내보내야 반영돼요.', 'ok');
 }
 
 /* ==== 브라우저 알림 (Notification API) ======================================
@@ -10777,7 +10843,7 @@ function downloadIcs(){
 function notifSupported(){ return (typeof window !== 'undefined') && ('Notification' in window); }
 function notifStateText(){
   if (!notifSupported()) return '이 브라우저는 웹 알림을 지원하지 않아요 · 캘린더 등록을 써 주세요';
-  if (Notification.permission === 'granted') return '알림 켜짐 · 오늘 할 일을 알려드려요';
+  if (Notification.permission === 'granted') return '권한 허용됨 · 아래 버튼으로 테스트 알림을 받을 수 있어요';
   if (Notification.permission === 'denied') return '알림이 막혀 있어요 · 브라우저 설정에서 허용해 주세요';
   return '눌러서 알림 권한을 허용해 주세요';
 }
@@ -10810,7 +10876,7 @@ function showTodayNotif(){
                         : '오늘 할 일은 없어요. 텃밭 한 번 둘러보세요.';
   try { new Notification('🌱 초록하루 오늘 할 일', {body: body, tag: 'chorokharu-today'}); }
   catch (e) { icsNote('알림을 띄우지 못했어요. 캘린더 등록을 써 주세요.'); return; }
-  icsNote('오늘 할 일 알림을 띄웠어요. 브라우저를 닫으면 오지 않으니, 매일 받으려면 캘린더에 등록해 두세요.', 'ok');
+  icsNote('테스트 알림을 한 번 띄웠어요. 이 알림은 매일 자동으로 오지 않으니, 매일 받으려면 폰 캘린더(.ics)에 일정을 넣어 주세요.', 'ok');
 }
 function askNotifPermission(){
   if (!notifSupported()){
@@ -10827,7 +10893,7 @@ function askNotifPermission(){
   if (p && typeof p.then === 'function'){
     p.then(() => {
       renderNotifState();
-      if (Notification.permission === 'granted') icsNote('알림을 허용했어요. 아래 「오늘 할 일 알림 미리 받기」로 확인해 보세요.', 'ok');
+      if (Notification.permission === 'granted') icsNote('알림을 허용했어요. 아래 「🔔 지금 테스트 알림 받기」로 한 번 확인해 보세요.', 'ok');
       else icsNote('알림 권한을 허용하지 않았어요. 캘린더 등록을 쓰셔도 돼요.');
     }).catch(() => renderNotifState());
   } else {
@@ -10897,7 +10963,7 @@ function renderPhResult(){
     ' — 가능성이 높은 순서예요. ' + cropNote + '이름을 누르면 지금 할 일이 크게 나와요.</p>' +
     '<div class="pgroup"><div class="pitems" style="border-top:0">' +
     ranked.map(p => pestItemHTML(p, false)).join('') + '</div></div>' + symHtml +
-    '<p class="footnote">사진만으로 확정하지는 못해요. 잎 뒤·줄기·뿌리를 한 번 더 보고 골라 주세요. 약은 그 작물에 등록된 것만, 라벨의 사용량과 수확 전 사용 금지 일수를 지켜 주세요.</p>';
+    '<p class="footnote">사진만으로 확정하지는 못해요. 잎 뒤·줄기·뿌리를 한 번 더 보고 골라 주세요. 약은 반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.</p>';
 }
 /* ==== AI 텃밭 상담 (사진·글·말로 묻기) =====================================
    사진과 질문은 사용자가 「AI에게 물어보기」를 누를 때만 중계 서버로 간다.
@@ -11014,7 +11080,7 @@ function renderAiCard(a, cached){
         ? '<span class="ailab">지금 할 일</span><ol class="aitodo">' + todo.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'
         : '') +
       (a.ask_more ? '<p class="aiask">더 알려주시면 더 정확해져요 — ' + esc(a.ask_more) + '</p>' : '') +
-      '<p class="aifoot">사진만으로 확정하지는 못해요. 약은 그 작물에 등록된 것만, 라벨의 사용량과 수확 전 사용 금지 일수를 지켜 주세요.</p>' +
+      '<p class="aifoot">사진만으로 확정하지는 못해요. 약은 반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인하세요.</p>' +
     '</div>';
 }
 
@@ -11411,7 +11477,7 @@ $('#phFile').addEventListener('change', ev => {
   $('#phNoPhoto').hidden = true;
   const nm = $('#phName');
   nm.hidden = false;
-  nm.textContent = (f.name || '사진') + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB · 「AI에게 물어보기」를 누를 때만 이 사진이 상담 서버로 전송돼요';
+  nm.textContent = (f.name || '사진') + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB · 「AI에게 물어보기」를 누를 때만 이 사진 · 질문 · 등록 작물 · 선택 지역 · 날짜가 상담 서버로 전송돼요';
   toast('사진을 올렸어요 · 궁금한 것을 쓰거나 말해 보세요');
 });
 document.addEventListener('click', ev => {

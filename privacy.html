@@ -53,9 +53,9 @@
     <p>초록하루는 회원가입도, 나의 기록을 보관하는 서버도 없어요. 텃밭 기록은 이 기기의 브라우저 안에만 남습니다.</p>
   </div>
 
-  <p class="meta">시행일 2026년 12월 4일</p>
+  <p class="meta">시행일 2026년 12월 4일 · 개정 2026년 12월 21일</p>
 
-  <div class="note">쉽게 말하면 — 심은 작물·일지·사진 기록은 <b>내 휴대폰/컴퓨터 안에만</b> 저장되고, 다른 곳으로 보내지 않아요. 날씨를 받아올 때만 고른 지역의 좌표가 공개 날씨 서비스로 가고, <b>「AI에게 물어보기」를 누를 때만</b> 그 사진과 질문이 AI 상담 서버로 갑니다.</div>
+  <div class="note">쉽게 말하면 — 심은 작물·일지·사진 기록은 <b>내 휴대폰/컴퓨터 안에만</b> 저장되고, 다른 곳으로 보내지 않아요. 날씨를 받아올 때만 고른 지역의 좌표가 공개 날씨 서비스로 가고, <b>「AI에게 물어보기」를 누를 때만</b> 사진 · 질문 · 등록 작물 · 선택 지역 · 날짜가 AI 상담 서버로 갑니다.</div>
 
   <div class="card">
     <h2>1. 기록은 어떻게 수집·저장하나요?</h2>
@@ -101,7 +101,7 @@
     </div>
     <div class="row">
       <span class="e">🤖</span>
-      <span class="t">「AI에게 물어보기」를 <b>누를 때만</b> 그 사진과 제가 쓴 질문, 내 텃밭 작물 이름, 고른 지역 이름이 AI 상담을 중계하는 서버(Cloudflare Worker)를 거쳐 <b>Google Gemini</b>로 전송됩니다. 답을 받아 보여 주는 데만 쓰고 초록하루가 따로 저장하지 않습니다. 사진은 긴 변 1024px로 줄여 보내고, 같은 사진·질문은 잠시 재사용해 호출을 아낍니다.</span>
+      <span class="t">「AI에게 물어보기」를 <b>누를 때만</b> 다음 정보가 모두 AI 상담을 중계하는 서버(Cloudflare Worker)를 거쳐 <b>Google Gemini</b>로 전송됩니다 — <b>사진</b>(사진을 붙인 경우) · <b>질문</b>(글로 쓰거나 말한 내용) · <b>등록 작물</b>(내 텃밭에 심은 작물 이름, 최대 6개) · <b>선택 지역</b>(고른 지역 이름) · <b>날짜</b>(오늘 날짜 YYYY-MM-DD). 답을 받아 보여 주는 데만 쓰고 초록하루가 따로 저장하지 않습니다. 사진은 긴 변 1024px로 줄여 보내고, 같은 사진·질문은 잠시 재사용해 호출을 아낍니다.</span>
     </div>
     <div class="row">
       <span class="e">🙅</span>
@@ -121,13 +121,13 @@
     </div>
     <div class="row">
       <span class="e">📚</span>
-      <span class="t">작물 재배 일정과 병해충 설명은 농촌진흥청 농사로(<a href="https://www.nongsaro.go.kr" target="_blank" rel="noopener">www.nongsaro.go.kr</a>) 자료를 초보 텃밭 기준으로 줄여 쓴 참고 정보입니다.</span>
+      <span class="t">작물 재배 일정과 병해충 설명은 농촌진흥청 농사로(<a href="https://www.nongsaro.go.kr" target="_blank" rel="noopener">www.nongsaro.go.kr</a>) 자료를 초보 텃밭 기준으로 줄여 쓴 참고 정보입니다. 농약은 농촌진흥청 농약안전정보시스템(<a href="https://psis.rda.go.kr" target="_blank" rel="noopener">psis.rda.go.kr</a>) 안전사용기준을 참고했으며, 실제로는 반드시 해당 제품 라벨의 등록 작물·수확 전 사용 가능 일수·사용 횟수를 확인해야 합니다. 건강 도감은 영양성분·참고 정보이며 의료·질병 치료 목적이 아닙니다.</span>
     </div>
   </div>
 
   <p class="foot">
     <a href="./">초록하루로 돌아가기</a><br>
-    일정 근거 농촌진흥청 농사로 · 날씨 Open-Meteo
+    일정 근거 농촌진흥청 농사로 · 농약 안전사용 농약안전정보시스템(PSIS) · 날씨 Open-Meteo
   </p>
 
 </div>
