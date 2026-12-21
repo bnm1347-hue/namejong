@@ -1316,6 +1316,31 @@
     #splash{transition:none}
     #splash .sp-ico,#splash .sp-name,#splash .sp-sub{animation:none;opacity:1;transform:none}
   }
+
+  /* ── 5대 모션: GPU 전용(transform·opacity) 마이크로 인터랙션 — 디자인·색은 그대로, 움직임만 ── */
+  @media (prefers-reduced-motion: no-preference){
+    /* ① 슬라이딩 알약 — 하단 탭 */
+    .tabs.has-slide{position:relative}
+    .tabs.has-slide > .slide-pill{position:absolute; left:0; top:0; z-index:0; pointer-events:none; border-radius:16px;
+      background:var(--green-soft); transform:translateZ(0); will-change:transform;
+      transition:transform .24s cubic-bezier(.22,1,.36,1), width .24s cubic-bezier(.22,1,.36,1), height .24s cubic-bezier(.22,1,.36,1), opacity .16s ease}
+    .tabs.has-slide > .tab{position:relative; z-index:1}
+    /* ③ 쫀득한 프레스 — 누를 땐 빠르게(.08s), 뗄 땐 스프링 cubic-bezier(.22,1,.36,1) .28s */
+    button, .segbtn, .chip, .tab, .bigbtn, .backbtn, .gchip{transition:transform .28s cubic-bezier(.22,1,.36,1), background-color .18s ease, color .15s ease, border-color .15s ease, box-shadow .18s ease}
+    button:active, .segbtn:active, .chip:active, .tab:active, .bigbtn:active, .backbtn:active, .gchip:active{transform:scale(.97); transition-duration:.08s,.18s,.15s,.15s,.18s}
+    .card:active, .gcard:active, .entry:active, .plantcard:active{transform:scale(.985); transition:transform .28s cubic-bezier(.22,1,.36,1)}
+    /* ④ 전체 화면 페이지·시트 등장 — translateY(10px) → 0, opacity 0 → 1 */
+    .page.show{animation:chRise .26s cubic-bezier(.22,1,.36,1) both}
+    .gwrap{animation:chRise .24s cubic-bezier(.22,1,.36,1) both}
+    .toast.show{transition:opacity .2s ease, transform .28s cubic-bezier(.22,1,.36,1)}
+    @keyframes chRise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+  }
+  /* ⑤ 모션 줄이기 설정을 켜면 모든 애니메이션·트랜지션·숫자 롤링을 끈다 */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    button:active, .segbtn:active, .chip:active, .tab:active, .bigbtn:active, .backbtn:active, .gchip:active,
+    .card:active, .gcard:active, .entry:active, .plantcard:active{transform:none !important}
+  }
 </style>
 </head>
 <body>
@@ -7755,9 +7780,10 @@ const GSORTS = [
 let gardenQ = '';
 let gardenSort = (function(){
   try {
-    const v = localStorage.getItem(GSORT_KEY);
+    const v = sessionStorage.getItem(GSORT_KEY);   /* 정렬 선택은 임시값 — 완전 종료하면 기본으로 */
     if (GSORTS.some(s => s.id === v)) return v;
   } catch (e) {}
+  try { localStorage.removeItem(GSORT_KEY); } catch (e) {}   /* 예전 버전 localStorage 값 정리 */
   return 'recent';
 })();
 
@@ -8188,7 +8214,7 @@ function openHarvest(id){
   $('#harvHint').textContent = '오늘 몇 ' + hu + ' 땄는지 적어 두면 한 해 수확량이 쌓여요.';
   $('#harvDate').value = TODAY;
   $('#harvKg').value = '';
-  $('#harvCountVal').textContent = '0';
+  if ($('#harvCountVal')){ $('#harvCountVal').textContent = '0'; $('#harvCountVal').__rollFrom = null; $('#harvCountVal').__rollTarget = null; }
   const warn = $('#harvWarn');
   if (warn){ warn.hidden = true; warn.textContent = ''; }
   showSheet('#harvestSheet');
@@ -8679,7 +8705,7 @@ document.addEventListener('click', ev => {
   const gs = ev.target.closest('[data-gsort]');
   if (gs){
     gardenSort = gs.dataset.gsort;
-    try { localStorage.setItem(GSORT_KEY, gardenSort); } catch (e) {}
+    try { sessionStorage.setItem(GSORT_KEY, gardenSort); } catch (e) {}
     refreshGardenLists();
     return;
   }
@@ -9135,8 +9161,8 @@ $('#closeJournalBottom').addEventListener('click', closeSheet);
 $('#closeDetail').addEventListener('click', closeSheet);
 $('#closeDetailBottom').addEventListener('click', closeSheet);
 $('#gsCloseBottom').addEventListener('click', closeSheet);
-$('#harvMinus').addEventListener('click', ()=>{ harvCount = Math.max(0, harvCount-1); $('#harvCountVal').textContent = harvCount; });
-$('#harvPlus').addEventListener('click', ()=>{ harvCount = Math.min(9999, harvCount+1); $('#harvCountVal').textContent = harvCount; });
+$('#harvMinus').addEventListener('click', ()=>{ harvCount = Math.max(0, harvCount-1); rollNum($('#harvCountVal'), String(harvCount)); });
+$('#harvPlus').addEventListener('click', ()=>{ harvCount = Math.min(9999, harvCount+1); rollNum($('#harvCountVal'), String(harvCount)); });
 $('#finMinus').addEventListener('click', ()=>{ finCount = Math.max(0, finCount-1); $('#finVal').textContent = finCount; });
 $('#finPlus').addEventListener('click', ()=>{ finCount = Math.min(9999, finCount+1); $('#finVal').textContent = finCount; });
 $('#saveFinish').addEventListener('click', saveFinishNow);
@@ -9998,7 +10024,7 @@ async function loadWeather(showLoading){
     wxDays = Array.isArray(j.days) ? j.days : [];
     applyWxAdj();            /* 새 날씨로 그해 보정을 다시 계산 */
     $('#wxEmoji').textContent = j.now.emoji || '🌤️';
-    $('#wxTemp').textContent = (j.now.temp_c == null) ? '' : j.now.temp_c + '°';
+    rollNum($('#wxTemp'), (j.now.temp_c == null) ? '' : j.now.temp_c + '°');
     $('#wxCond').textContent = j.now.condition_ko || '';
     setWxNote(j.note || '', j.note_kind || '');
     const t = j.today || {}, m = j.tomorrow || {};
@@ -10025,7 +10051,7 @@ async function loadWeather(showLoading){
     wxDays = [];
     applyWxAdj();            /* 날씨를 못 불러오면 보정 없이 권역 기준만 보여 준다 */
     $('#wxEmoji').textContent = '';
-    $('#wxTemp').textContent = '';
+    var __wt = $('#wxTemp'); if (__wt){ __wt.textContent = ''; __wt.__rollFrom = null; __wt.__rollTarget = null; }
     $('#wxCond').textContent = '';
     setWxNote('날씨를 못 불러왔어요', 'fail');
     $('#wxSub').textContent = '';
@@ -10467,7 +10493,7 @@ $('#saveAlarm').addEventListener('click', () => {
    초록하루 데이터만 JSON 한 파일로 내려받고 다시 올려 되살린다.
    사진·다른 사이트 데이터는 담기지 않는다. */
 const BACKUP_PREFIXES = ['entry:','done:','todohide:','todoedit:','journal:','customcrop:','harvest:','todo:'];
-const BACKUP_KEYS = ['지역','region','alarm:settings','season:settings','gardenSort'];
+const BACKUP_KEYS = ['지역','region','alarm:settings','season:settings'];
 let pendingRestore = null;
 
 function isBackupKey(k){
@@ -10605,8 +10631,10 @@ function doRestoreNow(){
   region = toRegion(savedRegionText());
   alarm = loadAlarm();
   seasonCfg = loadSeason();
-  const gs = localStorage.getItem(GSORT_KEY);
-  if (gs) gardenSort = gs;
+  try {
+    const gs = localStorage.getItem(GSORT_KEY);   /* 옛 백업에 들어 있던 정렬 선택은 sessionStorage 로 옮긴다 */
+    if (gs){ if (GSORTS.some(s => s.id === gs)){ gardenSort = gs; sessionStorage.setItem(GSORT_KEY, gs); } localStorage.removeItem(GSORT_KEY); }
+  } catch (e) {}
   renderRegionName();
   renderAlarmEntry();
   renderSeasonEntry();
@@ -11456,9 +11484,140 @@ $('#onboardLoc').addEventListener('click', () => { openRegionSheet(); locateRegi
 $('#onboardPick').addEventListener('click', openRegionSheet);
 $('#onboardPlant').addEventListener('click', () => { openSheet(); });
 
+/* ==== 5대 모션(공통): GPU 전용 — transform·opacity 만, 무거운 blur 금지 ============ */
+let MOTION_REDUCE_ = null;
+function motionReduced(){
+  try{
+    if (MOTION_REDUCE_ === null){
+      const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      MOTION_REDUCE_ = !!(mq && mq.matches);
+      if (mq && mq.addEventListener) mq.addEventListener('change', e => { MOTION_REDUCE_ = !!e.matches; });
+    }
+    return !!MOTION_REDUCE_;
+  }catch(e){ return false; }
+}
+/* ② 숫자 롤링 — 글자 속 숫자만 0.32초 동안 이전 값 → 새 값으로 (rAF 한 번, 끝나면 정지) */
+function rollNum(el, text){
+  if (!el) return;
+  text = String(text == null ? '' : text);
+  if (motionReduced()){ el.textContent = text; el.__rollTarget = null; return; }
+  const m = text.match(/[0-9][0-9,]*(?:\.[0-9]+)?/);
+  if (!m){ el.textContent = text; el.__rollTarget = null; return; }
+  const to = parseFloat(m[0].replace(/,/g, ''));
+  if (!isFinite(to)){ el.textContent = text; return; }
+  const dec = (m[0].split('.')[1] || '').length;
+  const fmt = v => {
+    const t = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+    const pp = t.split('.');
+    pp[0] = pp[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return text.slice(0, m.index) + pp.join('.') + text.slice(m.index + m[0].length);
+  };
+  const from = (typeof el.__rollFrom === 'number' && isFinite(el.__rollFrom)) ? el.__rollFrom : null;
+  if (el.__rollTarget === to){ if (!el.__rollRaf) el.textContent = text; return; }
+  if (el.__rollRaf){ try{ cancelAnimationFrame(el.__rollRaf); }catch(e){} el.__rollRaf = 0; }
+  el.__rollFrom = to; el.__rollTarget = to;
+  if (from === null || from === to){ el.textContent = text; return; }
+  let t0 = 0; const DUR = 320;
+  const step = ts => {
+    if (!t0) t0 = ts || 1;
+    const p = Math.min(1, ((ts || t0) - t0) / DUR);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (p < 1){ el.__rollRaf = requestAnimationFrame(step); }
+    else { el.__rollRaf = 0; el.textContent = fmt(to); }
+  };
+  el.__rollRaf = requestAnimationFrame(step);
+}
+/* ① 슬라이딩 알약 — 하단 탭 선택 표시가 미끄러지듯 (숨은 탭은 opacity 0) */
+function setupSlidePill(box, activeSel){
+  if (!box || box.__slideInit) return;
+  box.__slideInit = true;
+  box.classList.add('has-slide');
+  const pill = document.createElement('span');
+  pill.className = 'slide-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  box.insertBefore(pill, box.firstChild);
+  const move = animate => {
+    const on = box.querySelector(activeSel);
+    if (!on || !on.offsetWidth){ pill.style.opacity = '0'; return; }
+    pill.style.opacity = '1';
+    if (!animate) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px';
+    pill.style.height = on.offsetHeight + 'px';
+    pill.style.transform = 'translate3d(' + on.offsetLeft + 'px,' + on.offsetTop + 'px,0)';
+    if (!animate){ const w0 = pill.offsetWidth; pill.style.transition = ''; }
+  };
+  try{
+    const mo = new MutationObserver(() => { requestAnimationFrame(() => move(true)); });
+    mo.observe(box, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+  }catch(e){}
+  if (typeof ResizeObserver !== 'undefined'){ try{ new ResizeObserver(() => move(false)).observe(box); }catch(e){} }
+  requestAnimationFrame(() => move(false));
+}
+function initSlidePills(){
+  document.querySelectorAll('.tabs').forEach(box => setupSlidePill(box, '.tab.on'));
+}
+
+/* ==== 완전 종료 초기화(sessionStorage) ======================================
+   잠깐 다른 앱에 다녀온 동안(같은 세션)은 보던 탭·검색·필터가 그대로 남고,
+   앱·탭을 완전히 끄면 자동으로 비워져 첫 화면(오늘 탭)에서 시작한다.
+   심은 작물·완료 체크·지역·할 일·알림 설정 등 기록은 localStorage 그대로 둔다. */
+const SES_KEY = 'chorok.session.v1';
+function sesSnapNow(){
+  try{
+    const q = id => { const el = $(id); return el ? String(el.value || '') : ''; };
+    sessionStorage.setItem(SES_KEY, JSON.stringify({
+      tab: currentTab(),
+      bookSeg: bookSeg,
+      guideGroup: guideGroup,
+      sprayGroup: sprayGroup,
+      pestMode: pestMode,
+      guideQ: q('#guideSearch'), pestQ: q('#pestSearch'), healthQ: q('#healthSearch'), sprayQ: q('#spraySearch'),
+      gardenQ: gardenQ,
+      gardenSort: gardenSort,
+      calSeg: calSeg,
+      selectedDay: selectedDay,
+      calY: calCursor.getFullYear(), calM: calCursor.getMonth(),
+      scrollY: Math.round(window.scrollY || 0)
+    }));
+  }catch(e){}
+}
+function sesRestoreSnap(){
+  try{ const raw = sessionStorage.getItem(SES_KEY); const o = raw ? JSON.parse(raw) : null; return (o && typeof o === 'object') ? o : null; }catch(e){ return null; }
+}
+let sesTimer = 0;
+function sesQueue(){ if (sesTimer) clearTimeout(sesTimer); sesTimer = setTimeout(()=>{ sesTimer = 0; sesSnapNow(); }, 140); }
+function sesFlush(){ if (sesTimer){ clearTimeout(sesTimer); sesTimer = 0; } sesSnapNow(); }
+document.addEventListener('input', sesQueue);
+document.addEventListener('change', sesQueue);
+document.addEventListener('click', sesQueue);
+window.addEventListener('pagehide', sesFlush);
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState === 'hidden') sesFlush(); });
+
+function applySessionSnap(){
+  const S = sesRestoreSnap();
+  if (!S) return null;
+  if (typeof S.gardenQ === 'string') gardenQ = S.gardenQ;
+  if (S.gardenSort && GSORTS.some(s => s.id === S.gardenSort)){
+    gardenSort = S.gardenSort;
+    try{ sessionStorage.setItem(GSORT_KEY, gardenSort); }catch(e){}
+  }
+  if (typeof S.bookSeg === 'string' && ['guide','pest','health','spray'].indexOf(S.bookSeg) !== -1) bookSeg = S.bookSeg;
+  if (typeof S.guideGroup === 'string' && S.guideGroup) guideGroup = S.guideGroup;
+  if (typeof S.sprayGroup === 'string' && S.sprayGroup) sprayGroup = S.sprayGroup;
+  if (S.pestMode === 'crop' || S.pestMode === 'symptom') pestMode = S.pestMode;
+  if (S.calSeg === 'timeline' || S.calSeg === 'month') calSeg = S.calSeg;
+  if (typeof S.selectedDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(S.selectedDay)) selectedDay = S.selectedDay;
+  if (S.calY && typeof S.calM === 'number' && S.calM >= 0){ try{ calCursor = new Date(S.calY, S.calM, 1); }catch(e){} }
+  const setQ = (id, v) => { const el = $(id); if (el && typeof v === 'string') el.value = v; };
+  setQ('#guideSearch', S.guideQ); setQ('#pestSearch', S.pestQ); setQ('#healthSearch', S.healthQ); setQ('#spraySearch', S.sprayQ);
+  return S;
+}
+
 /* ---- 시작 ---- */
 (function init(){
   migrateDoneKeys();
+  const S0 = applySessionSnap();   /* 같은 세션이면 보던 탭·검색·필터를 먼저 맞춘다 */
   const now = new Date();
   $('#todayLabel').textContent = (now.getMonth()+1)+'월 '+now.getDate()+'일 '+DOW[now.getDay()]+'요일';
   $('#wkDates').textContent = WEEKEND.sat.slice(5).replace('-','/') + ' 토 · ' + WEEKEND.sun.slice(5).replace('-','/') + ' 일';
@@ -11468,6 +11627,18 @@ $('#onboardPlant').addEventListener('click', () => { openSheet(); });
   renderAlarmPlatform();
   renderRegionName();
   renderSeasonEntry();
+  if (S0){
+    /* 보던 탭으로 — 탭 클릭이 달력 세그먼트를 '성장 달력'으로 바꾸므로 달력은 다시 맞춘다 */
+    const tid = (typeof S0.tab === 'string') ? S0.tab.replace(/[^a-z]/g, '') : '';
+    const tb = tid ? document.querySelector('.tab[data-tab="' + tid + '"]') : null;
+    if (S0.tab && S0.tab !== 'today' && tb){
+      tb.click();
+      if (S0.tab === 'cal'){ calSeg = (S0.calSeg === 'month') ? 'month' : 'timeline'; renderCalView(); }
+    }
+    if (S0.scrollY > 0){ setTimeout(()=>{ try{ window.scrollTo(0, S0.scrollY); }catch(e){} }, 60); }
+  }
+  sesQueue();   /* 첫 화면 상태를 세션에 남겨 둔다 */
+  initSlidePills();
   loadWeather(true);
 })();
 </script>
