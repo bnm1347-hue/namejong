@@ -926,6 +926,26 @@
     font-size:18px;font-weight:800;text-decoration:underline;text-underline-offset:3px;
     padding:8px 6px;min-height:44px}
 
+  /* 오프라인 안내 배너 — 인터넷이 끊기면 화면 맨 위에 따뜻한 황토·주황색으로 내려온다 */
+  .offline-banner{position:fixed;left:0;right:0;top:0;z-index:95;
+    padding:calc(12px + env(safe-area-inset-top)) 18px 12px;
+    background:linear-gradient(180deg,#F2963F 0%,#E27C25 100%);color:#fff;
+    font-family:Pretendard,system-ui;font-size:18px;font-weight:800;line-height:1.5;
+    text-align:center;word-break:keep-all;letter-spacing:-.2px;
+    border-bottom:2px solid #C4651B;box-shadow:0 6px 18px rgba(150,80,20,.28);
+    transform:translateY(-115%);opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .28s ease,visibility 0s linear .32s}
+  .offline-banner.show{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;
+    transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .28s ease,visibility 0s}
+  body.offline-on .wrap{padding-top:calc(28px + var(--ob-h, 0px))}
+  body.offline-on .page-in{padding-top:calc(8px + env(safe-area-inset-top) + var(--ob-h, 0px))}
+  body.offline-on .pbar{top:var(--ob-h, 0px)}
+  body.offline-on .toast.over{top:calc(10px + env(safe-area-inset-top) + var(--ob-h, 0px))}
+  .wrap,.page-in{transition:padding-top .3s cubic-bezier(.22,1,.36,1)}
+  @media (prefers-reduced-motion:reduce){
+    .offline-banner,.offline-banner.show,.wrap,.page-in{transition:none}
+  }
+
   /* 오늘 탭 바로가기 — 알림·지역 날씨를 두 칸 나란히 */
   .quick2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;width:100%}
   .quick-card{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;
@@ -1107,6 +1127,7 @@
     font-family:Jua,system-ui;font-size:21px;line-height:1}
   .wx-retry[hidden]{display:none}
   .wx-note.fail{color:#8A4B3A}
+  .wx-stale{display:inline-block;margin-right:6px;color:#B5651D;font-weight:800}
   .rchips{margin-bottom:12px}
   .rchips[hidden]{display:none}
   .rlist{background:#fff;border:2px solid var(--line);border-radius:20px;margin-bottom:16px}
@@ -1369,6 +1390,8 @@
   <div class="sp-sub">텃밭 달력 · 병해충 도감</div>
 </div>
 <noscript><style>#splash{display:none!important}</style></noscript>
+<!-- 오프라인 안내 배너 — 인터넷이 끊기면 맨 위에 내려오고, 다시 연결되면 부드럽게 사라진다 -->
+<div class="offline-banner" id="offlineBanner" role="status" aria-live="polite" aria-hidden="true">📴 지금은 인터넷 연결이 없어요 — 작물·병해충·건강 도감과 내 텃밭·달력은 그대로 볼 수 있어요. 날씨·AI 상담만 연결되면 다시 열어 주세요.</div>
 <script>
 (function () {
   var el = document.getElementById('splash');
@@ -9725,7 +9748,16 @@ let wxSeq = 0;       // 지역을 빨리 바꿀 때 늦게 도착한 옛 응답�
 let wxWeek = null;   // 이번 주 월~일 7칸 (자료가 없으면 null)
 let wxWeekKey = '';  // 어느 주·어느 지역의 자료인지
 let wxWeekAttr = ''; // 이번 주 자료의 출처 표기(Open-Meteo·Apple Weather)
+let wxWeekStale = false;   // 지난번에 받아 둔 자료를 참고용으로 보여 주는 중인지
 let weekLoading = false;
+const WX_CACHE_KEY = 'wx:last';   /* 마지막으로 성공한 날씨 — 연결이 끊겼을 때 참고용으로 유지한다 */
+let wxLast = null;   /* {region, at, j, attrHTML} */
+(function loadWxCache(){
+  try {
+    const o = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null');
+    if (o && o.region && o.j && o.j.ok && o.j.now) wxLast = o;
+  } catch (e) { wxLast = null; }
+})();
 let pendingWeekOpen = false;   // 지역을 고르는 중이면, 고른 뒤 이번 주 날씨 페이지를 연다
 
 function setWxNote(text, kind){
@@ -9835,7 +9867,10 @@ function renderWeekPage(){
     ? '<b>' + esc(regionDisplay(region)) + '</b> 기준<br>이번 주 월요일 ~ 일요일'
     : '지역을 고르면 이번 주 날씨를 알려드려요';
   const at = $('#weekAttr');
-  if (at) at.innerHTML = weekAttrHTML();
+  if (at) at.innerHTML = wxWeek
+    ? ((wxWeekStale ? '<span class="wx-stale">참고용 · 이전에 불러온 날씨</span>' : '') +
+       ((wxWeekStale && wxLast && wxLast.attrHTML) ? wxLast.attrHTML : weekAttrHTML()))
+    : '';
   if (!hasRegion()){
     list.innerHTML = '<div class="wd-state"><b>지역을 아직 고르지 않았어요</b>' +
       '우리 동네를 고르면 이번 주 월요일부터 일요일까지 날씨를 알려드려요.' +
@@ -9847,15 +9882,19 @@ function renderWeekPage(){
   if (!wxWeek){
     list.innerHTML = weekLoading
       ? '<div class="wd-state"><b>이번 주 날씨를 불러오는 중이에요</b>잠시만 기다려 주세요.</div>'
-      : '<div class="wd-state"><b>이번 주 날씨를 못 불러왔어요</b>전화가 잘 터지는 곳에서 다시 눌러 주세요.' +
-        '<button class="bigbtn" id="weekRetry" type="button" style="margin-top:12px">다시 불러오기</button></div>';
+      : '<div class="wd-state"><b>날씨를 잠시 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</b>' +
+        '<button class="bigbtn" id="weekRetry" type="button" style="margin-top:12px">다시 시도</button></div>';
     const b = $('#weekRetry');
     if (b) b.addEventListener('click', () => loadWeek(true));
     return;
   }
   const by = {};
   weekDates().forEach((date, i) => { by[date] = wxWeek[i] || null; });
-  list.innerHTML = weekDates().map(date => {
+  const staleBar = wxWeekStale
+    ? '<div class="wd-state" style="margin-bottom:10px"><b>날씨를 잠시 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</b>' +
+      '<button class="bigbtn" id="weekRetry" type="button" style="margin-top:12px">다시 시도</button></div>'
+    : '';
+  list.innerHTML = staleBar + weekDates().map(date => {
     const d = by[date], dow = parse(date).getDay();
     const isToday = date === TODAY, isPast = date < TODAY, isWknd = (dow === 0 || dow === 6);
     const cls = ['wkday', isToday ? 'today' : '', (isWknd && !isToday) ? 'weekend' : '', isPast ? 'past' : ''].filter(Boolean).join(' ');
@@ -9883,22 +9922,27 @@ function renderWeekPage(){
       (tip ? '<div class="wd-tip ' + tip.k + '">' + tip.e + ' ' + esc(tip.t) + '</div>' : '') +
       '</div>';
   }).join('');
+  const wb = $('#weekRetry');
+  if (wb) wb.addEventListener('click', () => loadWeek(true));
 }
 /* 열린 페이지에 보이는 자료가 이번 주·이 지역 것이 아니면 새로 불러온다 */
 async function loadWeek(force){
   if (!hasRegion()){ renderWeekPage(); return; }
   const key = weekKeyNow();
-  if (!force && wxWeek && wxWeekKey === key){ renderWeekPage(); return; }
+  if (!force && wxWeek && wxWeekKey === key && !wxWeekStale){ renderWeekPage(); return; }
   const r = region;
-  weekLoading = true; wxWeek = null; wxWeekKey = key;
+  const prevWeek = (wxWeek && wxWeekKey === key) ? wxWeek
+    : (wxLast && wxLast.region === r.label && wxLast.j && Array.isArray(wxLast.j.week) ? wxLast.j.week : null);
+  weekLoading = true; wxWeek = null; wxWeekKey = key; wxWeekStale = false;
   renderWeekPage();
   let arr = null;
+  const offline = !navigator.onLine;
   try {
     /* 먼저 서버 다리(피클 미니앱 api/week)를 쓴다 */
-    if (!isStaticHost()){
+    if (!isStaticHost() && !offline){
       try {
-        const res = await fetch('api/week?lat=' + r.lat + '&lon=' + r.lon +
-          '&monday=' + weekMonday(), { cache:'no-store' });
+        const res = await wxFetch('api/week?lat=' + r.lat + '&lon=' + r.lon +
+          '&monday=' + weekMonday(), { cache:'no-store' }, 9000);
         if (res.ok){
           const t = await res.json();
           if (t && t.ok && Array.isArray(t.days)) arr = weekDates().map(date => {
@@ -9911,7 +9955,7 @@ async function loadWeek(force){
       } catch (e0){ arr = null; }
     }
     /* 서버가 없거나 실패하면 웹·앱은 Open-Meteo(past_days)를 직접 부른다 */
-    if (!arr){
+    if (!arr && !offline){
       const j = await fetchOpenMeteo(r);
       arr = Array.isArray(j.week) ? j.week : null;
       if (j.attribution) wxWeekAttr = j.attribution;
@@ -9919,7 +9963,9 @@ async function loadWeek(force){
   } catch (e){ arr = null; }
   if (key !== weekKeyNow()) return;         /* 그새 지역·날짜가 바뀌었으면 버린다 */
   weekLoading = false;
-  wxWeek = (arr && arr.some(d => !!d)) ? arr : null;
+  if (arr && arr.some(d => !!d)){ wxWeek = arr; wxWeekStale = false; }
+  else if (prevWeek){ wxWeek = prevWeek; wxWeekKey = key; wxWeekStale = true; }
+  else { wxWeek = null; wxWeekStale = false; }
   renderWeekPage();
 }
 function openWeekPage(){
@@ -10040,17 +10086,56 @@ function openMeteoPayload(r, j){
     source:'open-meteo'
   };
 }
+/* 바깥 API 가 응답 없이 멈춰 있어도 화면이 오래 기다리지 않게 시간 제한을 둔다 */
+function wxFetch(url, opts, ms){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, ms || 9000);
+  const o = Object.assign({}, opts || {}, { signal: ctl.signal });
+  return fetch(url, o).finally(() => clearTimeout(timer));
+}
 async function fetchOpenMeteo(r){
   /* past_days=6 — 오늘이 일요일일 때도 이번 주 월요일까지 거슬러 올라간다 */
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + r.lat + '&longitude=' + r.lon +
     '&current=temperature_2m,weather_code,wind_speed_10m' +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max' +
     '&timezone=Asia%2FSeoul&past_days=6&forecast_days=9';
-  const res = await fetch(url, { cache:'no-store' });
+  const res = await wxFetch(url, { cache:'no-store' }, 9000);
   if (!res.ok) throw new Error('open-meteo ' + res.status);
   const j = await res.json();
   if (!j || !j.current || !j.daily || !j.daily.time) throw new Error('open-meteo payload');
   return openMeteoPayload(r, j);
+}
+
+/* 날씨 자료를 화면에 그린다 — 새로 받은 것과 이전 캐시(참고용)에 같이 쓴다 */
+function paintWeather(j){
+  wxDays = Array.isArray(j.days) ? j.days : [];
+  applyWxAdj();            /* 새 날씨로 그해 보정을 다시 계산 */
+  $('#wxEmoji').textContent = j.now.emoji || '🌤️';
+  rollNum($('#wxTemp'), (j.now.temp_c == null) ? '' : j.now.temp_c + '°');
+  $('#wxCond').textContent = j.now.condition_ko || '';
+  setWxNote(j.note || '', j.note_kind || '');
+  const t = j.today || {}, m = j.tomorrow || {};
+  const bits = [];
+  if (t.high_c != null) bits.push('오늘 ' + t.high_c + '°/' + t.low_c + '°');
+  if (t.precip) bits.push('비 ' + t.precip + '%');
+  if (m.high_c != null) bits.push('내일 ' + m.high_c + '°/' + m.low_c + '°');
+  $('#wxSub').textContent = bits.join(' · ');
+  const attrHTML = (j.attribution || '').replace(/\[([^\]]+)\]\(([^)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  $('#wxAttr').innerHTML = attrHTML;
+  renderWeekendWx(j.weekend);
+  /* 이번 주(월~일) 자료도 같이 받아 둔다 — 웹·앱은 Open-Meteo past_days 가 한 번에 준다 */
+  if (Array.isArray(j.week) && j.week.length){
+    wxWeek = j.week;
+    wxWeekKey = weekKeyNow();
+    wxWeekStale = false;
+    weekLoading = false;
+  }
+  if (j.attribution) wxWeekAttr = j.attribution;
+  setWeekMoreText('이번 주 전체 보기');
+  if (isOverlayOpen('#weekPage')) renderWeekPage();
+  $('#wxRetry').hidden = true;
+  return attrHTML;
 }
 
 async function loadWeather(showLoading){
@@ -10059,64 +10144,58 @@ async function loadWeather(showLoading){
   const seq = ++wxSeq;
   const r = region;
   if (showLoading) setWxNote('날씨를 불러오는 중이에요', '');
+  const offline = !navigator.onLine;
   let j = null;
   /* 서버(api/weather)가 없는 정적 배포(GitHub Pages)에서는 그 길을 아예 찔러 보지 않고
      바로 Open-Meteo 를 부른다(콘솔·네트워크에 404가 남지 않게). 피클 미니앱은 앱 뒤 다리를 먼저 쓴다. */
-  if (!isStaticHost()){
+  if (!isStaticHost() && !offline){
     try {
       /* 한글을 주소에 싣지 않는다 — 좌표(숫자)만 보낸다 */
-      const res = await fetch('api/weather?lat=' + r.lat + '&lon=' + r.lon, { cache: 'no-store' });
+      const res = await wxFetch('api/weather?lat=' + r.lat + '&lon=' + r.lon, { cache: 'no-store' }, 9000);
       if (res.ok){
         try { const t = await res.json(); if (t && t.ok && t.now) j = t; } catch (e0) { j = null; }
       }
     } catch (e) { j = null; }
   }
   /* 서버(api/weather)가 없는 곳 — GitHub Pages — 에서는 브라우저가 Open-Meteo 를 직접 부른다 */
-  if (!j && seq === wxSeq){
+  if (!j && seq === wxSeq && !offline){
     try { j = await fetchOpenMeteo(r); } catch (e1) { j = null; }
   }
   if (seq !== wxSeq) return;
   try {
     if (!j || !j.ok || !j.now) throw new Error('weather');
-    wxDays = Array.isArray(j.days) ? j.days : [];
-    applyWxAdj();            /* 새 날씨로 그해 보정을 다시 계산 */
-    $('#wxEmoji').textContent = j.now.emoji || '🌤️';
-    rollNum($('#wxTemp'), (j.now.temp_c == null) ? '' : j.now.temp_c + '°');
-    $('#wxCond').textContent = j.now.condition_ko || '';
-    setWxNote(j.note || '', j.note_kind || '');
-    const t = j.today || {}, m = j.tomorrow || {};
-    const bits = [];
-    if (t.high_c != null) bits.push('오늘 ' + t.high_c + '°/' + t.low_c + '°');
-    if (t.precip) bits.push('비 ' + t.precip + '%');
-    if (m.high_c != null) bits.push('내일 ' + m.high_c + '°/' + m.low_c + '°');
-    $('#wxSub').textContent = bits.join(' · ');
-    $('#wxAttr').innerHTML = (j.attribution || '').replace(/\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
-    renderWeekendWx(j.weekend);
-    /* 이번 주(월~일) 자료도 같이 받아 둔다 — 웹·앱은 Open-Meteo past_days 가 한 번에 준다 */
-    if (Array.isArray(j.week) && j.week.length){
-      wxWeek = j.week;
-      wxWeekKey = weekKeyNow();
-      weekLoading = false;
-    }
-    if (j.attribution) wxWeekAttr = j.attribution;
-    setWeekMoreText('이번 주 전체 보기');
-    if (isOverlayOpen('#weekPage')) renderWeekPage();
-    $('#wxRetry').hidden = true;
+    const attrHTML = paintWeather(j);
+    wxLast = { region: r.label, at: Date.now(), j: j, attrHTML: attrHTML };
+    try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify(wxLast)); } catch (e2) {}
   } catch (e) {
     if (seq !== wxSeq) return;
-    wxDays = [];
-    applyWxAdj();            /* 날씨를 못 불러오면 보정 없이 권역 기준만 보여 준다 */
-    $('#wxEmoji').textContent = '';
-    var __wt = $('#wxTemp'); if (__wt){ __wt.textContent = ''; __wt.__rollFrom = null; __wt.__rollTarget = null; }
-    $('#wxCond').textContent = '';
-    setWxNote('날씨를 못 불러왔어요', 'fail');
-    $('#wxSub').textContent = '';
-    $('#wxAttr').textContent = '';
-    renderWeekendWx(null);
-    wxWeek = null; wxWeekKey = ''; weekLoading = false;
-    setWeekMoreText('이번 주 날씨 보기');
-    if (isOverlayOpen('#weekPage')) renderWeekPage();
+    /* 이전에 받아 둔 이 지역 날씨가 있으면 화면을 비우지 않고 참고용으로 남긴다 */
+    const cached = (wxLast && wxLast.region === r.label && wxLast.j && wxLast.j.now) ? wxLast : null;
+    if (cached){
+      paintWeather(cached.j);
+      let when = '';
+      if (cached.at){
+        const d = new Date(cached.at);
+        const hh = String(d.getHours()); const mm = String(d.getMinutes());
+        when = ' (' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' +
+          (hh.length < 2 ? '0' + hh : hh) + ':' + (mm.length < 2 ? '0' + mm : mm) + ')';
+      }
+      $('#wxAttr').innerHTML = '<span class="wx-stale">참고용 · 이전에 불러온 날씨' + when + '</span>' + (cached.attrHTML || '');
+      setWeekMoreText('이번 주 전체 보기');
+    } else {
+      wxDays = [];
+      applyWxAdj();            /* 날씨를 못 불러오면 보정 없이 권역 기준만 보여 준다 */
+      $('#wxEmoji').textContent = '';
+      var __wt = $('#wxTemp'); if (__wt){ __wt.textContent = ''; __wt.__rollFrom = null; __wt.__rollTarget = null; }
+      $('#wxCond').textContent = '';
+      $('#wxSub').textContent = '';
+      $('#wxAttr').textContent = '';
+      renderWeekendWx(null);
+      wxWeek = null; wxWeekKey = ''; wxWeekStale = false; weekLoading = false;
+      setWeekMoreText('이번 주 날씨 보기');
+      if (isOverlayOpen('#weekPage')) renderWeekPage();
+    }
+    setWxNote('날씨를 잠시 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.', 'fail');
     $('#wxRetry').hidden = false;
   }
 }
@@ -10368,6 +10447,46 @@ function toastAction(msg, label, fn, ms){
   clearTimeout(toast._t);
   toast._t = setTimeout(() => { el.classList.remove('show', 'act'); el.innerHTML = ''; }, ms || 5000);
 }
+
+/* ---- 오프라인 안내 배너 -------------------------------------------------
+   인터넷 연결이 끊기면 화면 맨 위에 따뜻한 황토·주황 배너로 알려 준다.
+   도감·내 텃밭·달력은 기기에 저장된 자료라 그대로 볼 수 있고,
+   날씨·AI 상담만 연결이 필요하다는 점을 함께 알려 준다. */
+(function initOfflineBanner(){
+  const el = document.getElementById('offlineBanner');
+  if (!el) return;
+  let shown = false;
+  function measure(){
+    try { document.documentElement.style.setProperty('--ob-h', Math.ceil(el.getBoundingClientRect().height) + 'px'); } catch (e) {}
+  }
+  function show(){
+    if (shown) return;
+    shown = true;
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('offline-on');
+    measure();
+  }
+  function hide(){
+    if (!shown) return;
+    shown = false;
+    el.classList.remove('show');
+    el.setAttribute('aria-hidden', 'true');
+    setTimeout(function(){
+      if (shown) return;
+      document.body.classList.remove('offline-on');
+      try { document.documentElement.style.removeProperty('--ob-h'); } catch (e) {}
+    }, 340);
+  }
+  window.addEventListener('offline', show);
+  window.addEventListener('online', function(){
+    if (!shown && navigator.onLine) return;   /* 원래부터 온라인이었으면 토스트는 띄우지 않는다 */
+    hide();
+    toast('✅ 인터넷이 다시 연결됐어요');
+  });
+  window.addEventListener('resize', function(){ if (shown) measure(); });
+  if (!navigator.onLine) show();
+})();
 
 /* ---- 알림 설정 -------------------------------------------------------
    저장 키: alarm:settings
@@ -11025,6 +11144,8 @@ function phPhotoPayload(file){
 }
 
 async function aiPost(payload){
+  /* 인터넷이 끊긴 게 분명하면 서버를 기다리지 않고 바로 안내한다 */
+  if (!navigator.onLine) return { ok: false, status: 0, error: 'offline' };
   const list = aiEndpoints();
   let last = { status: 0, error: 'network' };
   for (let i = 0; i < list.length; i++){
@@ -11085,12 +11206,13 @@ function renderAiCard(a, cached){
 }
 
 function renderAiFail(out){
-  let msg = '지금은 AI가 답을 못 했어요. 아래 증상을 골라 자가진단을 써 보세요.';
+  let msg = '상담 서버에 잠시 연결하지 못했어요. 질문 내용은 그대로 남아 있으니 연결 후 다시 보내 주세요.';
   if (out && out.status === 429) msg = '오늘 AI 상담이 많아 잠깐 쉬고 있어요. 아래 증상을 골라 자가진단을 써 보세요.';
-  else if (out && out.error === 'timeout') msg = '답이 늦어지고 있어요. 잠시 뒤에 한 번 더 눌러 보시고, 아래 증상으로도 찾아볼 수 있어요.';
   else if (out && out.status === 403) msg = '지금은 AI에게 연결이 안 돼요(이 화면 주소가 허락되지 않음). 아래 증상을 골라 자가진단을 써 보세요.';
-  $('#phAiCard').innerHTML = '<div class="aifail"><b>' + esc(msg) + '</b><br>' +
-    '인터넷이 약하면 다시 한 번 눌러 보세요.</div>';
+  $('#phAiCard').innerHTML = '<div class="aifail"><b>' + esc(msg) + '</b>' +
+    '<button class="bigbtn" type="button" id="phAiRetry" style="margin-top:12px">다시 보내기</button></div>';
+  const rb = $('#phAiRetry');
+  if (rb) rb.addEventListener('click', askAiAdvisor);
   const chips = $('#phChips');
   if (chips && chips.scrollIntoView) chips.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -11296,13 +11418,15 @@ function aiPopAnswerHTML(a, q){
     (a.ask_more ? '<p class="ap-foot">' + esc(a.ask_more) + '</p>' : '');
 }
 
-function aiPopFailHTML(out){
-  let msg = '지금은 AI가 답을 못 했어요. 잠시 뒤에 다시 눌러 보세요.';
+function aiPopFailHTML(out, q){
+  let msg = '상담 서버에 잠시 연결하지 못했어요. 질문 내용은 그대로 남아 있으니 연결 후 다시 보내 주세요.';
   if (out && out.status === 429) msg = '오늘 AI 상담이 많아 잠깐 쉬고 있어요. 이따 다시 해 보세요.';
-  else if (out && out.error === 'timeout') msg = '답이 늦어지고 있어요. 한 번 더 눌러 보세요.';
   else if (out && out.status === 403) msg = '지금은 AI에게 연결이 안 돼요.';
   return '<div class="ap-note"><b>' + esc(msg) + '</b></div>' +
-    '<div class="ap-type"><button type="button" class="ap-send" data-ap="again">🎤 다시 말하기</button></div>';
+    '<div class="ap-type"><input id="aiPopText" type="text" autocomplete="off" ' +
+    'placeholder="궁금한 것을 글로 써 주세요" aria-label="AI에게 물어볼 내용" value="' + esc(q || '') + '">' +
+    '<button type="button" class="ap-send" data-ap="send">다시 보내기</button></div>' +
+    '<div class="ap-type" style="justify-content:flex-end"><button type="button" class="ap-link" data-ap="again">🎤 다시 말하기</button></div>';
 }
 
 function aiPopTextHTML(note){
@@ -11365,7 +11489,7 @@ async function aiPopAsk(q){
   };
   const out = await aiPost(payload);
   if (popMode !== 'thinking') return;          /* 그새 닫았거나 다시 물었으면 버린다 */
-  if (!out.ok){ aiPopShow(aiPopFailHTML(out), 'fail'); return; }
+  if (!out.ok){ aiPopShow(aiPopFailHTML(out, q), 'fail'); return; }
   popAnswer = out.answer;
   aiPopShow(aiPopAnswerHTML(out.answer, q), 'answer');
   const said = speakText(answerSpeakText(out.answer));   /* 되면 바로 읽어 준다 */
